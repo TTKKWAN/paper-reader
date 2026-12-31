@@ -36,14 +36,23 @@
       <button id="mapOpenBar" class="pill map-pill" title="읽은 논문 비교 지도 (공통점 · 차이점 · 핵심 피규어)">🗺 지도</button>
       <button id="koToggle" class="pill" hidden>한글본</button>
       <a id="arxivLink" class="pill" target="_blank" rel="noopener" title="arXiv 페이지를 새 탭으로 열기" hidden>arXiv ↗</a>
+      <button id="quizOpen" class="pill" title="핵심 문장 퀴즈" hidden>퀴즈 <span id="quizCount"></span></button>
       <label class="chk" id="hlWrap" hidden><input type="checkbox" id="showHl" checked> 핵심문장</label>
       <span id="pageInfo"></span>
       <button id="zoomOut" class="icon" title="축소">−</button>
       <span id="zoomPct" title="⌘/Ctrl + 휠·핀치, ⌘+ / ⌘− 로도 확대·축소">100%</span>
       <button id="zoomFit" class="pill" title="폭 맞춤 (⌘0)">폭</button>
       <button id="zoomIn" class="icon" title="확대">+</button>
-      <button id="panelOpen" class="pill" title="설명·퀴즈·메모 패널 열기">⟨ 패널</button>
+      <select id="model" title="답변할 Claude 모델">
+        <option value="sonnet">Sonnet</option>
+        <option value="opus">Opus</option>
+        <option value="haiku">Haiku</option>
+      </select>
     </header>
+    <div id="quizPop" hidden>
+      <div id="quizIntro"></div>
+      <div id="quizList"></div>
+    </div>
     <div id="viewerContainer">
       <div id="viewer" class="pdfViewer"></div>
     </div>
@@ -52,51 +61,6 @@
       <p class="sub">본문을 드래그하면 Claude가 그 문장/문단을 설명해 줍니다.</p>
     </div>
   </main>
-
-  <aside id="panel">
-    <div class="tabs">
-      <button data-tab="explain" class="on">설명</button>
-      <button data-tab="translate">해석 <span id="trCount"></span></button>
-      <button data-tab="quiz">핵심 문장 퀴즈 <span id="quizCount"></span></button>
-      <button data-tab="marks">메모 <span id="markCount"></span></button>
-      <div class="spacer"></div>
-      <select id="model" title="Claude 모델">
-        <option value="sonnet">Sonnet</option>
-        <option value="opus">Opus</option>
-        <option value="haiku">Haiku</option>
-      </select>
-      <button id="panelClose" class="icon" title="패널 접기">⟩</button>
-    </div>
-    <section id="tab-explain" class="tab on">
-      <div id="threads"></div>
-      <div id="threadsEmpty" class="hint">
-        <b>드래그 → 설명</b><br>
-        본문을 드래그하면 메뉴가 뜨고, 답은 그 문장 바로 아래 박스에 나옵니다.<br>
-        여기에는 지금까지 받은 설명이 모입니다.<br><br>
-        <b>그림 · 표 설명</b><br>
-        그림이나 표 위에 마우스를 올리면 <kbd>✦ 풀어서 설명받기</kbd> 버튼이 떠요.
-      </div>
-    </section>
-    <section id="tab-translate" class="tab">
-      <div id="trThreads"></div>
-      <div id="trEmpty" class="hint">
-        <b>드래그 → 번역</b><br>
-        번역은 본문 아래 박스에 나오고, 여기에도 모입니다.
-      </div>
-    </section>
-    <section id="tab-quiz" class="tab">
-      <div id="quizIntro"></div>
-      <div id="quizList"></div>
-    </section>
-    <section id="tab-marks" class="tab">
-      <div id="markList"></div>
-      <div id="marksEmpty" class="hint">
-        <b>형광펜 · 메모</b><br>
-        본문을 드래그한 뒤 메뉴의 색 동그라미(형광펜), <kbd>밑줄</kbd>, <kbd>메모</kbd>를 누르세요.<br>
-        칠한 부분을 클릭하면 색을 바꾸거나 메모를 달 수 있어요.
-      </div>
-    </section>
-  </aside>
 </div>
 
 <div id="selMenu" hidden>

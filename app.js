@@ -30,7 +30,6 @@ const S = {
   notes: { threads: [], quiz: {}, marks: [] },
   figs: { pages: {}, sizes: {} },  // detected figures/tables of the shown pdf (PDF points)
   pendingFocus: null,  // quiz id to flash once its page renders
-  pendingMark: null,   // mark id to flash once its page renders
   activeQ: null,
 };
 
@@ -123,7 +122,7 @@ function renderLibrary() {
 }
 $("#libSearch").oninput = renderLibrary;
 $("#showKo").onchange = renderLibrary;
-// collapsible side columns (library on the left, explanation/quiz/memo panel on the right)
+// collapsible library column
 function setSide(cls, hidden) {
   const app = $("#app");
   if (app.classList.contains(cls) === hidden) return;
@@ -137,10 +136,7 @@ function setSide(cls, hidden) {
 }
 $("#libClose").onclick = () => setSide("lib-hidden", true);
 $("#libOpen").onclick = () => setSide("lib-hidden", false);
-$("#panelClose").onclick = () => setSide("panel-hidden", true);
-$("#panelOpen").onclick = () => setSide("panel-hidden", false);
 $("#app").classList.toggle("lib-hidden", store.get("lib-hidden", false));
-$("#app").classList.toggle("panel-hidden", store.get("panel-hidden", false));
 
 // ---------------------------------------------------------------- open paper
 async function openPaper(path, { keepNotes = false, page = null } = {}) {
@@ -175,9 +171,8 @@ async function openPaper(path, { keepNotes = false, page = null } = {}) {
     S.ann = ann;
     clearBoxes();
     S.notes = Array.isArray(notes) ? { threads: notes, quiz: {}, marks: [] } : { threads: [], quiz: {}, marks: [], ...notes };
-    renderThreads();
+    $("#quizPop").hidden = true;
     renderQuiz();
-    renderMarks();
   }
   const loaded = await Promise.all([
     pdfjsLib.getDocument({
@@ -404,10 +399,6 @@ function drawMarks(pageNumber, pageDiv, tl, pr) {
     }
     if (m.memo && rects.length) badges.push({ m, rect: { left: rects[0].l, top: rects[0].t } });
   }
-  if (S.pendingMark) {
-    const hit = layer.querySelector(`[data-mid="${S.pendingMark}"]`);
-    if (hit) { const id = S.pendingMark; S.pendingMark = null; requestAnimationFrame(() => flashMark(id)); }
-  }
   return badges;
 }
 function redrawMarks(pageNumber) {
@@ -421,19 +412,6 @@ function markAtPoint(x, y, pageEl) {
   }
   return null;
 }
-function flashMark(id) {
-  const ds = document.querySelectorAll(`.mk-rect[data-mid="${id}"]`);
-  if (!ds.length) return false;
-  scrollWithin(container, ds[0]);
-  ds.forEach((d) => { d.classList.remove("flash"); void d.offsetWidth; d.classList.add("flash"); });
-  return true;
-}
-function goToMark(m) {
-  if (m.path !== S.path) return;
-  S.pendingMark = null;
-  if (!flashMark(m.id)) { S.pendingMark = m.id; viewer.currentPageNumber = m.page; }
-}
-
 // current selection → [{page, at, len, ntext, text}] — one entry per page the selection touches
 function selectionAnchors() {
   const sel = window.getSelection();
@@ -479,7 +457,6 @@ function createMark({ color = "yellow", style = "hl", memo = false } = {}) {
   window.getSelection().removeAllRanges();
   saveNotes();
   for (const k of parts) redrawMarks(k.page);
-  renderMarks();
   if (memo) {
     const d = document.querySelector(`.mk-rect[data-mid="${m.id}"]`);
     const r = d?.getBoundingClientRect();
@@ -518,21 +495,21 @@ pop.querySelectorAll(".sw").forEach((b) => (b.onclick = () => {
   if (!popMark) return;
   for (const k of groupOf(popMark)) k.color = b.dataset.color;
   pop.querySelectorAll(".sw").forEach((x) => x.classList.toggle("on", x === b));
-  saveNotes(); redrawGroup(popMark); renderMarks();
+  saveNotes(); redrawGroup(popMark);
 }));
 pop.querySelector('[data-act="ul"]').onclick = (e) => {
   if (!popMark) return;
   const style = popMark.style === "ul" ? "hl" : "ul";
   for (const k of groupOf(popMark)) k.style = style;
   e.currentTarget.classList.toggle("on", style === "ul");
-  saveNotes(); redrawGroup(popMark); renderMarks();
+  saveNotes(); redrawGroup(popMark);
 };
 pop.querySelector('[data-act="del"]').onclick = () => {
   if (!popMark) return;
   const m = popMark, grp = groupOf(m);
   S.notes.marks = S.notes.marks.filter((k) => !grp.includes(k));
   popMark = null; pop.hidden = true;
-  saveNotes(); for (const k of grp) redrawMarks(k.page); renderMarks();
+  saveNotes(); for (const k of grp) redrawMarks(k.page);
 };
 pop.querySelector('[data-act="explain"]').onclick = () => {
   if (!popMark) return;
@@ -545,50 +522,10 @@ pop.querySelector("textarea").oninput = (e) => {
   if (!popMark) return;
   popMark.memo = e.target.value;
   saveNotes();
-  renderMarks();
 };
 document.addEventListener("mousedown", (e) => {
   if (popMark && !pop.contains(e.target) && !e.target.closest(".mk-badge")) closeMarkPop();
 });
-
-// ---- 메모 tab
-function renderMarks() {
-  const marks = (S.notes.marks || []).filter((m) => leaderOf(m) === m).sort((a, b) => a.page - b.page || a.at - b.at);
-  $("#markCount").textContent = marks.length || "";
-  $("#marksEmpty").hidden = !!marks.length;
-  const list = $("#markList");
-  if (list.contains(document.activeElement) && document.activeElement.tagName === "TEXTAREA") return; // typing there
-  list.innerHTML = "";
-  for (const m of marks) {
-    const card = el("div", "mitem mk-" + m.color);
-    const head = el("div", "mhead");
-    const ko = m.path !== S.origPath ? ' <span class="tag">한글본</span>' : "";
-    head.innerHTML = `<span class="mtext${m.style === "ul" ? " ul" : ""}">${esc(groupText(m))}</span><span class="pg">p.${groupPages(m)}${ko}</span>`;
-    head.title = "클릭: 해당 위치로 이동";
-    head.onclick = () => goToMark(m);
-    const ta = el("textarea");
-    ta.placeholder = "메모…";
-    ta.value = m.memo || "";
-    ta.rows = Math.min(6, Math.max(1, (m.memo || "").split("\n").length));
-    ta.oninput = () => {
-      const had = !!m.memo;
-      m.memo = ta.value;
-      saveNotes();
-      if (had !== !!m.memo) redrawMarks(m.page);
-    };
-    const del = el("button", "x", "삭제");
-    del.onclick = () => {
-      const grp = groupOf(m);
-      S.notes.marks = S.notes.marks.filter((k) => !grp.includes(k));
-      saveNotes(); for (const k of grp) redrawMarks(k.page); renderMarks();
-    };
-    const foot = el("div", "mfoot");
-    foot.innerHTML = `<span>${new Date(m.created).toLocaleString("ko-KR", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" })}</span>`;
-    foot.append(del);
-    card.append(head, ta, foot);
-    list.append(card);
-  }
-}
 
 // ---------------------------------------------------------------- figure / table hover → explain
 const figHover = el("div", "fig-hover");
@@ -634,16 +571,6 @@ figBtn.onclick = (e) => {
     anchor: { x: f.bbox[0] / size[0], y: f.bbox[3] / size[1] },
   });
 };
-function scrollToFig(t) {
-  const f = (S.figs.pages[t.fig.page] || []).find((x) => x.id === t.fig.id);
-  const size = S.figs.sizes[t.fig.page];
-  const pv = viewer.getPageView(t.fig.page - 1);
-  if (!f || !size || !pv) { viewer.currentPageNumber = t.fig.page; return; }
-  const pr = pv.div.getBoundingClientRect(), cr = container.getBoundingClientRect();
-  const y = pr.top - cr.top + container.scrollTop + (f.bbox[1] / size[1]) * pr.height;
-  container.scrollTo({ top: Math.max(0, y - 40) });
-}
-
 function redecorateAll() {
   // re-render text layers so highlights reflect new notes/annotations
   for (let i = 0; i < viewer.pagesCount; i++) {
@@ -874,13 +801,6 @@ function saveNotes(orig = S.origPath, notes = S.notes) {
   }, 300);
 }
 
-function setTab(name) {
-  setSide("panel-hidden", false); // explaining / opening a quiz brings the panel back
-  document.querySelectorAll(".tabs button[data-tab]").forEach((b) => b.classList.toggle("on", b.dataset.tab === name));
-  document.querySelectorAll(".tab").forEach((t) => t.classList.toggle("on", t.id === "tab-" + name));
-}
-document.querySelectorAll(".tabs button[data-tab]").forEach((b) => (b.onclick = () => setTab(b.dataset.tab)));
-
 function newThread({ text, page, mode, question, label, fig, anchor }) {
   hideMenu();
   window.getSelection().removeAllRanges();
@@ -892,7 +812,6 @@ function newThread({ text, page, mode, question, label, fig, anchor }) {
   if (fig) t.fig = fig;
   if (anchor) t.anchor = anchor;
   S.notes.threads.unshift(t);
-  renderThreads();
   openBox(t);
   runTurn(t, fig ? { path: t.path, figure: fig, title: true } : { text, page, mode, question, title: true });
 }
@@ -912,7 +831,6 @@ function titleOf(t) {
 }
 
 const RUNNING = new Map(); // thread id -> AbortController
-const viewsOf = (t) => [document.getElementById("t-" + t.id), BOXES.get(t.id)].filter(Boolean);
 function msgEl(m) {
   const b = el("div", "msg " + (m.role === "user" ? "user" : "bot md"));
   if (m.role === "user") b.textContent = m.content; else b.innerHTML = renderMd(m.content);
@@ -922,24 +840,25 @@ async function runTurn(t, payload) {
   const orig = S.origPath, notes = S.notes; // the user may open another paper meanwhile
   const msg = { role: "assistant", content: "" };
   t.messages.push(msg);
-  const outs = viewsOf(t).map((v) => { const d = el("div", "msg bot md pending"); v.querySelector(".msgs").append(d); return d; });
   const ctrl = new AbortController();
   RUNNING.set(t.id, ctrl);
-  viewsOf(t).forEach((v) => v.classList.add("busy"));
+  const box = () => BOXES.get(t.id), out = () => box()?.querySelector(".msg.pending"); // the box can be rebuilt meanwhile
+  if (box()) { box().classList.add("busy"); box().querySelector(".msgs").append(el("div", "msg bot md pending")); }
   const take = (txt) => {
     const { title, body } = splitTitle(txt);
     if (title && title !== t.title && payload.title) { t.title = title; syncTitle(t); }
     msg.content = body;
   };
   try {
-    take(await streamAsk({ path: t.path, ...payload }, (txt) => { take(txt); outs.forEach((o) => liveRender(o, msg.content)); followPin(t); }, ctrl.signal));
+    take(await streamAsk({ path: t.path, ...payload }, (txt) => { take(txt); if (out()) liveRender(out(), msg.content); followPin(t); }, ctrl.signal));
   } catch (e) {
     msg.content += e.name === "AbortError" ? "\n\n*(중지됨)*" : `\n\n⚠️ ${e.message}`;
   }
   RUNNING.delete(t.id);
-  for (const o of outs) { cancelAnimationFrame(o._raf); o.classList.remove("pending"); o.innerHTML = renderMd(msg.content); }
+  const o = out();
+  if (o) { cancelAnimationFrame(o._raf); o.classList.remove("pending"); o.innerHTML = renderMd(msg.content); }
   followPin(t);
-  viewsOf(t).forEach((v) => v.classList.remove("busy"));
+  box()?.classList.remove("busy");
   if (!notes.threads.includes(t)) return; // deleted while answering
   saveNotes(orig, notes);
   if (notes === S.notes && t.messages.length === 2) redecorateAll();
@@ -954,11 +873,10 @@ function followUp(t, v) {
   const history = t.messages.map((m) => ({ role: m.role, content: m.content }));
   const m = { role: "user", content: v };
   t.messages.push(m);
-  for (const view of viewsOf(t)) {
-    const ub = msgEl(m), ms = view.querySelector(".msgs");
-    ms.append(ub);
-    if (view.classList.contains("ask-box")) { view._pin = ub; ms.scrollTop = ms.scrollHeight; }
-  }
+  const b = BOXES.get(t.id), ms = b.querySelector(".msgs");
+  b._pin = msgEl(m);
+  ms.append(b._pin);
+  ms.scrollTop = ms.scrollHeight;
   runTurn(t, t.fig ? { path: t.path, figure: t.fig, question: v, history } : { text: t.text, page: t.page, question: v, history });
   return true;
 }
@@ -967,24 +885,24 @@ function deleteThread(t) {
   S.notes.threads = S.notes.threads.filter((x) => x !== t);
   BOXES.get(t.id)?.remove();
   BOXES.delete(t.id);
-  document.getElementById("t-" + t.id)?.remove();
   saveNotes();
   redecorateAll();
-  $("#trCount").textContent = S.notes.threads.filter(isTr).length || "";
 }
 
 // ---------------------------------------------------------------- answer boxes on the page
 // One element per thread, hung under its passage. PDF.js drops foreign nodes when it re-renders a page,
-// so decoratePage() re-attaches them. t.box = { open, w, h, x, y }; without it only the highlight shows.
+// so decoratePage() re-attaches them. t.box = { open, w, h, x, y }. A thread saved before boxes existed has none:
+// its highlight opens it, or a folded box shows when there is no highlight to click.
+// QB = the open quiz question, a pseudo thread { id: "quiz", quiz: item, … } that shares the frame.
 const BOXES = new Map();
-let boxZ = 10;
+let boxZ = 10, QB = null;
 const ICON = {
   spark: '<svg class="ic" viewBox="0 0 24 24"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M12 8l1.2 2.8L16 12l-2.8 1.2L12 16l-1.2-2.8L8 12l2.8-1.2z"/></svg>',
   trash: '<svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg>',
   min: '<svg class="ic" viewBox="0 0 24 24"><path d="M20 4l-6 6M14 5v5h5M4 20l6-6M5 14h5v5"/></svg>',
   max: '<svg class="ic" viewBox="0 0 24 24"><path d="M14 10l6-6M15 4h5v5M10 14l-6 6M4 15v5h5"/></svg>',
 };
-function clearBoxes() { BOXES.forEach((b) => b.remove()); BOXES.clear(); }
+function clearBoxes() { BOXES.forEach((b) => b.remove()); BOXES.clear(); QB = null; }
 function syncTitle(t) {
   const b = BOXES.get(t.id);
   if (b) { b.querySelector(".bt").textContent = titleOf(t); b.querySelector(".bt").title = titleOf(t); }
@@ -995,7 +913,7 @@ function anchorOf(t, pageDiv) {
     const f = (S.figs.pages[t.page] || []).find((x) => x.id === t.fig.id), size = S.figs.sizes[t.page];
     if (f && size) return (t.anchor = { x: f.bbox[0] / size[0], y: f.bbox[3] / size[1] });
   }
-  const hl = [...pageDiv.querySelectorAll(`.ex-hl[data-tid="${t.id}"]`)].map((x) => x.getBoundingClientRect());
+  const hl = [...pageDiv.querySelectorAll(t.quiz ? `.kq-hl[data-qid="${t.quiz.id}"]` : `.ex-hl[data-tid="${t.id}"]`)].map((x) => x.getBoundingClientRect());
   const a = hl.length && anchorFrom(hl, pageDiv);
   return a ? (t.anchor = a) : { x: 0.1, y: 0.05 };
 }
@@ -1007,17 +925,21 @@ function layoutBox(t, b, pageDiv) {
   b.style.height = s.open && s.h ? s.h + "px" : "";
   // boxes on the same passage are staggered so none hides another
   const list = S.notes.threads.filter((o) => o.box && o.path === t.path && o.page === t.page && o.anchor && Math.abs(o.anchor.y - a.y) < 0.004 && Math.abs(o.anchor.x - a.x) < 0.05);
-  const n = s.x == null ? Math.max(0, list.length - 1 - list.indexOf(t)) : 0;
+  const n = s.x == null && list.includes(t) ? Math.max(0, list.length - 1 - list.indexOf(t)) : 0;
   const x = (s.x ?? a.x) * 100, y = (s.y ?? a.y) * 100;
   b.style.left = s.open ? `max(0px, min(${x}%, calc(100% - ${w}px)))` : `min(${x}%, calc(100% - 120px))`;
   b.style.top = `calc(${y}% + ${s.x == null ? 6 + n * 42 : 0}px)`;
 }
 function attachBoxes(pageNumber, pageDiv) {
-  const mine = S.notes.threads.filter((t) => t.box && t.page === pageNumber && t.path === S.path);
+  const here = (t) => t.page === pageNumber && t.path === S.path;
+  const mine = S.notes.threads.filter(here);
+  for (const t of mine) if (!t.box && !pageDiv.querySelector(`.ex-hl[data-tid="${t.id}"]`)) t.box = { open: false };
+  if (QB && here(QB)) mine.push(QB);
   let layer = pageDiv.querySelector(":scope > .ask-layer");
   if (!layer) { if (!mine.length) return; layer = el("div", "ask-layer"); pageDiv.append(layer); }
   for (const t of mine) {
-    const b = BOXES.get(t.id) || makeBox(t);
+    if (!t.box) continue;
+    const b = BOXES.get(t.id) || (t.quiz ? makeQuizBox(t) : makeBox(t));
     if (b.parentElement !== layer) { // re-attaching resets scroll positions
       layer.append(b);
       b.querySelector(".msgs").scrollTop = b._st || 0;
@@ -1077,7 +999,9 @@ function makeBox(t) {
   const msgs = b.querySelector(".msgs"), ta = b.querySelector("textarea"), form = b.querySelector("form");
   t.messages.forEach((m, i) => {
     if (i === 0 && (t.mode || t.fig)) return; // "설명", "번역" … the title already says it
-    msgs.append(msgEl(m));
+    const d = msgEl(m);
+    if (RUNNING.has(t.id) && m === t.messages.at(-1)) d.classList.add("pending");
+    msgs.append(d);
   });
   if (RUNNING.has(t.id)) b.classList.add("busy");
   msgs.addEventListener("scroll", () => { if (b.isConnected) b._st = msgs.scrollTop; }, { passive: true });
@@ -1092,6 +1016,11 @@ function makeBox(t) {
     e.preventDefault();
     if (followUp(t, ta.value.trim())) { ta.value = ""; fit(); }
   };
+  frame(t, b);
+  return b;
+}
+// move by the title bar, resize by the corner
+function frame(t, b) {
   dragging(b.querySelector(".bh"), () => {
     const pr = b.closest(".page").getBoundingClientRect(), r = b.getBoundingClientRect();
     let x, y;
@@ -1109,59 +1038,20 @@ function makeBox(t) {
       end() { store.set("boxW", Math.round(w)); setBox(t, { w: Math.round(w), h: Math.round(h) }); },
     };
   });
+}
+function makeQuizBox(t) {
+  const it = t.quiz, b = el("div", "ask-box quiz-box");
+  b.innerHTML = `<div class="bh"><span class="qnum">Q${it.id}</span><span class="bt">${esc(ROLE_KO[it.role] || it.role || "핵심 문장")}</span>
+      <button type="button" class="del" title="닫기">✕</button></div><div class="msgs"></div><div class="rz" title="크기 조절"></div>`;
+  b.querySelector(".msgs").append(quizBody(it, b));
+  b.querySelector(".del").onclick = closeQuiz;
+  BOXES.set(t.id, b);
+  frame(t, b);
   return b;
 }
+function closeQuiz() { BOXES.get("quiz")?.remove(); BOXES.delete("quiz"); QB = null; }
 
-function threadCard(t) {
-  const card = el("div", "thread");
-  card.id = "t-" + t.id;
-  const q = el("blockquote", "quote" + (t.fig ? " fig" : ""));
-  if (t.fig) {
-    const src = window.PRWEB.fig(t.path, t.fig.id);
-    q.innerHTML = `<span class="pg">p.${t.fig.page}</span><b>${esc(t.fig.label)}</b><img loading="lazy" onerror="this.onerror=null;this.alt='그림은 원본 PDF에서 확인하세요'" src="${src}" alt="${esc(t.fig.label)}">`;
-  } else q.innerHTML = `<span class="pg">p.${t.page ?? "?"}</span>${esc(t.text)}`;
-  q.title = "클릭: 해당 위치로 이동";
-  q.onclick = () => {
-    q.classList.toggle("open");
-    if (t.path !== S.path) return;
-    if (t.fig) scrollToFig(t);
-    else if (t.page) {
-      const hit = document.querySelector(`.ex-hl[data-tid="${t.id}"]`);
-      if (hit) scrollWithin(container, hit); else viewer.currentPageNumber = t.page;
-    }
-    openBox(t);
-  };
-  const meta = el("div", "meta");
-  meta.innerHTML = `<span>${new Date(t.created).toLocaleString("ko-KR", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" })}</span>`;
-  const stop = el("button", "x stop", "중지");
-  stop.onclick = () => RUNNING.get(t.id)?.abort();
-  const del = el("button", "x", "삭제");
-  del.onclick = () => deleteThread(t);
-  meta.append(stop, del);
-  const msgs = el("div", "msgs");
-  for (const m of t.messages) msgs.append(msgEl(m));
-  if (RUNNING.has(t.id)) card.classList.add("busy");
-  const f = el("form", "followup");
-  f.innerHTML = `<input placeholder="이어서 질문…" autocomplete="off"><button class="btn">보내기</button>`;
-  f.onsubmit = (e) => {
-    e.preventDefault();
-    const inp = f.querySelector("input");
-    if (followUp(t, inp.value.trim())) inp.value = "";
-  };
-  card.append(q, meta, msgs, f);
-  return card;
-}
-// 해석 (translate) threads live in their own tab; everything else is 설명
 const isTr = (t) => t.mode === "translate" && !t.fig;
-function renderThreads() {
-  const ex = $("#threads"), tr = $("#trThreads");
-  ex.innerHTML = tr.innerHTML = "";
-  let n = 0;
-  for (const t of S.notes.threads) {
-    if (isTr(t)) { tr.append(threadCard(t)); n++; } else ex.append(threadCard(t));
-  }
-  $("#trCount").textContent = n || "";
-}
 
 // ---------------------------------------------------------------- quiz
 const ROLE_KO = { problem: "문제", claim: "주장", method: "방법", insight: "통찰", result: "결과", evidence: "근거", limitation: "한계", definition: "정의", setup: "설정" };
@@ -1214,9 +1104,10 @@ async function generateQuiz() {
       S.ann = result;
       S.notes.quiz = {};
       saveNotes();
+      closeQuiz();
       renderQuiz();
       redecorateAll();
-      setTab("quiz");
+      $("#quizPop").hidden = false;
     }
   } catch (e) {
     GEN[path] = { ...(GEN[path] || {}), error: e.message };
@@ -1231,13 +1122,15 @@ function renderQuiz() {
   const g = GEN[S.origPath];
   $("#quizCount").textContent = items.length ? items.length : "";
   $("#hlWrap").hidden = !items.length;
+  $("#quizOpen").hidden = !S.origPath;
+  $("#quizOpen").classList.toggle("none", !items.length);
   if (!items.length) {
     intro.innerHTML = `<div class="hint">이 논문에는 아직 핵심 문장 퀴즈가 없어요.<br>
       <button class="btn q big" id="genBtn">✦ Opus로 핵심 문장 퀴즈 만들기</button><br>
       <span class="sub">핵심 문장 ~10개를 골라 본문에 하이라이트하고, 읽으면서 생각할 질문을 붙여요.</span></div>
       <div id="genSlot">${genBox()}</div>`;
   } else {
-    intro.innerHTML = `<div class="qtop"><span>핵심 문장 ${items.length}개 — 본문의 <b style="color:var(--q)">Q</b> 배지나 아래 버튼을 눌러 질문을 보고, 읽으면서 답해 보세요.</span>
+    intro.innerHTML = `<div class="qtop"><span>핵심 문장 ${items.length}개 — 누르면 그 문장으로 가서 질문이 열려요. 본문의 <b style="color:var(--q)">Q</b> 배지를 눌러도 됩니다.</span>
       <button class="btn" id="genBtn" title="Opus로 다시 생성">다시 만들기</button></div>
       <div id="genSlot">${genBox()}</div>` +
       (S.ann.summary ? `<div class="summary md">${renderMd(S.ann.summary)}</div>` : "");
@@ -1248,18 +1141,17 @@ function renderQuiz() {
   b.disabled = !!(g && !g.error);
 }
 
+const quizState = (it) => (S.notes.quiz[it.id] ||= { answers: {}, feedback: {}, done: false });
 function quizCard(it) {
-  const st = (S.notes.quiz[it.id] ||= { answers: {}, feedback: {}, done: false });
-  const card = el("div", "qitem" + (st.done ? " done" : ""));
+  const card = el("button", "qitem" + (S.notes.quiz[it.id]?.done ? " done" : ""));
   card.id = "q-" + it.id;
-  const head = el("div", "qhead");
-  head.innerHTML = `<span class="qnum">Q${it.id}</span>
+  card.innerHTML = `<span class="qnum">Q${it.id}</span>
     <span class="qtext">${it.role ? `<span class="role">${esc(ROLE_KO[it.role] || it.role)}</span>` : ""}${esc(it.text)} <span class="pg">p.${it.page}${it.section ? " · " + esc(it.section) : ""}</span></span>`;
-  const qb = el("button", "btn q qbtn", "퀴즈");
-  head.append(qb);
-  head.onclick = (e) => { if (e.target === qb) return; goToQ(it); };
-  qb.onclick = () => openQuiz(it.id, { scroll: true });
-
+  card.onclick = () => { $("#quizPop").hidden = true; openQuiz(it.id, { scroll: true }); };
+  return card;
+}
+function quizBody(it, box) {
+  const st = quizState(it);
   const body = el("div", "quiz");
   (it.questions || []).forEach((qq, qi) => {
     const q = typeof qq === "string" ? { q: qq } : qq;
@@ -1299,27 +1191,30 @@ function quizCard(it) {
   const doneBtn = el("button", "btn", st.done ? "✓ 완료됨" : "완료 표시");
   doneBtn.onclick = () => {
     st.done = !st.done;
-    card.classList.toggle("done", st.done);
+    box.classList.toggle("done", st.done);
+    document.getElementById("q-" + it.id)?.classList.toggle("done", st.done);
     doneBtn.textContent = st.done ? "✓ 완료됨" : "완료 표시";
     document.querySelectorAll(".kq-badge").forEach((b) => { if (b.textContent === `Q${it.id}`) b.classList.toggle("done", st.done); });
     saveNotes();
   };
   doneRow.append(doneBtn);
   body.append(doneRow);
-  card.append(head, body);
-  return card;
+  box.classList.toggle("done", st.done);
+  return body;
 }
 
 function openQuiz(id, { scroll }) {
-  setTab("quiz");
   const it = S.ann?.items.find((x) => x.id === id);
   if (!it) return;
-  document.querySelectorAll(".qitem").forEach((c) => c.classList.toggle("active", c.id === "q-" + id));
-  const card = document.getElementById("q-" + id);
-  card.classList.add("open");
-  scrollWithin($("#tab-quiz"), card, 0.02);
+  const again = QB?.quiz === it;
+  closeQuiz();
+  if (again && !scroll) return; // the badge toggles its box
   if (scroll) goToQ(it); else flashQ(id);
+  QB = { id: "quiz", quiz: it, path: S.path, page: it.page, box: {}, messages: [] };
+  openBox(QB);
 }
+$("#quizOpen").onclick = () => ($("#quizPop").hidden = !$("#quizPop").hidden);
+document.addEventListener("mousedown", (e) => { if (!e.target.closest("#quizPop, #quizOpen")) $("#quizPop").hidden = true; });
 
 // ---------------------------------------------------------------- boot
 await loadLibrary();

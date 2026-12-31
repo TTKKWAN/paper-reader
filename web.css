@@ -2,4 +2,7 @@
 .web-foot button { font: inherit; margin-right: 6px; cursor: pointer; }
 .web-foot p { margin: 6px 0 0; }
 /* features that need the local server */
-#mvAdd, #genBtn, #model { display: none !important; }
+#mvAdd, #genBtn, body:not(.paired) #model { display: none !important; }
+.web-foot .pair { margin-bottom: 6px; }
+.web-foot .pair span { color: #2f9e5a; }
+#quizOpen.none { display: none; }
