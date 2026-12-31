@@ -173,6 +173,7 @@ async function openPaper(path, { keepNotes = false, page = null } = {}) {
     ]);
     if (S.path !== path) return;
     S.ann = ann;
+    clearBoxes();
     S.notes = Array.isArray(notes) ? { threads: notes, quiz: {}, marks: [] } : { threads: [], quiz: {}, marks: [], ...notes };
     renderThreads();
     renderQuiz();
@@ -213,9 +214,10 @@ $("#koToggle").onclick = () => {
 // ---------------------------------------------------------------- text matching
 // Normalise to [a-z0-9] only so PDF line breaks, hyphenation, ligatures, and spacing don't matter.
 const normChar = (c) => c.normalize("NFKD").toLowerCase().replace(/[^a-z0-9]/g, "");
-const normStr = (s) => [...s].map(normChar).join("");
+const rawChar = (c) => (/\s/.test(c) ? "" : c.normalize("NFC"));
+const normStr = (s, nc = normChar) => [...s].map(nc).join("");
 
-function pageIndex(textLayerDiv) {
+function pageIndex(textLayerDiv, nchar = normChar) {
   const nodes = [];
   const walker = document.createTreeWalker(textLayerDiv, NodeFilter.SHOW_TEXT);
   let n;
@@ -225,15 +227,17 @@ function pageIndex(textLayerDiv) {
   nodes.forEach((node, ni) => {
     const t = node.nodeValue;
     for (let i = 0; i < t.length; i++) {
-      const nc = normChar(t[i]);
+      const nc = nchar(t[i]);
       for (const ch of nc) { norm += ch; map.push([ni, i]); }
     }
   });
-  return { nodes, norm, map };
+  return { nodes, norm, map, div: textLayerDiv };
 }
 
 function findSpan(idx, text) {
-  const target = normStr(text);
+  const ko = /[가-힣]/.test(text);
+  if (ko) idx = idx.raw ||= pageIndex(idx.div, rawChar);
+  const target = normStr(text, ko ? rawChar : normChar);
   if (target.length < 8) return null;
   let at = idx.norm.indexOf(target);
   let len = target.length;
@@ -342,6 +346,8 @@ function decoratePage(pageNumber, pageDiv) {
     b.onclick = (e) => { e.stopPropagation(); const r = b.getBoundingClientRect(); openMarkPop(m.id, r.right, r.bottom); };
     layer.append(b);
   }
+
+  attachBoxes(pageNumber, pageDiv);
 
   if (S.pendingFocus != null) {
     const target = tl.querySelector(`.kq-hl[data-qid="${S.pendingFocus}"]`);
@@ -532,7 +538,8 @@ pop.querySelector('[data-act="explain"]').onclick = () => {
   if (!popMark) return;
   const m = popMark;
   closeMarkPop();
-  newThread({ text: groupText(m), page: m.page, mode: "explain", label: "설명" });
+  const d = [...document.querySelectorAll(`.mk-rect[data-mid="${m.id}"]`)].at(-1), pg = d?.closest(".page");
+  newThread({ text: groupText(m), page: m.page, mode: "explain", label: "설명", anchor: pg && anchorFrom([d.getBoundingClientRect()], pg) });
 };
 pop.querySelector("textarea").oninput = (e) => {
   if (!popMark) return;
@@ -591,7 +598,7 @@ let figCur = null;
 function hideFig() { figCur = null; figHover.remove(); }
 function figAt(e) {
   const pageEl = e.target.closest?.(".page");
-  if (!pageEl) return null;
+  if (!pageEl || e.target.closest(".ask-box")) return null;
   const n = +pageEl.dataset.pageNumber;
   const figs = S.figs.pages[n], size = S.figs.sizes[n];
   if (!figs || !size) return null;
@@ -601,7 +608,7 @@ function figAt(e) {
   return f ? { pageEl, n, f, size } : null;
 }
 container.addEventListener("mousemove", (e) => {
-  if (e.buttons || !menu.hidden) return hideFig();
+  if (e.buttons || !menu.hidden || !ask.hidden) return hideFig();
   const hit = figAt(e);
   if (!hit) return hideFig();
   if (figCur?.f === hit.f && figHover.parentElement === hit.pageEl) return;
@@ -619,11 +626,12 @@ container.addEventListener("mouseleave", hideFig);
 figBtn.onclick = (e) => {
   e.stopPropagation();
   if (!figCur) return;
-  const { n, f } = figCur;
+  const { n, f, size } = figCur;
   hideFig();
   newThread({
     page: n, text: null, label: `${f.label} 설명`,
     fig: { page: n, id: f.id, label: f.label, kind: f.kind },
+    anchor: { x: f.bbox[0] / size[0], y: f.bbox[3] / size[1] },
   });
 };
 function scrollToFig(t) {
@@ -669,6 +677,7 @@ function goToQ(it) {
 }
 
 container.addEventListener("click", (e) => {
+  if (e.target.closest(".ask-box")) return;
   if (window.getSelection().isCollapsed && !e.target.closest(".kq-badge, .mk-badge, .fig-btn")) {
     const mid = markAtPoint(e.clientX, e.clientY, e.target.closest(".page"));
     if (mid) return openMarkPop(mid, e.clientX, e.clientY, { focus: true });
@@ -677,66 +686,134 @@ container.addEventListener("click", (e) => {
   if (q && window.getSelection().isCollapsed) return openQuiz(+q.dataset.qid, { scroll: false });
   const t = e.target.closest(".ex-hl");
   if (t && window.getSelection().isCollapsed) {
-    const tab = t.classList.contains("tr") ? "translate" : "explain";
-    setTab(tab);
-    const card = document.getElementById("t-" + t.dataset.tid);
-    if (card) scrollWithin($("#tab-" + tab), card, 0.02);
+    const th = S.notes.threads.find((x) => x.id === t.dataset.tid);
+    if (th) openBox(th);
   }
 });
 $("#showHl").onchange = (e) => document.body.classList.toggle("hide-hl", !e.target.checked);
 
 // ---------------------------------------------------------------- selection menu
-const menu = $("#selMenu");
+const menu = $("#selMenu"), ask = $("#askPop"), askText = ask.querySelector("textarea");
 let selCtx = null;
 function cleanSel(s) {
   return s.replace(/(\w)-\s*\n\s*(\w)/g, "$1$2").replace(/\s*\n\s*/g, " ").replace(/\s{2,}/g, " ").trim();
 }
+// where a box hangs: left edge and bottom of the passage's last line, as fractions of the page
+function anchorFrom(rects, pageEl) {
+  const pr = pageEl.getBoundingClientRect();
+  const on = rects.filter((r) => r.width > 0.5 && r.bottom > pr.top && r.bottom <= pr.bottom + 2);
+  if (!on.length) return null;
+  const b = Math.max(...on.map((r) => r.bottom));
+  const l = Math.min(...on.filter((r) => b - r.bottom < 4).map((r) => r.left));
+  return { x: (l - pr.left) / pr.width, y: (b - pr.top) / pr.height };
+}
+function place(box, x, top, bottom) { // below the line, or above it when there is no room
+  const w = box.offsetWidth, h = box.offsetHeight;
+  const y = bottom + 8 + h > innerHeight - 8 ? top - h - 8 : bottom + 8;
+  box.style.left = Math.min(Math.max(8, x), innerWidth - w - 8) + "px";
+  box.style.top = Math.min(Math.max(8, y), innerHeight - h - 8) + "px";
+}
 document.addEventListener("mouseup", (e) => {
-  if (menu.contains(e.target)) return;
+  if (menu.contains(e.target) || ask.contains(e.target) || e.target.closest?.(".ask-box")) return;
+  if (!ask.hidden) { if (askText.value.trim()) return; closeAsk(); }
   setTimeout(() => {
     const sel = window.getSelection();
     const text = sel.toString();
-    if (!text.trim() || !container.contains(sel.anchorNode)) { hideMenu(); return; }
-    const pageEl = sel.anchorNode.parentElement?.closest(".page");
-    const page = pageEl ? +pageEl.dataset.pageNumber : null;
-    selCtx = { raw: text, text: cleanSel(text), page };
+    const node = sel.anchorNode?.parentElement;
+    if (!text.trim() || !container.contains(sel.anchorNode) || node?.closest(".ask-box")) { hideMenu(); return; }
+    const pageEl = node?.closest(".page");
+    const rects = [...sel.getRangeAt(0).getClientRects()];
     // Anchor the menu to the selected line nearest the mouse-up point. (The range's bounding box can be
     // taller than the window when the drag crosses pages, which used to push the menu off-screen.)
     const px = e.clientX || innerWidth / 2, py = e.clientY || innerHeight / 2;
     let best = null, bd = Infinity;
-    for (const r of sel.getRangeAt(0).getClientRects()) {
+    for (const r of rects) {
       if (r.width < 1 || r.bottom < 0 || r.top > innerHeight) continue;
       const d = Math.abs((r.top + r.bottom) / 2 - py) * 4 + Math.max(0, r.left - px, px - r.right);
       if (d < bd) { bd = d; best = r; }
     }
-    const top = best ? best.top : py - 10, bottom = best ? best.bottom : py + 10;
+    selCtx = {
+      text: cleanSel(text), page: pageEl ? +pageEl.dataset.pageNumber : null, pageEl, rects,
+      anchor: pageEl && anchorFrom(rects, pageEl), at: [px, best ? best.top : py - 10, best ? best.bottom : py + 10],
+    };
     menu.hidden = false;
-    const mw = menu.offsetWidth, mh = menu.offsetHeight;
-    const x = Math.min(Math.max(8, px - mw / 2), innerWidth - mw - 8);
-    let y = top - mh - 8;
-    if (y < 50) y = bottom + 8;
-    y = Math.min(Math.max(8, y), innerHeight - mh - 8);
-    menu.style.left = x + "px";
-    menu.style.top = y + "px";
+    place(menu, ...selCtx.at);
   }, 10);
 });
 function hideMenu() { menu.hidden = true; }
-container.addEventListener("scroll", hideMenu, { passive: true });
-document.addEventListener("keydown", (e) => { if (e.key === "Escape") { hideMenu(); closeMarkPop(); } });
-menu.querySelectorAll("button[data-mode]").forEach((b) => (b.onclick = () => {
-  if (selCtx) newThread({ ...selCtx, mode: b.dataset.mode, label: b.textContent });
-}));
-menu.querySelectorAll(".sw").forEach((b) => (b.onclick = () => createMark({ color: b.dataset.color })));
+const lastColor = () => store.get("hlColor", "yellow");
+function markColors() { menu.querySelectorAll(".sw").forEach((b) => b.classList.toggle("on", b.dataset.color === lastColor())); }
+markColors();
+const highlight = (color = lastColor()) => { store.set("hlColor", color); markColors(); createMark({ color }); };
+const askMode = (b) => {
+  if (selCtx) newThread({ text: selCtx.text, page: selCtx.page, anchor: selCtx.anchor, mode: b.dataset.mode, label: b.dataset.label });
+};
+menu.querySelectorAll("button[data-mode]").forEach((b) => (b.onclick = () => askMode(b)));
+menu.querySelectorAll(".sw").forEach((b) => (b.onclick = (e) => { e.stopPropagation(); highlight(b.dataset.color); }));
+menu.querySelector('[data-act="hl"]').onclick = () => highlight();
 menu.querySelector('[data-act="ul"]').onclick = () => createMark({ color: "pink", style: "ul" });
 menu.querySelector('[data-act="memo"]').onclick = () => createMark({ color: "yellow", memo: true });
+menu.querySelector('[data-act="ask"]').onclick = () => openAsk();
 // keep the text selection alive while clicking menu buttons
-menu.addEventListener("mousedown", (e) => { if (e.target.tagName !== "INPUT") e.preventDefault(); });
-$("#selAsk").onsubmit = (e) => {
+menu.addEventListener("mousedown", (e) => e.preventDefault());
+// e.code, not e.key: the shortcuts must also work while the Korean input source is on
+const KEYS = { KeyE: '[data-mode="explain"]', KeyT: '[data-mode="translate"]', KeyH: '[data-act="hl"]', KeyC: '[data-act="memo"]', Enter: '[data-act="ask"]' };
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") { hideMenu(); closeAsk(); closeMarkPop(); return; }
+  if (menu.hidden || e.metaKey || e.ctrlKey || e.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || !KEYS[e.code]) return;
   e.preventDefault();
-  const inp = $("#selAsk input");
-  if (selCtx && inp.value.trim()) newThread({ ...selCtx, question: inp.value.trim(), label: inp.value.trim() });
-  inp.value = "";
+  menu.querySelector(KEYS[e.code]).click();
+});
+
+// Enter sends, Shift+Enter breaks the line; the field grows with the text
+function growing(ta, max, send) {
+  const fit = () => { ta.style.height = "auto"; ta.style.height = Math.min(max, ta.scrollHeight + 2) + "px"; };
+  ta.addEventListener("input", fit);
+  ta.addEventListener("keydown", (e) => {
+    if (e.key !== "Enter" || e.shiftKey || e.isComposing || e.keyCode === 229) return;
+    e.preventDefault();
+    send();
+  });
+  return fit;
+}
+// ---- question box for the selected passage
+let ghosts = [];
+function openAsk() {
+  if (!selCtx) return;
+  hideMenu();
+  // focusing the field drops the browser's selection, so draw it ourselves
+  const pr = selCtx.pageEl?.getBoundingClientRect();
+  if (pr) for (const r of lineRects({ getClientRects: () => selCtx.rects })) {
+    const g = el("div", "sel-ghost");
+    Object.assign(g.style, {
+      left: ((r.l - pr.left) / pr.width) * 100 + "%", top: ((r.t - pr.top) / pr.height) * 100 + "%",
+      width: ((r.r - r.l) / pr.width) * 100 + "%", height: ((r.b - r.t) / pr.height) * 100 + "%",
+    });
+    selCtx.pageEl.append(g);
+    ghosts.push(g);
+  }
+  ask.hidden = false;
+  askText.value = "";
+  askText.style.height = "";
+  place(ask, ...selCtx.at);
+  askText.focus({ preventScroll: true });
+}
+function closeAsk() { ask.hidden = true; ghosts.forEach((g) => g.remove()); ghosts = []; }
+ask.querySelector(".close").onclick = closeAsk;
+growing(askText, 320, () => ask.requestSubmit());
+ask.onsubmit = (e) => {
+  e.preventDefault();
+  const q = askText.value.trim();
+  if (!q || !selCtx) return;
+  closeAsk();
+  newThread({ text: selCtx.text, page: selCtx.page, anchor: selCtx.anchor, question: q, label: q });
 };
+let lastScroll = 0;
+container.addEventListener("scroll", () => {
+  hideMenu();
+  if (!ask.hidden) ask.style.top = parseFloat(ask.style.top) + lastScroll - container.scrollTop + "px"; // stay with the passage
+  lastScroll = container.scrollTop;
+}, { passive: true });
 
 // ---------------------------------------------------------------- markdown + math
 function renderMd(src) {
@@ -784,15 +861,15 @@ function liveRender(target, text) {
 }
 
 // ---------------------------------------------------------------- explanation threads
-let saveTimer;
-function saveNotes() {
-  clearTimeout(saveTimer);
-  saveTimer = setTimeout(() => {
+const saveTimers = {};
+function saveNotes(orig = S.origPath, notes = S.notes) {
+  clearTimeout(saveTimers[orig]);
+  saveTimers[orig] = setTimeout(() => {
     fetch("/api/notes", {
       method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ path: S.origPath, notes: S.notes }),
+      body: JSON.stringify({ path: orig, notes }),
     });
-    const p = S.papers.find((x) => x.path === S.origPath);
+    const p = S.papers.find((x) => x.path === orig);
     if (p) p.hasNotes = true;
   }, 300);
 }
@@ -804,44 +881,235 @@ function setTab(name) {
 }
 document.querySelectorAll(".tabs button[data-tab]").forEach((b) => (b.onclick = () => setTab(b.dataset.tab)));
 
-function newThread({ text, page, mode, question, label, fig }) {
+function newThread({ text, page, mode, question, label, fig, anchor }) {
   hideMenu();
   window.getSelection().removeAllRanges();
   const t = {
     id: Date.now().toString(36), path: S.path, page, text, mode: mode || null,
-    created: new Date().toISOString(),
+    created: new Date().toISOString(), box: { open: true },
     messages: [{ role: "user", content: label || "설명" }],
   };
   if (fig) t.fig = fig;
+  if (anchor) t.anchor = anchor;
   S.notes.threads.unshift(t);
-  const tab = isTr(t) ? "translate" : "explain";
-  setTab(tab);
   renderThreads();
-  $("#tab-" + tab).scrollTop = 0;
-  runTurn(t, fig ? { path: t.path, figure: fig } : { text, page, mode, question });
+  openBox(t);
+  runTurn(t, fig ? { path: t.path, figure: fig, title: true } : { text, page, mode, question, title: true });
 }
 
+// the answer's first line is "[[제목: …]]": it becomes the box title and is not shown in the text
+function splitTitle(s) {
+  const m = s.match(/^\s*\[\[\s*(?:제목\s*:)?\s*([^\]\n]*)\]\]\s*/);
+  if (m) return { title: m[1].trim(), body: s.slice(m[0].length) };
+  return { title: "", body: /^\s*\[(\[[^\]\n]{0,80}\]?)?$/.test(s) ? "" : s }; // title line still streaming
+}
+const cutTo = (s, n) => (s.length > n ? s.slice(0, n).trimEnd() + "…" : s);
+function titleOf(t) {
+  if (t.title) return cutTo(t.title, 24);
+  if (t.fig) return t.fig.label;
+  const gist = t.messages.find((m) => m.role === "assistant")?.content.match(/\*\*(.+?)\*\*/)?.[1];
+  return cutTo((gist || t.text || "설명").replace(/[$*`]/g, ""), 18);
+}
+
+const RUNNING = new Map(); // thread id -> AbortController
+const viewsOf = (t) => [document.getElementById("t-" + t.id), BOXES.get(t.id)].filter(Boolean);
+function msgEl(m) {
+  const b = el("div", "msg " + (m.role === "user" ? "user" : "bot md"));
+  if (m.role === "user") b.textContent = m.content; else b.innerHTML = renderMd(m.content);
+  return b;
+}
 async function runTurn(t, payload) {
+  const orig = S.origPath, notes = S.notes; // the user may open another paper meanwhile
   const msg = { role: "assistant", content: "" };
   t.messages.push(msg);
-  const card = document.getElementById("t-" + t.id);
-  const box = el("div", "msg bot md pending");
-  card.querySelector(".msgs").append(box);
+  const outs = viewsOf(t).map((v) => { const d = el("div", "msg bot md pending"); v.querySelector(".msgs").append(d); return d; });
   const ctrl = new AbortController();
-  const stop = card.querySelector(".stop");
-  stop.hidden = false;
-  stop.onclick = () => ctrl.abort();
+  RUNNING.set(t.id, ctrl);
+  viewsOf(t).forEach((v) => v.classList.add("busy"));
+  const take = (txt) => {
+    const { title, body } = splitTitle(txt);
+    if (title && title !== t.title && payload.title) { t.title = title; syncTitle(t); }
+    msg.content = body;
+  };
   try {
-    msg.content = await streamAsk(payload, (txt) => { msg.content = txt; liveRender(box, txt); }, ctrl.signal);
+    take(await streamAsk({ path: t.path, ...payload }, (txt) => { take(txt); outs.forEach((o) => liveRender(o, msg.content)); followPin(t); }, ctrl.signal));
   } catch (e) {
-    if (e.name !== "AbortError") msg.content += `\n\n⚠️ ${e.message}`;
-    else msg.content += "\n\n*(중지됨)*";
+    msg.content += e.name === "AbortError" ? "\n\n*(중지됨)*" : `\n\n⚠️ ${e.message}`;
   }
-  box.classList.remove("pending");
-  box.innerHTML = renderMd(msg.content);
-  stop.hidden = true;
+  RUNNING.delete(t.id);
+  for (const o of outs) { cancelAnimationFrame(o._raf); o.classList.remove("pending"); o.innerHTML = renderMd(msg.content); }
+  followPin(t);
+  viewsOf(t).forEach((v) => v.classList.remove("busy"));
+  if (!notes.threads.includes(t)) return; // deleted while answering
+  saveNotes(orig, notes);
+  if (notes === S.notes && t.messages.length === 2) redecorateAll();
+}
+// a follow-up's question moves to the top of the box as its answer grows, until the user scrolls
+function followPin(t) {
+  const b = BOXES.get(t.id);
+  if (b?._pin) requestAnimationFrame(() => { if (b._pin) b.querySelector(".msgs").scrollTop = b._pin.offsetTop - 12; });
+}
+function followUp(t, v) {
+  if (!v || RUNNING.has(t.id)) return false;
+  const history = t.messages.map((m) => ({ role: m.role, content: m.content }));
+  const m = { role: "user", content: v };
+  t.messages.push(m);
+  for (const view of viewsOf(t)) {
+    const ub = msgEl(m), ms = view.querySelector(".msgs");
+    ms.append(ub);
+    if (view.classList.contains("ask-box")) { view._pin = ub; ms.scrollTop = ms.scrollHeight; }
+  }
+  runTurn(t, t.fig ? { path: t.path, figure: t.fig, question: v, history } : { text: t.text, page: t.page, question: v, history });
+  return true;
+}
+function deleteThread(t) {
+  RUNNING.get(t.id)?.abort();
+  S.notes.threads = S.notes.threads.filter((x) => x !== t);
+  BOXES.get(t.id)?.remove();
+  BOXES.delete(t.id);
+  document.getElementById("t-" + t.id)?.remove();
   saveNotes();
-  if (t.messages.length === 2) redecorateAll();
+  redecorateAll();
+  $("#trCount").textContent = S.notes.threads.filter(isTr).length || "";
+}
+
+// ---------------------------------------------------------------- answer boxes on the page
+// One element per thread, hung under its passage. PDF.js drops foreign nodes when it re-renders a page,
+// so decoratePage() re-attaches them. t.box = { open, w, h, x, y }; without it only the highlight shows.
+const BOXES = new Map();
+let boxZ = 10;
+const ICON = {
+  spark: '<svg class="ic" viewBox="0 0 24 24"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M12 8l1.2 2.8L16 12l-2.8 1.2L12 16l-1.2-2.8L8 12l2.8-1.2z"/></svg>',
+  trash: '<svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg>',
+  min: '<svg class="ic" viewBox="0 0 24 24"><path d="M20 4l-6 6M14 5v5h5M4 20l6-6M5 14h5v5"/></svg>',
+  max: '<svg class="ic" viewBox="0 0 24 24"><path d="M14 10l6-6M15 4h5v5M10 14l-6 6M4 15v5h5"/></svg>',
+};
+function clearBoxes() { BOXES.forEach((b) => b.remove()); BOXES.clear(); }
+function syncTitle(t) {
+  const b = BOXES.get(t.id);
+  if (b) { b.querySelector(".bt").textContent = titleOf(t); b.querySelector(".bt").title = titleOf(t); }
+}
+function anchorOf(t, pageDiv) {
+  if (t.anchor) return t.anchor;
+  if (t.fig) {
+    const f = (S.figs.pages[t.page] || []).find((x) => x.id === t.fig.id), size = S.figs.sizes[t.page];
+    if (f && size) return (t.anchor = { x: f.bbox[0] / size[0], y: f.bbox[3] / size[1] });
+  }
+  const hl = [...pageDiv.querySelectorAll(`.ex-hl[data-tid="${t.id}"]`)].map((x) => x.getBoundingClientRect());
+  const a = hl.length && anchorFrom(hl, pageDiv);
+  return a ? (t.anchor = a) : { x: 0.1, y: 0.05 };
+}
+function layoutBox(t, b, pageDiv) {
+  const a = anchorOf(t, pageDiv), s = t.box;
+  b.classList.toggle("min", !s.open);
+  const w = s.w || store.get("boxW", 520);
+  b.style.width = s.open ? w + "px" : "";
+  b.style.height = s.open && s.h ? s.h + "px" : "";
+  // boxes on the same passage are staggered so none hides another
+  const list = S.notes.threads.filter((o) => o.box && o.path === t.path && o.page === t.page && o.anchor && Math.abs(o.anchor.y - a.y) < 0.004 && Math.abs(o.anchor.x - a.x) < 0.05);
+  const n = s.x == null ? Math.max(0, list.length - 1 - list.indexOf(t)) : 0;
+  const x = (s.x ?? a.x) * 100, y = (s.y ?? a.y) * 100;
+  b.style.left = s.open ? `max(0px, min(${x}%, calc(100% - ${w}px)))` : `min(${x}%, calc(100% - 120px))`;
+  b.style.top = `calc(${y}% + ${s.x == null ? 6 + n * 42 : 0}px)`;
+}
+function attachBoxes(pageNumber, pageDiv) {
+  const mine = S.notes.threads.filter((t) => t.box && t.page === pageNumber && t.path === S.path);
+  let layer = pageDiv.querySelector(":scope > .ask-layer");
+  if (!layer) { if (!mine.length) return; layer = el("div", "ask-layer"); pageDiv.append(layer); }
+  for (const t of mine) {
+    const b = BOXES.get(t.id) || makeBox(t);
+    if (b.parentElement !== layer) { // re-attaching resets scroll positions
+      layer.append(b);
+      b.querySelector(".msgs").scrollTop = b._st || 0;
+    }
+    layoutBox(t, b, pageDiv);
+  }
+}
+function setBox(t, patch) {
+  Object.assign((t.box ||= {}), patch);
+  const pv = viewer.getPageView(t.page - 1);
+  if (pv?.div.querySelector(".textLayer")) attachBoxes(t.page, pv.div);
+  if (t.messages.length > 1 && !RUNNING.has(t.id)) saveNotes();
+}
+function openBox(t) {
+  setBox(t, { open: true });
+  const b = BOXES.get(t.id);
+  if (!b?.isConnected) return;
+  b.style.zIndex = ++boxZ;
+  // make room for the whole box below its passage
+  const need = t.box.h || 460, over = b.getBoundingClientRect().top + need + 12 - container.getBoundingClientRect().bottom;
+  if (over > 0) container.scrollTop += over;
+}
+// pointer drag helper: onMove gets the distance from the start point
+function dragging(handle, start) {
+  handle.addEventListener("pointerdown", (e) => {
+    if (e.button || e.target.closest("button")) return;
+    e.preventDefault();
+    const go = start(), x0 = e.clientX, y0 = e.clientY;
+    let moved = false;
+    handle.setPointerCapture(e.pointerId);
+    const mv = (ev) => {
+      const dx = ev.clientX - x0, dy = ev.clientY - y0;
+      if (!moved && Math.hypot(dx, dy) < 4) return;
+      moved = true;
+      go.move(dx, dy);
+    };
+    const up = () => {
+      handle.removeEventListener("pointermove", mv);
+      handle.removeEventListener("pointerup", up);
+      handle.removeEventListener("pointercancel", up);
+      if (moved) go.end(); else go.click?.();
+    };
+    handle.addEventListener("pointermove", mv);
+    handle.addEventListener("pointerup", up);
+    handle.addEventListener("pointercancel", up);
+  });
+}
+function makeBox(t) {
+  const b = el("div", "ask-box");
+  b.innerHTML = `<div class="bh">${ICON.spark}<span class="bt"></span><button type="button" class="del" title="삭제">${ICON.trash}</button>
+      <button type="button" class="fold" title="접기">${ICON.min}</button><button type="button" class="unfold" title="펼치기">${ICON.max}</button></div>
+    <div class="msgs"></div>
+    <form class="bf"><textarea rows="1" placeholder="이어서 궁금한 점을 물어보세요."></textarea><button class="send" title="보내기 (Enter · 줄바꿈은 Shift+Enter)">↑</button><button type="button" class="stop" title="중지">■</button></form>
+    <div class="bn">AI는 실수할 수 있으니 원문에서 확인하세요</div><div class="rz" title="크기 조절"></div>`;
+  BOXES.set(t.id, b);
+  syncTitle(t);
+  const msgs = b.querySelector(".msgs"), ta = b.querySelector("textarea"), form = b.querySelector("form");
+  t.messages.forEach((m, i) => {
+    if (i === 0 && (t.mode || t.fig)) return; // "설명", "번역" … the title already says it
+    msgs.append(msgEl(m));
+  });
+  if (RUNNING.has(t.id)) b.classList.add("busy");
+  msgs.addEventListener("scroll", () => { if (b.isConnected) b._st = msgs.scrollTop; }, { passive: true });
+  for (const ev of ["wheel", "pointerdown"]) msgs.addEventListener(ev, () => (b._pin = null), { passive: true });
+  b.addEventListener("pointerdown", () => (b.style.zIndex = ++boxZ));
+  b.querySelector(".del").onclick = () => deleteThread(t);
+  b.querySelector(".fold").onclick = () => setBox(t, { open: false });
+  b.querySelector(".unfold").onclick = () => openBox(t);
+  b.querySelector(".stop").onclick = () => RUNNING.get(t.id)?.abort();
+  const fit = growing(ta, 160, () => form.requestSubmit());
+  form.onsubmit = (e) => {
+    e.preventDefault();
+    if (followUp(t, ta.value.trim())) { ta.value = ""; fit(); }
+  };
+  dragging(b.querySelector(".bh"), () => {
+    const pr = b.closest(".page").getBoundingClientRect(), r = b.getBoundingClientRect();
+    let x, y;
+    return {
+      move(dx, dy) { x = (r.left + dx - pr.left) / pr.width; y = (r.top + dy - pr.top) / pr.height; b.style.left = x * 100 + "%"; b.style.top = y * 100 + "%"; },
+      end() { setBox(t, { x: Math.min(0.97, Math.max(0, x)), y: Math.min(0.99, Math.max(0, y)) }); },
+      click() { if (!t.box.open) openBox(t); },
+    };
+  });
+  dragging(b.querySelector(".rz"), () => {
+    const r = b.getBoundingClientRect();
+    let w, h;
+    return {
+      move(dx, dy) { w = Math.max(280, r.width + dx); h = Math.max(200, r.height + dy); b.style.width = w + "px"; b.style.height = h + "px"; },
+      end() { store.set("boxW", Math.round(w)); setBox(t, { w: Math.round(w), h: Math.round(h) }); },
+    };
+  });
+  return b;
 }
 
 function threadCard(t) {
@@ -852,46 +1120,33 @@ function threadCard(t) {
     const src = window.PRWEB.fig(t.path, t.fig.id);
     q.innerHTML = `<span class="pg">p.${t.fig.page}</span><b>${esc(t.fig.label)}</b><img loading="lazy" onerror="this.onerror=null;this.alt='그림은 원본 PDF에서 확인하세요'" src="${src}" alt="${esc(t.fig.label)}">`;
   } else q.innerHTML = `<span class="pg">p.${t.page ?? "?"}</span>${esc(t.text)}`;
-  q.title = "클릭: 해당 위치로 이동 / 펼치기";
+  q.title = "클릭: 해당 위치로 이동";
   q.onclick = () => {
     q.classList.toggle("open");
-    if (t.fig) { if (t.path === S.path) scrollToFig(t); return; }
-    if (t.page && t.path === S.path) {
+    if (t.path !== S.path) return;
+    if (t.fig) scrollToFig(t);
+    else if (t.page) {
       const hit = document.querySelector(`.ex-hl[data-tid="${t.id}"]`);
-      if (hit) scrollWithin(container, hit);
-      else viewer.currentPageNumber = t.page;
+      if (hit) scrollWithin(container, hit); else viewer.currentPageNumber = t.page;
     }
+    openBox(t);
   };
   const meta = el("div", "meta");
   meta.innerHTML = `<span>${new Date(t.created).toLocaleString("ko-KR", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" })}</span>`;
   const stop = el("button", "x stop", "중지");
-  stop.hidden = true;
+  stop.onclick = () => RUNNING.get(t.id)?.abort();
   const del = el("button", "x", "삭제");
-  del.onclick = () => {
-    S.notes.threads = S.notes.threads.filter((x) => x !== t);
-    card.remove(); saveNotes(); redecorateAll();
-    $("#trCount").textContent = S.notes.threads.filter(isTr).length || "";
-  };
+  del.onclick = () => deleteThread(t);
   meta.append(stop, del);
   const msgs = el("div", "msgs");
-  for (const m of t.messages) {
-    const b = el("div", "msg " + (m.role === "user" ? "user" : "bot md"));
-    if (m.role === "user") b.textContent = "› " + m.content;
-    else b.innerHTML = renderMd(m.content);
-    msgs.append(b);
-  }
+  for (const m of t.messages) msgs.append(msgEl(m));
+  if (RUNNING.has(t.id)) card.classList.add("busy");
   const f = el("form", "followup");
   f.innerHTML = `<input placeholder="이어서 질문…" autocomplete="off"><button class="btn">보내기</button>`;
   f.onsubmit = (e) => {
     e.preventDefault();
-    const v = f.querySelector("input").value.trim();
-    if (!v) return;
-    f.querySelector("input").value = "";
-    const history = t.messages.map((m) => ({ role: m.role, content: m.content }));
-    t.messages.push({ role: "user", content: v });
-    const ub = el("div", "msg user"); ub.textContent = "› " + v; msgs.append(ub);
-    runTurn(t, t.fig ? { path: t.path, figure: t.fig, question: v, history }
-      : { text: t.text, page: t.page, question: v, history });
+    const inp = f.querySelector("input");
+    if (followUp(t, inp.value.trim())) inp.value = "";
   };
   card.append(q, meta, msgs, f);
   return card;

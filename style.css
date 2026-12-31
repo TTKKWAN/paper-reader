@@ -100,14 +100,54 @@ body.hide-hl .kq-badge { display: none; }
 .textLayer .ex-hl:hover { background: rgba(255, 200, 60, .28); }
 
 /* ---------- selection menu ---------- */
-#selMenu { position: fixed; z-index: 50; display: flex; align-items: center; gap: 2px; padding: 4px; background: var(--text); color: var(--bg); border-radius: 10px; box-shadow: 0 6px 24px rgba(0,0,0,.25); }
-#selMenu[hidden] { display: none; }
-#selMenu button { background: none; border: 0; color: inherit; padding: 4px 9px; border-radius: 6px; font-size: 13px; font-weight: 600; }
-#selMenu button:hover { background: rgba(127,127,127,.3); }
-#selMenu input { width: 170px; margin-left: 4px; padding: 4px 8px; border-radius: 6px; border: 0; background: rgba(127,127,127,.25); color: inherit; font: 13px var(--font); outline: none; }
-#selMenu input::placeholder { color: inherit; opacity: .6; }
-#selMenu input { width: 140px; }
-#selMenu .sep { width: 1px; align-self: stretch; margin: 3px 4px; background: rgba(127,127,127,.45); }
+#selMenu, #askPop, .ask-box { background: var(--surface); color: var(--text); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 10px 34px rgba(0,0,0,.16); }
+.ic { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+#selMenu { position: fixed; z-index: 50; width: 290px; padding: 6px; user-select: none; }
+#selMenu[hidden], #askPop[hidden] { display: none; }
+#selMenu > button, #selMenu .hlrow { display: flex; align-items: center; gap: 12px; width: 100%; padding: 8px 10px; background: none; border: 0; border-radius: 9px; font-size: 14px; font-weight: 500; text-align: left; cursor: pointer; }
+#selMenu > button:hover, #selMenu .hlrow:hover { background: var(--surface-2); }
+#selMenu .ic { color: var(--muted); }
+#selMenu kbd, #askPop kbd { margin-left: auto; padding: 2px 7px; border: 0; border-radius: 6px; font-size: 11.5px; font-weight: 600; color: var(--muted); }
+#selMenu .sws { display: flex; gap: 5px; }
+#selMenu .sw { width: 15px; height: 15px; margin: 0; border: 0 !important; }
+#selMenu .sw.on { box-shadow: 0 0 0 1.5px var(--surface), 0 0 0 3px var(--muted); }
+#selMenu .more { display: flex; gap: 4px; margin-top: 4px; padding: 6px 4px 0; border-top: 1px solid var(--line); }
+#selMenu .more button { flex: 1; padding: 5px 0; background: none; border: 0; border-radius: 7px; font-size: 12.5px; color: var(--muted); }
+#selMenu .more button:hover { background: var(--surface-2); color: var(--text); }
+
+/* ---------- question about the selection ---------- */
+#askPop { position: fixed; z-index: 55; width: min(460px, calc(100vw - 16px)); padding: 14px; }
+#askPop textarea { display: block; width: 100%; min-height: 96px; border: 0; outline: none; resize: vertical; background: none; color: var(--text); font: 15px/1.6 var(--font); }
+#askPop .foot { display: flex; align-items: center; margin-top: 8px; }
+#askPop .close { display: flex; align-items: center; gap: 7px; padding: 0; background: none; border: 0; font-size: 13px; color: var(--muted); }
+.sel-ghost { position: absolute; z-index: 1; pointer-events: none; background: rgba(110, 110, 245, .30); }
+.send, .bf .stop { flex: none; width: 34px; height: 34px; border: 0; border-radius: 10px; background: var(--text); color: var(--surface); font-size: 17px; line-height: 1; }
+
+/* ---------- answer boxes on the page ---------- */
+#viewerContainer { isolation: isolate; }
+.ask-layer { position: absolute; inset: 0; pointer-events: none; }
+.ask-box { position: absolute; z-index: 10; pointer-events: auto; display: flex; flex-direction: column; max-height: 460px; font: 14.5px/1.65 var(--font); text-align: left; }
+.ask-box[style*="height"] { max-height: none; }
+.bh { flex: none; display: flex; align-items: center; gap: 8px; padding: 9px 10px 9px 14px; border-bottom: 1px solid var(--line); cursor: grab; user-select: none; touch-action: none; }
+.bh:active { cursor: grabbing; }
+.bh .bt { flex: 1; min-width: 0; font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bh button { flex: none; display: flex; padding: 5px; background: none; border: 0; border-radius: 7px; color: var(--muted); }
+.bh button:hover { background: var(--surface-2); color: var(--text); }
+.ask-box .unfold, .ask-box.min .fold, .ask-box.min .del, .ask-box.min > :not(.bh) { display: none; }
+.ask-box.min .unfold { display: flex; }
+.ask-box.min { max-width: 260px; border-radius: 12px; }
+.ask-box.min .bh { padding: 5px 6px 5px 12px; border: 0; }
+.ask-box .msgs { position: relative; flex: 1; min-height: 60px; overflow-y: auto; overscroll-behavior: contain; padding: 8px 4px; }
+.ask-box .msg { padding: 6px 14px; }
+.ask-box .msg.user { width: fit-content; max-width: 85%; margin: 8px 14px 4px auto; padding: 6px 12px; border-radius: 12px; background: var(--surface-2); color: var(--text); font-weight: 500; white-space: pre-wrap; overflow-wrap: anywhere; }
+.bf { flex: none; display: flex; align-items: flex-end; gap: 6px; margin: 4px 12px 0; padding: 5px 5px 5px 12px; border: 1px solid var(--line); border-radius: 13px; }
+.bf:focus-within { border-color: var(--muted); }
+.bf textarea { flex: 1; min-width: 0; padding: 5px 0; border: 0; outline: none; resize: none; background: none; color: var(--text); font: 14px/1.6 var(--font); }
+.bf .stop, .busy .bf .send, .thread .stop { display: none; }
+.busy .bf .stop { display: block; font-size: 11px; }
+.thread.busy .stop { display: inline; }
+.bn { flex: none; padding: 5px 0 8px; text-align: center; font-size: 11px; color: var(--muted); }
+.rz { position: absolute; right: 2px; bottom: 2px; width: 20px; height: 20px; cursor: nwse-resize; touch-action: none; border-radius: 0 0 12px 0; background: radial-gradient(circle, var(--muted) 1px, transparent 1.4px) 0 0 / 5px 5px; clip-path: polygon(100% 10%, 100% 100%, 10% 100%); opacity: .8; }
 .sw { width: 18px; height: 18px; padding: 0 !important; margin: 0 2px; border-radius: 50% !important; border: 2px solid rgba(255,255,255,.75) !important; flex: none; }
 .sw[data-color="yellow"] { background: #ffd60a !important; }
 .sw[data-color="green"] { background: #50c878 !important; }
@@ -185,6 +225,7 @@ body.hide-hl .kq-badge { display: none; }
 .thread .meta { display: flex; gap: 6px; padding: 6px 12px 0; font-size: 11px; color: var(--muted); }
 .thread .meta .x { margin-left: auto; background: none; border: 0; color: var(--muted); padding: 0 2px; }
 .msg { padding: 8px 12px; }
+.thread .msg.user::before { content: "› "; }
 .msg.user { font-weight: 600; color: var(--accent); padding-bottom: 0; }
 .msg.bot { overflow-wrap: anywhere; }
 .msg.bot.pending::after { content: "▍"; animation: blink 1s steps(2) infinite; color: var(--accent); }

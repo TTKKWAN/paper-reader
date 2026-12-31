@@ -26,7 +26,8 @@
     const where = b.figure ? `${b.figure.label} (p.${b.figure.page})` : b.text ? `p.${b.page ?? "?"} 발췌:\n"${b.text.slice(0, 3000)}"` : "";
     const q = `논문: ${p.name || b.path}${p.arxiv ? ` https://arxiv.org/abs/${p.arxiv}` : ""}\n${where}\n\n${last} 한국어로 답해줘.`;
     const url = "https://claude.ai/new?q=" + encodeURIComponent(q).replace(/[()']/g, (c) => "%" + c.charCodeAt(0).toString(16));
-    return `웹 버전은 답을 바로 만들지 못합니다. 아래를 누르면 이 내용이 채워진 새 대화가 열립니다.\n\n[Claude에서 물어보기 ↗](${url})`;
+    const head = b.title ? `[[제목: ${(b.question || b.figure?.label || b.text || "질문").replace(/[\[\]\n]/g, " ").trim().slice(0, 16)}]]\n` : "";
+    return head + `웹 버전은 답을 바로 만들지 못합니다. 아래를 누르면 이 내용이 채워진 새 대화가 열립니다.\n\n[Claude에서 물어보기 ↗](${url})`;
   }
 
   window.fetch = async (input, init) => {

@@ -71,8 +71,8 @@
       <div id="threads"></div>
       <div id="threadsEmpty" class="hint">
         <b>드래그 → 설명</b><br>
-        본문에서 문장이나 문단을 드래그하면 작은 메뉴가 뜹니다.<br>
-        <kbd>해석</kbd> <kbd>설명</kbd> <kbd>쉽게</kbd> <kbd>수식</kbd> <kbd>비판</kbd> 중 하나를 누르거나, 직접 질문을 입력하세요.<br><br>
+        본문을 드래그하면 메뉴가 뜨고, 답은 그 문장 바로 아래 박스에 나옵니다.<br>
+        여기에는 지금까지 받은 설명이 모입니다.<br><br>
         <b>그림 · 표 설명</b><br>
         그림이나 표 위에 마우스를 올리면 <kbd>✦ 풀어서 설명받기</kbd> 버튼이 떠요.
       </div>
@@ -80,9 +80,8 @@
     <section id="tab-translate" class="tab">
       <div id="trThreads"></div>
       <div id="trEmpty" class="hint">
-        <b>드래그 → 해석</b><br>
-        본문을 드래그하고 메뉴의 <kbd>해석</kbd>을 누르면 번역문만 여기에 쌓여요.<br>
-        번역 아래에서 이어서 질문할 수도 있어요.
+        <b>드래그 → 번역</b><br>
+        번역은 본문 아래 박스에 나오고, 여기에도 모입니다.
       </div>
     </section>
     <section id="tab-quiz" class="tab">
@@ -101,20 +100,19 @@
 </div>
 
 <div id="selMenu" hidden>
-  <button data-mode="translate">해석</button>
-  <button data-mode="explain">설명</button>
-  <button data-mode="simple">쉽게</button>
-  <button data-mode="math">수식</button>
-  <button data-mode="critique">비판</button>
-  <form id="selAsk"><input placeholder="직접 질문…" autocomplete="off"></form>
-  <span class="sep"></span>
-  <button class="sw" data-color="yellow" title="형광펜 (노랑)"></button>
-  <button class="sw" data-color="green" title="형광펜 (초록)"></button>
-  <button class="sw" data-color="pink" title="형광펜 (분홍)"></button>
-  <button class="sw" data-color="blue" title="형광펜 (파랑)"></button>
-  <button data-act="ul" title="밑줄"><u>밑줄</u></button>
-  <button data-act="memo" title="형광펜 + 메모">메모</button>
+  <button data-mode="explain" data-label="설명"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M12 8l1.2 2.8L16 12l-2.8 1.2L12 16l-1.2-2.8L8 12l2.8-1.2z"/></svg><span>설명</span><kbd>E</kbd></button>
+  <div class="hlrow" role="button" data-act="hl"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 15l-3 3H3l3-3M8 13l3 3 9-9-3-3zM13 20h8"/></svg><span>하이라이트</span>
+    <i class="sws"><button class="sw" data-color="yellow" title="노랑"></button><button class="sw" data-color="green" title="초록"></button><button class="sw" data-color="pink" title="분홍"></button><button class="sw" data-color="blue" title="파랑"></button></i><kbd>H</kbd></div>
+  <button data-mode="translate" data-label="번역"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span>번역</span><kbd>T</kbd></button>
+  <button data-act="memo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v12H10l-4 3v-3H4zM8 9h8M8 13h5"/></svg><span>주석</span><kbd>C</kbd></button>
+  <button data-act="ask"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h13v9H9l-3 3v-3H3zM19 9h2v9h-2v3l-3-3h-5"/></svg><span>AI에게 질문</span><kbd>Enter</kbd></button>
+  <div class="more"><button data-mode="simple" data-label="쉽게">쉽게</button><button data-mode="math" data-label="수식">수식</button><button data-mode="critique" data-label="비판">비판</button><button data-act="ul"><u>밑줄</u></button></div>
 </div>
+
+<form id="askPop" hidden>
+  <textarea placeholder="선택한 부분에 대해 질문하세요…" rows="4"></textarea>
+  <div class="foot"><button type="button" class="close">닫기 <kbd>Esc</kbd></button><span class="spacer"></span><button class="send" title="보내기 (Enter · 줄바꿈은 Shift+Enter)">↑</button></div>
+</form>
 
 <div id="markPop" hidden>
   <div class="row">
