@@ -1,0 +1,786 @@
+{
+ "pages": {
+  "2": [
+   {
+    "kind": "figure",
+    "label": "Figure 1",
+    "caption": "Figure 1. HexaShell은네leaderboard 각각에서다른entry 중최고결과를넘어선다. 왼쪽: success rate(SR), RoboColiseum [95] 의경우score와, 해당entry에대한HexaShell의우위. HexaShell은RoboDojo(agent track 규칙적용)와RoboCasa365에서 는skill 없이, 나머지둘에서는skill을사용하여실행된다. 사용한model은Tabs. 1 and 2에표기했다. 오른쪽: 공유tool, simulation(DexJoCo-X [54])과실제robot에서의결과, 그리고direct end-effector(EEF) control을사용하는RoboDojo 팀의GPT- 6-Astra agent와, Qwen3.8-27B를supervised fine-tuning(SFT)과reinforcement learning(RL)으로학습시킨우리의HexaRUA-27B 의RoboDojo SR.",
+    "bbox": [
+     66.9,
+     20.4,
+     549.8,
+     244.3
+    ],
+    "capBox": [
+     70.9,
+     244.6,
+     542.6,
+     309.0
+    ],
+    "id": "p2-Figure1"
+   }
+  ],
+  "5": [
+   {
+    "kind": "figure",
+    "label": "Figure 2",
+    "caption": "Figure 2. HexaShell 개요. 매turn마다vision language model은Python cell 하나를작성하고, 이cell은sandbox에서실행되어 robot API를호출한다. API 뒤에서perception은pixel을3D position으로변환하고motion은팔을움직이며, 출력된결과와 image는model로돌아간다. 모든simulator와robot은agent loop와API를공유하고, 각setting은자체adapter와prompt에 담긴자체robot 설명을가진다. 파란색화살표는call, 초록색화살표는결과이다.",
+    "bbox": [
+     66.9,
+     20.4,
+     547.2,
+     402.7
+    ],
+    "capBox": [
+     70.9,
+     408.7,
+     541.1,
+     451.1
+    ],
+    "id": "p5-Figure2"
+   }
+  ],
+  "6": [
+   {
+    "kind": "table",
+    "label": "Table 1",
+    "caption": "Table 1. RoboDojo와RoboCasa365 결과. HexaShell과leaderboard entry [94, 96] 및논문으로발표된agent의비교. RoboDojo: 전체및dimension별(Generalization, Precision, Long-Horizon(LH), Memory) score(task progress)와success rate(SR, %). RoboCasa365: atomic, composite seen, composite unseen task와전체의SR(%). HexaShell(두benchmark 모두마지막행)은 skill 없이실행하며, RoboDojo에서는GPT-6.3-Astra, RoboCasa365에서는GPT-6.2-Astra를사용한다. 최고는굵게, 두번째는 밑줄로표시한다. Test episode는출처마다다르다. ∗RoboDojo agent track의규칙을충족하지않는다고leaderboard가표시한 entry.",
+    "bbox": [
+     66.9,
+     290.2,
+     545.1,
+     571.2
+    ],
+    "capBox": [
+     70.5,
+     218.2,
+     542.7,
+     282.5
+    ],
+    "id": "p6-Table1"
+   }
+  ],
+  "8": [
+   {
+    "kind": "table",
+    "label": "Table 2",
+    "caption": "Table 2. RoboColiseum Season II와RoboTwin 2.0 결과. HexaShell과상위leaderboard entry [95, 97] 및논문으로발표된 agent의비교. RoboColiseum: 전체및fine manipulation, cross-embodiment, whole-body control(WBC), dexterous manipulation 별score(0–100). VLM의이름을딴agent entry는그VLM을사용한주최측의baseline agent [47]이다. RoboTwin 2.0: clean scene과randomized scene에서의success rate(%). HexaShell(두benchmark 모두마지막행)은skill을사용하며, RoboColiseum 에서는GPT-6.2-Astra로, RoboTwin 2.0에서는GPT-6-Astra로randomized scene에서만실행한다. 최고는굵게, 두번째는 밑줄로표시한다. aDemonstration 1개사용/ 미사용. bClaude Code / Codex 사용. cLeaderboard의표시: inference 시GPT Image 2.5로goal image를생성함.",
+    "bbox": [
+     66.9,
+     409.4,
+     545.1,
+     608.9
+    ],
+    "capBox": [
+     70.9,
+     326.3,
+     541.4,
+     401.7
+    ],
+    "id": "p8-Table2"
+   }
+  ],
+  "9": [
+   {
+    "kind": "table",
+    "label": "Table 3",
+    "caption": "Table 3. Real-robot 결과. Claude Opus 5.5를사용하고skill이없는HexaShell이두종류의실제robot에서각task의episode 10개중성공한수. 막대는한task의episode 10개를나타내며, 성공은진한파란색이다. 전체적으로HexaShell은simulation 과같은tool로140개episode 중117개(83.6%)에서성공한다.",
+    "bbox": [
+     66.9,
+     110.1,
+     545.1,
+     222.6
+    ],
+    "capBox": [
+     70.6,
+     70.9,
+     541.1,
+     102.4
+    ],
+    "id": "p9-Table3"
+   },
+   {
+    "kind": "table",
+    "label": "Table 4",
+    "caption": "Table 4. RoboDojo에서task-specific tool과공유tool의비교. GPT-6-Astra를사용한score(task progress)와success rate(SR, %). 마지막네열은agent track의dimension별SR이다. HexaShell-TaskTools는RoboDojo의공식evaluation 결과로, agent가task 마다작성한code를사용한다. HexaShell은우리의evaluation 결과로, 모든task에한벌의tool을사용하며모든dimension 에서더우수하다.",
+    "bbox": [
+     119.9,
+     622.0,
+     492.1,
+     678.8
+    ],
+    "capBox": [
+     70.9,
+     571.8,
+     542.7,
+     614.3
+    ],
+    "id": "p9-Table4"
+   },
+   {
+    "kind": "figure",
+    "label": "Figure 3",
+    "caption": "Figure 3. Real-robot episode. 각robot에서성공한episode 하나씩을왼쪽에서오른쪽으로보인다. Dual-arm PiPER-X로T 자모양block을outline 위로미는episode(위, head camera)와Franka FR3로bowl에서물체를쏟아내는episode(아래, agent 가보는pixel grid가표시된external camera)이다. Label은열개episode 중성공횟수를나타낸다.",
+    "bbox": [
+     104.0,
+     227.0,
+     566.0,
+     329.6
+    ],
+    "capBox": [
+     70.9,
+     335.8,
+     541.4,
+     367.1
+    ],
+    "id": "p9-Figure3"
+   }
+  ],
+  "10": [
+   {
+    "kind": "table",
+    "label": "Table 5",
+    "caption": "Table 5. Perception의효과. Seed 2의RoboDojo episode 420개에서perception의한부분또는두부분을모두뺀 HexaShell(GPT-6-Astra, effort high, skill 없음). 두부분은물체의outline을구하는SAM 3와, pixel을3D position으로변 환하는call 및camera model인geometry and camera이다. 전체task와dimension별(LH: Long-Horizon) success rate(SR, %), 해결한episode 수, full system 대비잃은episode와얻은episode 수, sign test의p를보인다. Geometry and camera가없으면 해결한episode는SAM 3 유무와관계없이278개에서약165개로줄어든다.",
+    "bbox": [
+     70.8,
+     132.0,
+     541.2,
+     232.0
+    ],
+    "capBox": [
+     70.9,
+     70.9,
+     542.2,
+     124.3
+    ],
+    "id": "p10-Table5"
+   }
+  ],
+  "11": [
+   {
+    "kind": "table",
+    "label": "Table 6",
+    "caption": "Table 6. HexaShell episode로model 학습하기. Skill 없이, 학습에서 보지않은test episode로측정한success rate(%). Qwen3.8-27B와, 이 를supervised fine-tuning(SFT)한model을비교한다. HexaRUA-27B- Dojo는RoboDojo의성공한episode만으로, HexaRUA-27B-SFT는세 benchmark 모두의성공한episode로학습했다. RoboDojo만으로학습 해도나머지두benchmark에도움이되며(† 이benchmark의training episode 없음), 세benchmark 모두로학습하는것이가장도움이된다.",
+    "bbox": [
+     277.3,
+     465.6,
+     541.6,
+     529.6
+    ],
+    "capBox": [
+     277.8,
+     382.5,
+     542.6,
+     457.9
+    ],
+    "id": "p11-Table6"
+   }
+  ],
+  "12": [
+   {
+    "kind": "table",
+    "label": "Table 7",
+    "caption": "Table 7. Simulation에서fine-tuning한뒤의실제robot 결과. Qwen3.8-27B와, 이를real-robot trajectory로fine-tuning한 model(HexaRUA-27B-Real) 및simulation trajectory만으로fine-tuning한model(HexaRUA-27B-SFT, Tab. 6)이model과task 마다episode 5개중성공한수. 막대는episode 5개를나타내며, 성공은진한파란색이다. Task는세대의dual-arm PiPER-X robot에서실행하며, robot마다서로를되돌리는두task를수행한다.",
+    "bbox": [
+     66.9,
+     166.5,
+     545.1,
+     302.1
+    ],
+    "capBox": [
+     70.9,
+     116.3,
+     541.5,
+     158.8
+    ],
+    "id": "p12-Table7"
+   },
+   {
+    "kind": "table",
+    "label": "Table 8",
+    "caption": "Table 8. RoboDojo에서의fine-tuning과reinforcement learning. Agent track의네dimension과그평균(Overall)에대한 score(task progress) / success rate(%). Qwen3.8-27B, HexaShell episode로supervised fine-tuning(SFT)한뒤, 그리고RoboDojo 에서group relative policy optimization(GRPO)으로추가reinforcement learning을한뒤의결과이다. 각단계는모든dimension 을향상시킨다.",
+    "bbox": [
+     66.9,
+     507.4,
+     545.1,
+     576.9
+    ],
+    "capBox": [
+     70.9,
+     457.2,
+     541.1,
+     499.7
+    ],
+    "id": "p12-Table8"
+   }
+  ],
+  "21": [
+   {
+    "kind": "table",
+    "label": "Table 9",
+    "caption": "Table 9. Evaluation protocol. 각benchmark의task, development 및test episode, 제한, metric과공식test.",
+    "bbox": [
+     66.9,
+     197.0,
+     545.1,
+     418.5
+    ],
+    "capBox": [
+     107.0,
+     179.9,
+     505.0,
+     189.3
+    ],
+    "id": "p21-Table9"
+   }
+  ],
+  "25": [
+   {
+    "kind": "table",
+    "label": "Table 10",
+    "caption": "Table 10. LIBERO-Pro2.0 결과. HexaShell과2026년12월17일자leaderboard [66] 상위세entry의success rate(%). Perturbation이없는경우(Base), static 및dynamic perturbation의category별, 그리고전체결과를보인다. Skill을사용한 HexaShell이전체에서가장높다. Fi-1-Preview는test instance당하나의episode(총339개)로평가되었다.",
+    "bbox": [
+     112.0,
+     110.1,
+     500.0,
+     391.0
+    ],
+    "capBox": [
+     70.9,
+     70.9,
+     542.7,
+     102.4
+    ],
+    "id": "p25-Table10"
+   }
+  ],
+  "26": [
+   {
+    "kind": "figure",
+    "label": "Figure 4",
+    "caption": "Figure 4. RoboTwin 2.0과LIBERO-Pro2.0 세부결과. Skill이있는HexaShell(실선, 굵은숫자)과없는HexaShell(파선), 그리고 leaderboard entry(점선, 일반숫자)의success rate(%). Leaderboard entry는(a)에서는CloudRobo-WM, (b)에서는Fi-1-Preview 이다. (a) Randomized scene에서의RoboTwin 2.0 결과를task 그룹별로나타내며, 괄호안은task 수이다. (b) LIBERO-Pro2.0 결과를perturbation 범주별로나타내며, 오른쪽절반은static, 왼쪽절반은dynamic이다.",
+    "bbox": [
+     66.9,
+     264.3,
+     545.1,
+     531.0
+    ],
+    "capBox": [
+     70.9,
+     537.0,
+     541.5,
+     579.5
+    ],
+    "id": "p26-Figure4"
+   }
+  ],
+  "27": [
+   {
+    "kind": "table",
+    "label": "Table 11",
+    "caption": "Table 11. RoboDojo의task별결과. Agent track의34개task 각각에서test episode 30개중HexaShell이성공한수를dimension 별로보여준다. Skill 없이세model GPT-6-Astra, GPT-6.2-Astra, GPT-6.3-Astra(column GPT-6, GPT-6.2, GPT-6.3)로수행했다. GPT-6.3-Astra는이후버전의harness로실행한다(App. A).",
+    "bbox": [
+     314.9,
+     232.7,
+     537.0,
+     472.7
+    ],
+    "capBox": [
+     70.9,
+     193.5,
+     542.7,
+     225.0
+    ],
+    "id": "p27-Table11"
+   }
+  ],
+  "28": [
+   {
+    "kind": "table",
+    "label": "Table 12",
+    "caption": "Table 12. RoboCasa365의task별결과. 50개task 각각에서HexaShell이성공한수: GPT-6-Astra와이전버전의harness로 skill 없이, 그리고skill과함께test episode 30개(seed 20–49) 중성공한수, 그리고Tab. 1의결과인GPT-6.2-Astra로skill 없이 20개(seed 20–39) 중성공한수. 전체task에서skill은GPT-6-Astra의성공을1,500개중890개에서1,284개로늘린다.",
+    "bbox": [
+     93.3,
+     110.1,
+     518.7,
+     578.8
+    ],
+    "capBox": [
+     70.9,
+     70.9,
+     541.1,
+     102.4
+    ],
+    "id": "p28-Table12"
+   }
+  ],
+  "29": [
+   {
+    "kind": "table",
+    "label": "Table 13",
+    "caption": "Table 13. RoboTwin 2.0의task별결과. Randomized scene의test episode 15개중skill이있는HexaShell이성공한수를, 한 번이상실패한14개task에대해보여준다. 나머지36개task는15개를모두통과한다. ∗Validation 이후수정한skill.",
+    "bbox": [
+     191.3,
+     436.5,
+     420.7,
+     556.9
+    ],
+    "capBox": [
+     70.9,
+     408.3,
+     541.1,
+     428.8
+    ],
+    "id": "p29-Table13"
+   },
+   {
+    "kind": "figure",
+    "label": "Figure 5",
+    "caption": "Figure 5. RoboCasa365 task별skill의효과. GPT-6-Astra, 이전버전의harness, simulator의depth image를사용한HexaShell 이test episode 30개중성공한횟수로, skill이있는경우(파란색)와없는경우(회색)를나타낸다. 각task 그룹안에서skill이 없을때의성공횟수순으로정렬했다. 향상은HexaShell이skill 없이는거의해결하지못하는task에집중된다.",
+    "bbox": [
+     66.9,
+     20.4,
+     545.1,
+     351.5
+    ],
+    "capBox": [
+     70.9,
+     357.5,
+     541.1,
+     389.0
+    ],
+    "id": "p29-Figure5"
+   }
+  ],
+  "30": [
+   {
+    "kind": "table",
+    "label": "Table 14",
+    "caption": "Table 14. LIBERO-Pro2.0의task별결과. 여덟task 각각에서skill이없을때와있을때HexaShell이성공한수. Instance는 perturbation 하나가적용되거나적용되지않은task이며, 각각열episode로test한다. ∗Validation 이후수정한skill.",
+    "bbox": [
+     66.9,
+     99.1,
+     545.1,
+     261.1
+    ],
+    "capBox": [
+     70.9,
+     70.9,
+     541.1,
+     91.4
+    ],
+    "id": "p30-Table14"
+   },
+   {
+    "kind": "table",
+    "label": "Table 15",
+    "caption": "Table 15. Paired comparison. 각행은같은episode에서실행한HexaShell의두run을비교한다. 변경전후의성공수, 잃은episode와얻은episode, sign test의p를보인다. Model 변경이없는행은GPT-6-Astra를사용하며, RoboCasa365 행은 simulator의depth image를쓰는이전version의harness를사용한다(Sec. 4.5). Skill, 더높은reasoning effort, 더새로운model 은도움이되지만, 두가지harness 변경은유의미한차이를만들지않는다. In-sample: 이episode들로수정한skill. aSkill 이없는run은picture를20장이아니라50장유지했다. b 다시실행하지않은task 3개는0으로센다. cAgent track의규칙을 따른다. d 더나중version의harness를사용한다.",
+    "bbox": [
+     68.2,
+     347.6,
+     543.8,
+     572.6
+    ],
+    "capBox": [
+     70.9,
+     275.7,
+     542.3,
+     339.9
+    ],
+    "id": "p30-Table15"
+   }
+  ],
+  "32": [
+   {
+    "kind": "table",
+    "label": "Table 16",
+    "caption": "Table 16. Adapter와prompt. HexaShell의여섯가지setting(simulation과실제robot)과각각의simulator, robot, camera, control. Setting마다새로작성하는것은adapter(code 줄수)와system prompt(문자수)뿐이며, 나머지code는모두공유된다. RoboCasa365 행과RoboDojo의prompt 길이는이전run의값이다(RoboDojo: Tab. 22). Tab. 1의RoboCasa365 run은RGB만 읽고stereo matching으로depth를추정하며(App. E.3), adapter와prompt가더길다.",
+    "bbox": [
+     66.9,
+     330.5,
+     545.1,
+     438.1
+    ],
+    "capBox": [
+     70.9,
+     280.3,
+     542.7,
+     322.8
+    ],
+    "id": "p32-Table16"
+   }
+  ],
+  "33": [
+   {
+    "kind": "figure",
+    "label": "Figure 6",
+    "caption": "Figure 6. 한RoboDojo episode에서의perception (put bottles into dustbin, 출력은축약함). (a) find는SAM 3로head picture 에서bottle의outline을딴다. (b) measure는각outline을오차추정치가딸린3D position으로변환하며, 한camera에서만 보이는bottle에대해서는두번째view를위한wrist pose를제안한다. (c) 그pose에서다시측정하면bottle의위치가추정 오차3 mm로파악되고, 이어서bottle을grasp한다.",
+    "bbox": [
+     66.9,
+     20.4,
+     545.1,
+     296.4
+    ],
+    "capBox": [
+     70.9,
+     302.5,
+     541.1,
+     345.0
+    ],
+    "id": "p33-Figure6"
+   }
+  ],
+  "35": [
+   {
+    "kind": "table",
+    "label": "Table 17",
+    "caption": "Table 17. Skill의크기. 각benchmark의skill 수(skill 하나는한task를위한text file 하나)와줄수및문자수로나타낸길이.",
+    "bbox": [
+     127.9,
+     199.0,
+     484.1,
+     268.6
+    ],
+    "capBox": [
+     70.9,
+     181.7,
+     541.1,
+     191.9
+    ],
+    "id": "p35-Table17"
+   },
+   {
+    "kind": "table",
+    "label": "Table 18",
+    "caption": "Table 18. Skill의내용. 위: 전체문자수에서각section이차지하는비율(%). 아래: 주장의근거(예: 그것을보여준episode, 괄호안은인용된episode의총수)를제시하거나, 검증되지않았다고밝힌표시의수.",
+    "bbox": [
+     172.1,
+     338.3,
+     439.9,
+     545.4
+    ],
+    "capBox": [
+     70.9,
+     310.0,
+     542.3,
+     330.6
+    ],
+    "id": "p35-Table18"
+   }
+  ],
+  "36": [
+   {
+    "kind": "table",
+    "label": "Table 19",
+    "caption": "Table 19. Robot API. 모든setting에서model이robot을제어하고scene을보는데쓰는call. Motion call만step을소모한다.",
+    "bbox": [
+     66.9,
+     88.2,
+     545.1,
+     281.7
+    ],
+    "capBox": [
+     70.9,
+     71.1,
+     541.1,
+     80.5
+    ],
+    "id": "p36-Table19"
+   },
+   {
+    "kind": "figure",
+    "label": "Figure 7",
+    "caption": "Figure 7. API의출력. RoboDojo prompt에있는결과예시: motion, grasp, 측정된물체, SAM 3 mask, world point. 각각한두 줄이며, motion은step 비용을, 측정은오차를함께보여준다. 경고는맨앞에나온다.",
+    "bbox": [
+     68.8,
+     288.6,
+     539.1,
+     351.3
+    ],
+    "capBox": [
+     70.9,
+     363.0,
+     541.1,
+     383.5
+    ],
+    "id": "p36-Figure7"
+   }
+  ],
+  "37": [
+   {
+    "kind": "table",
+    "label": "Table 20",
+    "caption": "Table 20. RoboDojo API reference. RoboDojo prompt에있는call과각각의기능, 반환하는결과. Motion call만step을 소모한다.",
+    "bbox": [
+     66.9,
+     99.1,
+     545.1,
+     596.0
+    ],
+    "capBox": [
+     70.9,
+     71.1,
+     541.1,
+     91.4
+    ],
+    "id": "p37-Table20"
+   }
+  ],
+  "38": [
+   {
+    "kind": "table",
+    "label": "Table 21",
+    "caption": "Table 21. API 결과와exception. Model의code가읽을수있는각결과의field와, call이일으킬수있는exception. Exception 의message는원인과복구방법을알려준다.",
+    "bbox": [
+     66.9,
+     99.1,
+     545.1,
+     301.0
+    ],
+    "capBox": [
+     70.9,
+     70.9,
+     541.1,
+     91.4
+    ],
+    "id": "p38-Table21"
+   },
+   {
+    "kind": "table",
+    "label": "Table 22",
+    "caption": "Table 22. RoboDojo system prompt. 여섯부분이다루는내용과, 이전run 및agent track 규칙을따른run 세개에서의글자 수. 이규칙은개별task에대한조언을허용하지않는다.",
+    "bbox": [
+     66.9,
+     483.9,
+     545.1,
+     649.2
+    ],
+    "capBox": [
+     70.9,
+     455.8,
+     541.1,
+     476.2
+    ],
+    "id": "p38-Table22"
+   }
+  ],
+  "40": [
+   {
+    "kind": "table",
+    "label": "Table 23",
+    "caption": "Table 23. Episode가끝나는방식. 각run의성공수와, episode를끝낸원인별실패수. 원인은대부분step budget이소진되어 benchmark가끝낸경우(Env.), agent가남은step이너무적어서(Budget), 부분적인결과를지키려고(Partial), 또는더나아갈 방법이없다고보고(Stuck) 끝낸경우, 그리고reply 수나시간의제한(Limit)이다. 병합된cell은agent의세가지이유를합한 값이다. RoboCasa365에서skill을사용한run은50개task 모두에skill을사용한다.",
+    "bbox": [
+     113.5,
+     302.0,
+     498.5,
+     491.0
+    ],
+    "capBox": [
+     70.9,
+     251.8,
+     541.1,
+     294.3
+    ],
+    "id": "p40-Table23"
+   }
+  ],
+  "41": [
+   {
+    "kind": "table",
+    "label": "Table 24",
+    "caption": "Table 24. RoboDojo episode의비용. Agent track의34개task에서skill 없이측정한test episode당평균. 이전run 하나와, track 의규칙을따르는세run(GPT-6-Astra, GPT-6.2-Astra, GPT-6.3-Astra, 표에서는GPT-6, GPT-6.2, GPT-6.3)에대해agent의turn 과call, simulation step, model token, wall time을보인다. GPT-6.3-Astra는더나중version의harness로실행했다(App. A).",
+    "bbox": [
+     181.0,
+     470.8,
+     431.0,
+     647.1
+    ],
+    "capBox": [
+     70.9,
+     431.6,
+     541.4,
+     463.1
+    ],
+    "id": "p41-Table24"
+   }
+  ],
+  "46": [
+   {
+    "kind": "table",
+    "label": "Table 25",
+    "caption": "Table 25. Real-robot 사용log. 종류별robot 수(No.), 시도한task 수와한번이상해결한task 수, 그리고기록된모든run 과그중이미판정된것의성공수. Task와그역방향task는따로센다. 이log는2026년10월27일부터11월17일까지의 일상적인사용을다루며, 통제된evaluation이아니다.",
+    "bbox": [
+     189.0,
+     177.1,
+     423.0,
+     264.5
+    ],
+    "capBox": [
+     70.9,
+     137.9,
+     541.1,
+     169.4
+    ],
+    "id": "p46-Table25"
+   },
+   {
+    "kind": "table",
+    "label": "Table 26",
+    "caption": "Table 26. Log의Franka FR3 task. 각task의판정된run 중성공수. Lemon이나bottle을다루는task는대부분성공하고, 꽉끼는부품을다루는task(마지막다섯row)는항상실패한다.",
+    "bbox": [
+     222.3,
+     343.9,
+     389.7,
+     553.3
+    ],
+    "capBox": [
+     70.9,
+     315.7,
+     542.3,
+     336.2
+    ],
+    "id": "p46-Table26"
+   }
+  ],
+  "47": [
+   {
+    "kind": "table",
+    "label": "Table 27",
+    "caption": "Table 27. Supervised fine-tuning(SFT)용데이터. HexaRUA-27B-SFT 학습의한epoch에포함된row 수와, loss에들어가는 token 수(백만단위) 및비율. Trajectory는GPT-6-Astra와Claude Opus 5.5의성공한HexaShell episode이고, 나머지는일반 instruction 데이터이다.",
+    "bbox": [
+     195.3,
+     360.9,
+     416.7,
+     529.9
+    ],
+    "capBox": [
+     70.9,
+     321.7,
+     541.1,
+     353.2
+    ],
+    "id": "p47-Table27"
+   },
+   {
+    "kind": "figure",
+    "label": "Figure 9",
+    "caption": "Figure 9. 추가real-robot episode. 여섯task에서성공한episode 하나씩의시작과끝. 위는Franka FR3(external camera, agent 가보는pixel grid 포함), 아래는dual-arm PiPER-X(head camera)이다.",
+    "bbox": [
+     66.9,
+     91.0,
+     545.1,
+     220.4
+    ],
+    "capBox": [
+     70.9,
+     242.1,
+     541.1,
+     262.6
+    ],
+    "id": "p47-Figure9"
+   }
+  ]
+ },
+ "sizes": {
+  "2": [
+   612.0,
+   792.0
+  ],
+  "5": [
+   612.0,
+   792.0
+  ],
+  "6": [
+   612.0,
+   792.0
+  ],
+  "8": [
+   612.0,
+   792.0
+  ],
+  "9": [
+   612.0,
+   792.0
+  ],
+  "10": [
+   612.0,
+   792.0
+  ],
+  "11": [
+   612.0,
+   792.0
+  ],
+  "12": [
+   612.0,
+   792.0
+  ],
+  "21": [
+   612.0,
+   792.0
+  ],
+  "25": [
+   612.0,
+   792.0
+  ],
+  "26": [
+   612.0,
+   792.0
+  ],
+  "27": [
+   612.0,
+   792.0
+  ],
+  "28": [
+   612.0,
+   792.0
+  ],
+  "29": [
+   612.0,
+   792.0
+  ],
+  "30": [
+   612.0,
+   792.0
+  ],
+  "32": [
+   612.0,
+   792.0
+  ],
+  "33": [
+   612.0,
+   792.0
+  ],
+  "35": [
+   612.0,
+   792.0
+  ],
+  "36": [
+   612.0,
+   792.0
+  ],
+  "37": [
+   612.0,
+   792.0
+  ],
+  "38": [
+   612.0,
+   792.0
+  ],
+  "40": [
+   612.0,
+   792.0
+  ],
+  "41": [
+   612.0,
+   792.0
+  ],
+  "46": [
+   612.0,
+   792.0
+  ],
+  "47": [
+   612.0,
+   792.0
+  ]
+ }
+}

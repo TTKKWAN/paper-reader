@@ -632,6 +632,37 @@
   ]
  },
  {
+  "path": "robotic_agents/2610.23479_HexaShell.pdf",
+  "folder": "robotic_agents",
+  "name": "2610.23479_HexaShell",
+  "slug": "robotic_agents__2610.23479_HexaShell",
+  "remote": true,
+  "arxiv": "2610.23479v4",
+  "hasQuiz": false,
+  "hasNotes": false,
+  "generating": false,
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "title": "HexaShell: A Universal Harness for Robot Coding Agents in Simulation and the Real World",
+  "authors": [
+   "Gao, Hongcheng",
+   "Zeng, Jianshu",
+   "Zhou, Alex",
+   "Ge, Shijia",
+   "Zheng, Zelin",
+   "Shangguan, Xuan",
+   "Wang, Yazhe",
+   "Zhu, Jay",
+   "Wan, Yexing",
+   "Li, Xiping",
+   "Wu, Di",
+   "Wang, Yongli",
+   "He, Lingyu",
+   "Jia, Zhiqi",
+   "Wu, Sihang",
+   "He, Xiao"
+  ]
+ },
+ {
   "path": "robotic_agents/2610.28589_AgenticRoboRL.pdf",
   "folder": "robotic_agents",
   "name": "2610.28589_AgenticRoboRL",
@@ -819,6 +850,17 @@
   "slug": "robotic_agents__ko__2610.11418_EVIS_ko",
   "remote": false,
   "arxiv": "2610.11418v1",
+  "hasQuiz": false,
+  "hasNotes": false,
+  "generating": false
+ },
+ {
+  "path": "robotic_agents/ko/2610.23479_HexaShell_ko.pdf",
+  "folder": "robotic_agents/ko",
+  "name": "2610.23479_HexaShell_ko",
+  "slug": "robotic_agents__ko__2610.23479_HexaShell_ko",
+  "remote": false,
+  "arxiv": "2610.23479v4",
   "hasQuiz": false,
   "hasNotes": false,
   "generating": false
