@@ -1,0 +1,180 @@
+{
+ "pages": {
+  "2": [
+   {
+    "kind": "figure",
+    "label": "Figure 1",
+    "caption": "Figure 1: Motivation. (a) Imitating from task-specific demonstrations offers limited transferability and generalization. (b) Textual LLM skills face two key challenges for embodied agents: Limited Skill Representation in representing complex behavioral experiences in interactive physical environ- ments; and Limited Skill Efficiency due to loading entire skill descriptions that introduce redundant and irrelevant context. (c) StateSkill organizes shared behavioral patterns into finite-state machines as skills and dynamically provides state-conditioned guidance as tasks progress, while new interac- tion experiences enable StateSkill and the model to co-evolve and mutually reinforce each other.",
+    "bbox": [
+     102.6,
+     77.9,
+     556.0,
+     284.3
+    ],
+    "capBox": [
+     108.0,
+     290.7,
+     504.0,
+     366.5
+    ],
+    "id": "p2-Figure1"
+   }
+  ],
+  "4": [
+   {
+    "kind": "figure",
+    "label": "Figure 2",
+    "caption": "Figure 2: Overview. (a) StateSkill guides embodied execution through explicit state transitions and progressively loaded state-conditioned guidance, adapting to task progress and environment states. (b) StateSkill abstracts shared behavioral patterns from embodied trajectories into a finite- state machine, equipping each task-progress state with language guidance, a transition gate, and trajectory-derived action priors. (c) StateSkill-Evolve iteratively refines StateSkill by reviewing new successful and failed state-guided trajectories and validating candidate revisions. (d) StateGRPO integrates StateSkill evolution and state-conditioned embodied agent optimization into a unified iterative loop, enabling StateSkill and model capabilities to co-evolve.",
+    "bbox": [
+     103.8,
+     77.9,
+     508.8,
+     255.1
+    ],
+    "capBox": [
+     108.0,
+     263.7,
+     504.0,
+     350.5
+    ],
+    "id": "p4-Figure2"
+   }
+  ],
+  "7": [
+   {
+    "kind": "table",
+    "label": "Table 1",
+    "caption": "Table 1: Results on LIBERO-PRO. Success rates (%) under task (T) and swap (S) perturbations. Gains (pp) are relative to the corresponding baseline; “–” means unavailable.",
+    "bbox": [
+     104.0,
+     327.6,
+     508.0,
+     550.0
+    ],
+    "capBox": [
+     108.0,
+     309.5,
+     504.0,
+     330.5
+    ],
+    "id": "p7-Table1"
+   }
+  ],
+  "8": [
+   {
+    "kind": "table",
+    "label": "Table 2",
+    "caption": "Table 2: Results on RoboCasa365 (Target50). Success rates (%) on atomic and composite tasks. Gains (pp) are relative to the corresponding baseline.",
+    "bbox": [
+     104.0,
+     109.2,
+     508.0,
+     275.4
+    ],
+    "capBox": [
+     108.0,
+     91.0,
+     504.0,
+     112.1
+    ],
+    "id": "p8-Table2"
+   },
+   {
+    "kind": "table",
+    "label": "Table 3",
+    "caption": "Table 3: Real-world manipulation results. Success rates (%) on five real-world tasks. GPT-5.5 and Qwen3.5-9B are used as baselines.",
+    "bbox": [
+     104.0,
+     421.0,
+     508.0,
+     482.3
+    ],
+    "capBox": [
+     108.0,
+     403.3,
+     504.0,
+     424.3
+    ],
+    "id": "p8-Table3"
+   },
+   {
+    "kind": "table",
+    "label": "Table 4",
+    "caption": "Table 4: Ablation studies on LIBERO-PRO. Success rates (%) with Qwen3.5-9B. Rows pro- gressively add the indicated components.",
+    "bbox": [
+     302.0,
+     552.9,
+     508.0,
+     613.8
+    ],
+    "capBox": [
+     306.0,
+     523.9,
+     504.0,
+     555.9
+    ],
+    "id": "p8-Table4"
+   }
+  ],
+  "9": [
+   {
+    "kind": "table",
+    "label": "Table 5",
+    "caption": "Table 5: Comparison with LLM skills on LIBERO-PRO. All methods use Qwen3.5-9B as the baseline. Superscripts in the shaded column indicate improvements over Harness VLA: percentage- point gains in success rate and relative reductions (%) in other metrics.",
+    "bbox": [
+     104.0,
+     229.3,
+     508.0,
+     299.5
+    ],
+    "capBox": [
+     108.0,
+     196.2,
+     504.0,
+     228.2
+    ],
+    "id": "p9-Table5"
+   },
+   {
+    "kind": "figure",
+    "label": "Figure 3",
+    "caption": "Figure 3: Qualitative results of StateSkill. Without StateSkill, the agent incorrectly assumes a successful grasp and continues with empty transport and release, causing repeated errors and eventual failure in a pick-and-place task. With StateSkill, the missed grasp is detected, enabling the agent to regrasp, verify the updated task state, and successfully complete the task.",
+    "bbox": [
+     104.0,
+     307.9,
+     508.0,
+     490.8
+    ],
+    "capBox": [
+     108.0,
+     500.1,
+     504.0,
+     543.0
+    ],
+    "id": "p9-Figure3"
+   }
+  ]
+ },
+ "sizes": {
+  "2": [
+   612.0,
+   792.0
+  ],
+  "4": [
+   612.0,
+   792.0
+  ],
+  "7": [
+   612.0,
+   792.0
+  ],
+  "8": [
+   612.0,
+   792.0
+  ],
+  "9": [
+   612.0,
+   792.0
+  ]
+ }
+}

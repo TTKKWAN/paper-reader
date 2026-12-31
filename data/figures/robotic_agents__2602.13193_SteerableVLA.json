@@ -1,0 +1,342 @@
+{
+ "pages": {
+  "1": [
+   {
+    "kind": "figure",
+    "label": "Figure 1",
+    "caption": "Fig. 1: We propose Steerable Policies: vision-language-action models that can robustly follow a wide range of detailed commands (green boxes on right), going beyond usual task language to include instructions such as motions or pixel coordinates of the gripper and objects. The flexibility afforded by Steerable Policies enables substantially improved transfer of VLMs’ pretrained reasoning, semantic knowledge, and in-context learning skills to generalist robotic control in hierarchical systems.",
+    "bbox": [
+     45.2,
+     168.8,
+     566.3,
+     338.4
+    ],
+    "capBox": [
+     49.0,
+     341.3,
+     563.0,
+     387.2
+    ],
+    "id": "p1-Figure1"
+   }
+  ],
+  "3": [
+   {
+    "kind": "figure",
+    "label": "Figure 2",
+    "caption": "Fig. 2: The hierarchical policy inference loop, where a high- level model sends commands to the low-level Steerable Policy.",
+    "bbox": [
+     45.2,
+     50.3,
+     303.9,
+     176.6
+    ],
+    "capBox": [
+     49.0,
+     174.7,
+     300.0,
+     196.6
+    ],
+    "id": "p3-Figure2"
+   }
+  ],
+  "4": [
+   {
+    "kind": "figure",
+    "label": "Figure 3",
+    "caption": "Fig. 3: Our automated pipeline for annotating robot data with synthetic steering commands at scale. 1: We use a suite of foundation models to extract subtasks and grounded features (bounding boxes, motions, and gripper traces) from each trajectory. 2: We query a VLM to generate diverse steering commands for training Steerable Policies. These commands may reference features extracted in the first step, which we provide in the prompt. 3: To train high-level embodied reasoners, we also generate rationalizations for why particular commands are appropriate for given observations (Sec. V-A).",
+    "bbox": [
+     45.3,
+     59.8,
+     303.7,
+     223.2
+    ],
+    "capBox": [
+     49.0,
+     227.1,
+     300.0,
+     344.6
+    ],
+    "id": "p4-Figure3"
+   },
+   {
+    "kind": "figure",
+    "label": "Figure 4",
+    "caption": "Fig. 4: Our two novel high-level policies (Sec. V). (a) fine- tunes a VLM into an embodied reasoner that issues steering commands, while (b) queries an off-the-shelf VLM to deter- mine appropriate commands via in-context reasoning. in the prompt, as these grounded features are useful for generating some steering commands. This pipeline allows us to expand from 38k “standard” Bridge task-level language labels to 206k subtasks and nearly 2M total steering commands. See App. A for full details and all prompts used. The generated commands are used to train Steerable Policies by simply replacing the standard language during BC with a corresponding steering command (sampled uniformly at random across all commands for each frame). The resulting VLA can thus follow all command styles in Sec. IV-A nec- essary to produce generalizable behaviors, which we confirm in Sec. VI-A. In particular, we show that different command styles are suited to different tasks and situations, suggesting Steerable Polices generalize better. Indeed, we also find that choosing steering commands intelligently yields a substantial performance boost over a non-steerable baseline.",
+    "bbox": [
+     308.1,
+     50.3,
+     566.8,
+     238.2
+    ],
+    "capBox": [
+     312.0,
+     235.9,
+     563.0,
+     475.2
+    ],
+    "id": "p4-Figure4"
+   }
+  ],
+  "6": [
+   {
+    "kind": "figure",
+    "label": "Figure 5",
+    "caption": "Fig. 5: Interactive interface for querying humans for oracle steering commands. 1: The operator can interrupt the rollout to issue a new steering command. To facilitate giving commands with pixel coordinates, they can add textual placeholder mark- ers. 2: If any are given, a GUI is opened displaying the current robot observation, allowing the user to click to fill the markers in. 3: Finally, the rollout resumes with the new command.",
+    "bbox": [
+     45.3,
+     65.3,
+     303.7,
+     211.5
+    ],
+    "capBox": [
+     49.0,
+     209.7,
+     300.0,
+     291.4
+    ],
+    "id": "p6-Figure5"
+   },
+   {
+    "kind": "figure",
+    "label": "Figure 6",
+    "caption": "Fig. 6: Allowing the oracle human user to issue any command style to our Steerable Policy nearly saturates performance on Bridge. By restricting the user to each style alone, we find each one is suited to different task types. All individual styles are better than directly providing the task-level label that is used by regular VLAs. Error bars denote ±1StdErr.",
+    "bbox": [
+     64.8,
+     292.9,
+     299.8,
+     464.4
+    ],
+    "capBox": [
+     49.0,
+     470.6,
+     300.0,
+     540.6
+    ],
+    "id": "p6-Figure6"
+   }
+  ],
+  "18": [
+   {
+    "kind": "figure",
+    "label": "Figure 10",
+    "caption": "Fig. 10: Example steering commands. All labels and points in the image are purely for visualization, and do not appear on the actual robot training data images. The list on the bottom is exactly extracted from our training dataset, with bold representing the subtasks and the dashed list representing the corresponding diverse steering commands. Each subtask typically has more than 5 corresponding steering commands, but we limit to that many for readability.",
+    "bbox": [
+     0.0,
+     0.0,
+     541.5,
+     350.5
+    ],
+    "capBox": [
+     49.0,
+     353.6,
+     300.0,
+     447.3
+    ],
+    "id": "p18-Figure10"
+   },
+   {
+    "kind": "figure",
+    "label": "Figure 11",
+    "caption": "Fig. 11: Examples of what we deem the manifold of “rea- sonable” actions, where underspecified commands (especially atomic motions) induce specific intelligent behaviors, based on the observed state. Solid arrows are these “reasonable” actions, while the dotted arrow is what the command would look like without conditioning on the image (i.e., akin to controlling the end effector with a game pad and holding a single direction down). Left: Rather than moving straight down, the empty gripper would move down towards an object it would grasp. Middle: once an object is grasped, telling the robot to move left causes it to infer where to place it (in the case, the towel, which is left of the gripper). Right: However, this can be ineffective if there are multiple reasonable behaviors. If the robot is commanded to \"move right\", it could reach for the carrot or the cube.",
+    "bbox": [
+     308.4,
+     50.5,
+     566.5,
+     140.4
+    ],
+    "capBox": [
+     312.0,
+     143.6,
+     563.0,
+     320.9
+    ],
+    "id": "p18-Figure11"
+   }
+  ],
+  "19": [
+   {
+    "kind": "figure",
+    "label": "Figure 12",
+    "caption": "Fig. 12: Hyperparameters for training both the Steerable Policy and high- level embodied reasoner, taken from the OpenVLA parameter logging files (as both are trained by adapting the OpenVLA codebase).",
+    "bbox": [
+     308.0,
+     239.0,
+     429.4,
+     546.4
+    ],
+    "capBox": [
+     312.0,
+     548.2,
+     563.0,
+     575.6
+    ],
+    "id": "p19-Figure12"
+   }
+  ],
+  "21": [
+   {
+    "kind": "figure",
+    "label": "Figure 13",
+    "caption": "Fig. 13: Example starting states for the tasks for the didactic experiment wherein a human operator acts as the high-level policy.",
+    "bbox": [
+     97.0,
+     193.8,
+     514.8,
+     554.0
+    ],
+    "capBox": [
+     49.0,
+     557.2,
+     563.0,
+     579.3
+    ],
+    "id": "p21-Figure13"
+   }
+  ],
+  "22": [
+   {
+    "kind": "figure",
+    "label": "Figure 14",
+    "caption": "Fig. 14: Example starting states for the tasks for evaluating embodied reasoning VLAs, reproduced with permission from Chen et al. [9] (as we reuse their task suite).",
+    "bbox": [
+     45.6,
+     53.3,
+     566.4,
+     411.1
+    ],
+    "capBox": [
+     49.0,
+     414.6,
+     563.0,
+     436.6
+    ],
+    "id": "p22-Figure14"
+   },
+   {
+    "kind": "figure",
+    "label": "Figure 15",
+    "caption": "Fig. 15: Example starting states for the multi-step tasks for evaluating in-context learning high-level VLMs.",
+    "bbox": [
+     45.6,
+     434.4,
+     566.4,
+     706.3
+    ],
+    "capBox": [
+     77.0,
+     709.7,
+     535.0,
+     719.7
+    ],
+    "id": "p22-Figure15"
+   }
+  ],
+  "23": [
+   {
+    "kind": "figure",
+    "label": "Figure 16",
+    "caption": "Fig. 16: Examples of embodied reasonings produced by our fine-tuned VLM, taken from rollouts for the evaluations in Sec. VI-B.",
+    "bbox": [
+     45.7,
+     54.6,
+     566.2,
+     692.7
+    ],
+    "capBox": [
+     49.0,
+     696.4,
+     563.0,
+     718.4
+    ],
+    "id": "p23-Figure16"
+   }
+  ],
+  "24": [
+   {
+    "kind": "figure",
+    "label": "Figure 17",
+    "caption": "Fig. 17: Examples of in-context reasonings produced by our off-the-shelf VLM for issuing steering commands, taken from rollouts for the evaluations in Sec. VI-C. These are the unparaphrased versions of the examples in Fig. 9",
+    "bbox": [
+     45.4,
+     232.5,
+     566.4,
+     515.2
+    ],
+    "capBox": [
+     49.0,
+     518.4,
+     563.0,
+     540.4
+    ],
+    "id": "p24-Figure17"
+   }
+  ],
+  "25": [
+   {
+    "kind": "figure",
+    "label": "Figure 18",
+    "caption": "Fig. 18: Illustrative example of why VLAs cannot leverage VLMs’ in-context learning, visual understanding, and reasoning well when issued only subtask commands (from the SayCan-like baseline in Sec. VI-C). The high-level VLM reliably detects incorrect behaviors and what the robot should do to progress the task. However, the low-level VLA fails to make use of this when only commanded with subtasks. Instead, when the VLM correctly tells it to \"grasp the screw\" (which is out-of-distribution), it always mistakes some other object for it, and grasps the mushroom or corn instead. The policy gets stuck in this loop until the episode times out. Due to lack of steerability with subtasks alone, the high-level VLM has no way to fix this behavior. Our Steerable Policies can get unstuck by simply being commanded at some other level of abstraction.",
+    "bbox": [
+     45.7,
+     55.6,
+     566.2,
+     632.2
+    ],
+    "capBox": [
+     49.0,
+     635.6,
+     563.0,
+     717.4
+    ],
+    "id": "p25-Figure18"
+   }
+  ]
+ },
+ "sizes": {
+  "1": [
+   612.0,
+   792.0
+  ],
+  "3": [
+   612.0,
+   792.0
+  ],
+  "4": [
+   612.0,
+   792.0
+  ],
+  "6": [
+   612.0,
+   792.0
+  ],
+  "18": [
+   612.0,
+   792.0
+  ],
+  "19": [
+   612.0,
+   792.0
+  ],
+  "21": [
+   612.0,
+   792.0
+  ],
+  "22": [
+   612.0,
+   792.0
+  ],
+  "23": [
+   612.0,
+   792.0
+  ],
+  "24": [
+   612.0,
+   792.0
+  ],
+  "25": [
+   612.0,
+   792.0
+  ]
+ }
+}

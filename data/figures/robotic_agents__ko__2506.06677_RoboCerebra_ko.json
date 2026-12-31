@@ -1,0 +1,516 @@
+{
+ "pages": {
+  "1": [
+   {
+    "kind": "figure",
+    "label": "Figure 1",
+    "caption": "Figure 1: 우리는robotic imitation learning의초점을빠르고reactive한System 1 behavior에 서느리고deliberative한System 2 reasoning으로옮긴다. 이를위해긴subtask sequence로 이루어진long-horizon task 중심의benchmark인RoboCerebra를제시한다. (a) Top-down data generation pipeline. LLM이high-level task instruction을만들고이를subtask로나눈다. Human operator가simulation에서subtask를실행해trajectory를모으고, multi-stage verification으로 품질과semantic consistency를확보한다. (b) Dataset 예시. 시각조건이동적으로바뀌는가운데 길고fine-grained한subtask sequence가이어진다. (c) RoboCerebra의trajectory는기존robotic manipulation benchmark의약6×로, 훨씬길다.",
+    "bbox": [
+     104.0,
+     252.7,
+     508.0,
+     423.3
+    ],
+    "capBox": [
+     108.0,
+     422.6,
+     504.0,
+     508.7
+    ],
+    "id": "p1-Figure1"
+   }
+  ],
+  "2": [
+   {
+    "kind": "table",
+    "label": "Table 1",
+    "caption": "Table 1: Benchmark 비교. 우리의RoboCerebra benchmark는robotic manipulation의System 2 capability를평가하도록설계되었다. Large language model(LLM)로long-horizon task를생성 하고, 사람이수집한trajectory를더한다. 또한fine-grained decomposed substep, dynamic scene variation, time-segment annotation도포함한다. 이들은모두long-horizon task에매우중요한 요소지만기존benchmark에는빠져있다.",
+    "bbox": [
+     104.0,
+     135.5,
+     506.4,
+     223.5
+    ],
+    "capBox": [
+     107.7,
+     78.4,
+     504.0,
+     132.2
+    ],
+    "id": "p2-Table1"
+   }
+  ],
+  "4": [
+   {
+    "kind": "figure",
+    "label": "Figure 2",
+    "caption": "Figure 2: RoboCerebra의task generation pipeline. (a) Libero의item library에서object를무작 위로뽑고, category와attribute에따라structured representation으로변환한다. (b) 이structured data를LLM에입력해high-level task description을생성하고, 이를low-level substep으로계층적 으로나눈다. (c) 이렇게얻은task plan을rule-based transformation으로parsing하여실행가능 한simulator code로바꾼다. 생성된scene은symbolic check와VLM을이용한vision-language consistency 확인으로이루어진closed-loop process로검증한다.",
+    "bbox": [
+     104.0,
+     68.0,
+     508.0,
+     295.4
+    ],
+    "capBox": [
+     108.0,
+     292.1,
+     504.0,
+     356.7
+    ],
+    "id": "p4-Figure2"
+   }
+  ],
+  "5": [
+   {
+    "kind": "figure",
+    "label": "Figure 3",
+    "caption": "Figure 3: RoboCerebra dataset의통계분석. . (a) Task별minimum step 수의distribution. Dataset 의long-horizon 특성이드러난다. (b) Action category의빈도. 주를이루는primitive(place, pick, pour)와드문fine-grained action이있다. (c) Task별action category 수. Compositional diversity 가높아, 10%가넘는task에다섯가지이상의action type이들어있다.",
+    "bbox": [
+     104.0,
+     68.0,
+     508.0,
+     194.8
+    ],
+    "capBox": [
+     108.0,
+     196.6,
+     505.2,
+     239.7
+    ],
+    "id": "p5-Figure3"
+   }
+  ],
+  "7": [
+   {
+    "kind": "figure",
+    "label": "Figure 4",
+    "caption": "Figure 4: HPE framework 개요. 왼쪽: VLA model training은image와single-step instruction의 쌍을사용해visual token policy를최적화한다. VLM training은execution video와success label 이붙은instruction을사용해temporal grounding을학습한다. 오른쪽: Execution 중에VLM은 low-frequency observation을처리해memory bank에저장된low-level plan을갱신한다. VLA는 high-frequency observation을받아detailed plan에따라fine-grained action을실행한다.",
+    "bbox": [
+     104.0,
+     68.0,
+     508.0,
+     165.6
+    ],
+    "capBox": [
+     108.0,
+     168.0,
+     504.0,
+     221.8
+    ],
+    "id": "p7-Figure4"
+   }
+  ],
+  "8": [
+   {
+    "kind": "table",
+    "label": "Table 3",
+    "caption": "Table 3: 여섯가지sub-task의성능비교. *는우리data로fine-tuning한model을나타낸 다. 각method의10회rollout 평균success rate(%)를Random Disturbance(Ran.), Observation Mismatching(Obs.), Memory Exploration(Exp.), Memory Execution(Exe.), Mix, Ideal task에대해 보고한다.",
+    "bbox": [
+     104.0,
+     125.0,
+     508.0,
+     209.1
+    ],
+    "capBox": [
+     107.7,
+     78.7,
+     504.0,
+     121.5
+    ],
+    "id": "p8-Table3"
+   }
+  ],
+  "9": [
+   {
+    "kind": "table",
+    "label": "Table 5",
+    "caption": "Table 5: 여러관점에서본System 2 capability의evaluation. Average Planning Accuracy(AccP ), Observation Judgment(AccC), Success Rate(SR), Average Plan Length(Len), Plan Eﬀiciency(η)를 포함한다.",
+    "bbox": [
+     166.8,
+     387.5,
+     445.2,
+     465.0
+    ],
+    "capBox": [
+     107.7,
+     353.0,
+     505.2,
+     385.1
+    ],
+    "id": "p9-Table5"
+   }
+  ],
+  "13": [
+   {
+    "kind": "figure",
+    "label": "Figure 5",
+    "caption": "Figure 5: 여러task에대한RoboCerebra 예시.",
+    "bbox": [
+     104.0,
+     120.4,
+     508.0,
+     537.1
+    ],
+    "capBox": [
+     215.1,
+     533.6,
+     396.9,
+     544.9
+    ],
+    "id": "p13-Figure5"
+   }
+  ],
+  "14": [
+   {
+    "kind": "table",
+    "label": "Table 6",
+    "caption": "Table 6: OpenVLA와π0-fast에서의VLM 성능비교. 결과를보면현재VLM은두setting에서 비슷한성능을유지한다. 이는VLM의System 2 capability가특정VLA architecture와무관함을 나타낸다.",
+    "bbox": [
+     133.7,
+     188.7,
+     478.3,
+     354.9
+    ],
+    "capBox": [
+     107.7,
+     154.2,
+     504.0,
+     186.2
+    ],
+    "id": "p14-Table6"
+   },
+   {
+    "kind": "table",
+    "label": "Table 7",
+    "caption": "Table 7: Specialized embodied VLM과general-purpose model의비교. Specialized VLM은 Embodied-QA benchmark와복잡한scenario(Exp.와Mix)에서더강한성능을보인다. 다만 그ability가Embodied Planning으로완전히generalization되지는않았다.",
+    "bbox": [
+     137.3,
+     555.8,
+     474.7,
+     653.0
+    ],
+    "capBox": [
+     107.7,
+     521.2,
+     504.0,
+     553.3
+    ],
+    "id": "p14-Table7"
+   }
+  ],
+  "15": [
+   {
+    "kind": "table",
+    "label": "Table 8",
+    "caption": "Table 8: Hierarchical Framework에서서로다른VLM의evaluation. Memory Exploration Success Rate(SRExp.), Exploration-only Success Rate(SRExp.−only), Exploration Eﬀiciency(ηExp.), Mem- ory Execution Success Rate(SRExe.), Decision Accuracy(AccDec.)를포함한다.",
+    "bbox": [
+     145.2,
+     211.5,
+     466.8,
+     259.4
+    ],
+    "capBox": [
+     107.7,
+     176.8,
+     505.7,
+     209.9
+    ],
+    "id": "p15-Table8"
+   }
+  ],
+  "16": [
+   {
+    "kind": "figure",
+    "label": "Figure 6",
+    "caption": "Figure 6: Task and Steps Generation Prompt.",
+    "bbox": [
+     104.0,
+     296.6,
+     508.0,
+     654.9
+    ],
+    "capBox": [
+     210.3,
+     651.8,
+     401.7,
+     661.9
+    ],
+    "id": "p16-Figure6"
+   }
+  ],
+  "17": [
+   {
+    "kind": "figure",
+    "label": "Figure 7",
+    "caption": "Figure 7: Task and Steps Verification Prompt.",
+    "bbox": [
+     104.0,
+     68.0,
+     508.0,
+     274.2
+    ],
+    "capBox": [
+     209.6,
+     271.2,
+     402.4,
+     281.3
+    ],
+    "id": "p17-Figure7"
+   },
+   {
+    "kind": "figure",
+    "label": "Figure 8",
+    "caption": "Figure 8: Primitive Actions Generation Prompt.",
+    "bbox": [
+     104.0,
+     307.0,
+     508.0,
+     497.8
+    ],
+    "capBox": [
+     205.5,
+     494.6,
+     406.5,
+     504.7
+    ],
+    "id": "p17-Figure8"
+   }
+  ],
+  "18": [
+   {
+    "kind": "figure",
+    "label": "Figure 9",
+    "caption": "Figure 9: Affordance Generation Prompt.",
+    "bbox": [
+     104.0,
+     68.0,
+     508.0,
+     319.9
+    ],
+    "capBox": [
+     218.6,
+     316.9,
+     393.4,
+     327.0
+    ],
+    "id": "p18-Figure9"
+   }
+  ],
+  "19": [
+   {
+    "kind": "figure",
+    "label": "Figure 10",
+    "caption": "Figure 10: Format Verification Prompt.",
+    "bbox": [
+     109.8,
+     71.2,
+     502.2,
+     506.9
+    ],
+    "capBox": [
+     223.4,
+     507.1,
+     388.6,
+     517.2
+    ],
+    "id": "p19-Figure10"
+   }
+  ],
+  "21": [
+   {
+    "kind": "figure",
+    "label": "Figure 12",
+    "caption": "Figure 12: Memory Related Goal Generation Prompt.",
+    "bbox": [
+     104.0,
+     137.6,
+     508.0,
+     648.2
+    ],
+    "capBox": [
+     192.6,
+     644.9,
+     419.4,
+     655.0
+    ],
+    "id": "p21-Figure12"
+   }
+  ],
+  "22": [
+   {
+    "kind": "figure",
+    "label": "Figure 13",
+    "caption": "Figure 13: Plan & Memory Updating Prompt.",
+    "bbox": [
+     104.0,
+     116.8,
+     508.0,
+     338.0
+    ],
+    "capBox": [
+     209.6,
+     335.0,
+     402.4,
+     345.1
+    ],
+    "id": "p22-Figure13"
+   },
+   {
+    "kind": "figure",
+    "label": "Figure 14",
+    "caption": "Figure 14: Planning Quality 비교.",
+    "bbox": [
+     233.8,
+     610.1,
+     315.7,
+     656.1
+    ],
+    "capBox": [
+     236.7,
+     665.2,
+     375.3,
+     676.5
+    ],
+    "id": "p22-Figure14"
+   }
+  ],
+  "23": [
+   {
+    "kind": "figure",
+    "label": "Figure 15",
+    "caption": "Figure 15: Planning Quality 비교.",
+    "bbox": [
+     230.9,
+     349.8,
+     326.2,
+     426.9
+    ],
+    "capBox": [
+     236.7,
+     434.1,
+     375.3,
+     445.4
+    ],
+    "id": "p23-Figure15"
+   }
+  ],
+  "24": [
+   {
+    "kind": "figure",
+    "label": "Figure 17",
+    "caption": "Figure 17: Memory Exploration Task의Task Completion Update Capability 비교.",
+    "bbox": [
+     104.0,
+     183.7,
+     508.0,
+     601.7
+    ],
+    "capBox": [
+     134.6,
+     598.2,
+     477.4,
+     609.5
+    ],
+    "id": "p24-Figure17"
+   }
+  ],
+  "25": [
+   {
+    "kind": "figure",
+    "label": "Figure 18",
+    "caption": "Figure 18: Memory Execution Task의Task Completion Update Capability 비교.",
+    "bbox": [
+     104.0,
+     242.9,
+     507.9,
+     542.7
+    ],
+    "capBox": [
+     138.9,
+     539.0,
+     473.1,
+     550.3
+    ],
+    "id": "p25-Figure18"
+   }
+  ]
+ },
+ "sizes": {
+  "1": [
+   612.0,
+   792.0
+  ],
+  "2": [
+   612.0,
+   792.0
+  ],
+  "4": [
+   612.0,
+   792.0
+  ],
+  "5": [
+   612.0,
+   792.0
+  ],
+  "7": [
+   612.0,
+   792.0
+  ],
+  "8": [
+   612.0,
+   792.0
+  ],
+  "9": [
+   612.0,
+   792.0
+  ],
+  "13": [
+   612.0,
+   792.0
+  ],
+  "14": [
+   612.0,
+   792.0
+  ],
+  "15": [
+   612.0,
+   792.0
+  ],
+  "16": [
+   612.0,
+   792.0
+  ],
+  "17": [
+   612.0,
+   792.0
+  ],
+  "18": [
+   612.0,
+   792.0
+  ],
+  "19": [
+   612.0,
+   792.0
+  ],
+  "21": [
+   612.0,
+   792.0
+  ],
+  "22": [
+   612.0,
+   792.0
+  ],
+  "23": [
+   612.0,
+   792.0
+  ],
+  "24": [
+   612.0,
+   792.0
+  ],
+  "25": [
+   612.0,
+   792.0
+  ]
+ }
+}

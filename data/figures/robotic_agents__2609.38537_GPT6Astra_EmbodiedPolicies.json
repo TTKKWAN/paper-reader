@@ -1,0 +1,1284 @@
+{
+ "pages": {
+  "2": [
+   {
+    "kind": "figure",
+    "label": "Figure 1",
+    "caption": "Figure 1 Control modes, interfaces, and low-level control. Direct uses Astra-generated commands with analytic control. Hybrid combines Astra with a learned task policy or whole-body controller: Astra reviews policy proposals or supplies commands or motion references to frozen controllers. Observations of the resulting motion inform subsequent decisions.",
+    "bbox": [
+     65.3,
+     76.9,
+     545.0,
+     294.8
+    ],
+    "capBox": [
+     70.9,
+     293.7,
+     543.0,
+     325.5
+    ],
+    "id": "p2-Figure1"
+   }
+  ],
+  "3": [
+   {
+    "kind": "table",
+    "label": "Table 1",
+    "caption": "Table 1 Evaluation scope and comparison conditions. Direct uses Astra-generated commands with analytic control; Hybrid adds a learned task policy or whole-body controller. Sample sizes are reported separately for each study.",
+    "bbox": [
+     66.9,
+     91.0,
+     545.1,
+     112.4
+    ],
+    "capBox": [
+     70.6,
+     66.4,
+     541.2,
+     87.2
+    ],
+    "id": "p3-Table1"
+   }
+  ],
+  "4": [
+   {
+    "kind": "figure",
+    "label": "Figure 2",
+    "caption": "Figure 2 Gripper manipulation results. (a,b) RoboDojo Score and final success on ten tasks. Public references are reweighted to the same task and scene mixture, whereas Direct and Hybrid use paired starts. Direct has 48 valid Score entries; success is computed over all 50 task instances. (c) RoboLab success rates. (d) Of the Hybrid control steps, 85.6% follow π0.5 and 14.4% are generated or corrected by GPT 6 Astra.",
+    "bbox": [
+     66.9,
+     59.8,
+     545.1,
+     363.6
+    ],
+    "capBox": [
+     70.9,
+     362.2,
+     542.4,
+     405.9
+    ],
+    "id": "p4-Figure2"
+   }
+  ],
+  "5": [
+   {
+    "kind": "table",
+    "label": "Table 2",
+    "caption": "Table 2 RoboDojo task-level Score. Public references are reweighted to the evaluation task and scene mixture. Direct and Hybrid are our paired evaluations; the Direct Score uses 48 valid entries, while success uses all 50 task instances.",
+    "bbox": [
+     66.9,
+     91.0,
+     545.2,
+     268.7
+    ],
+    "capBox": [
+     70.6,
+     66.4,
+     541.4,
+     87.2
+    ],
+    "id": "p5-Table2"
+   }
+  ],
+  "6": [
+   {
+    "kind": "table",
+    "label": "Table 3",
+    "caption": "Table 3 Dexterous manipulation scores on a custom simulation benchmark. Scores measure subgoal completion on a 0–100 scale. The evaluation protocol and scoring details are provided in Appendix G.4.",
+    "bbox": [
+     137.4,
+     91.0,
+     474.6,
+     255.5
+    ],
+    "capBox": [
+     70.6,
+     66.4,
+     541.4,
+     87.2
+    ],
+    "id": "p6-Table3"
+   }
+  ],
+  "7": [
+   {
+    "kind": "figure",
+    "label": "Figure 3",
+    "caption": "Figure 3 Astra corrections in dexterous manipulation. (a) Primary reasons for Astra correction decisions across 50 Hybrid cases. (b) Executed steps comprise 88.02% unmodified π0.5 actions and 11.98% Astra corrections.",
+    "bbox": [
+     66.9,
+     59.8,
+     545.1,
+     239.0
+    ],
+    "capBox": [
+     70.9,
+     237.6,
+     541.2,
+     259.4
+    ],
+    "id": "p7-Figure3"
+   },
+   {
+    "kind": "figure",
+    "label": "Figure 4",
+    "caption": "Figure 4 Success on bimanual disk stacking. Published baselines average three sets of 50 rand-obj episodes [48]; Astra + π0.5 succeeds in 5/10 experience-guided trials.",
+    "bbox": [
+     66.9,
+     278.8,
+     300.8,
+     432.9
+    ],
+    "capBox": [
+     70.5,
+     431.5,
+     298.1,
+     464.3
+    ],
+    "id": "p7-Figure4"
+   }
+  ],
+  "8": [
+   {
+    "kind": "figure",
+    "label": "Figure 5",
+    "caption": "Figure 5 Bimanual disk stacking: successful placement and failed seating. Cropped wrist-camera observations show (a) Astra corrections followed by policy release and (b) persistent placement failure despite further corrections. Labels give control steps; outcomes follow the native success criterion.",
+    "bbox": [
+     77.1,
+     59.8,
+     534.9,
+     304.4
+    ],
+    "capBox": [
+     70.5,
+     303.0,
+     542.2,
+     334.8
+    ],
+    "id": "p8-Figure5"
+   }
+  ],
+  "9": [
+   {
+    "kind": "table",
+    "label": "Table 4",
+    "caption": "Table 4 Paired in-hand rotation results. Full, Budget, and Drop denote runs reaching the horizon, exhausting Astra’s decision limit, or losing the object, respectively. At-goal is the fraction of steps with quaternion geodesic error below 0.1 rad. Error and Speed MAE are means over executed steps; terminated trajectories are not padded.",
+    "bbox": [
+     66.9,
+     413.2,
+     545.2,
+     491.8
+    ],
+    "capBox": [
+     70.6,
+     377.7,
+     541.5,
+     409.6
+    ],
+    "id": "p9-Table4"
+   },
+   {
+    "kind": "figure",
+    "label": "Figure 6",
+    "caption": "Figure 6 Continuous rotation over five paired initial states. Rows show cylinder results over 20 s and cuboid results over 10 s. Columns report orientation error, axial speed over the preceding second, cumulative at-goal rate, and cumulative reward. Curves and shading show means and one sample SD among active runs. Dashed lines mark target speeds and the 0.1-rad goal threshold. Periodic orientation error requires interpretation alongside axial speed.",
+    "bbox": [
+     66.9,
+     59.8,
+     612.0,
+     309.3
+    ],
+    "capBox": [
+     70.4,
+     307.9,
+     541.3,
+     350.8
+    ],
+    "id": "p9-Figure6"
+   }
+  ],
+  "10": [
+   {
+    "kind": "table",
+    "label": "Table 5",
+    "caption": "Table 5 Paired in-hand translation and reorientation results. Errors are measured at the stated terminal endpoint. Joint success requires both position error below 22.4 mm and long-axis rotation error below 10◦at the same endpoint.",
+    "bbox": [
+     66.9,
+     91.0,
+     545.2,
+     182.5
+    ],
+    "capBox": [
+     70.6,
+     66.4,
+     541.4,
+     87.4
+    ],
+    "id": "p10-Table5"
+   },
+   {
+    "kind": "figure",
+    "label": "Figure 7",
+    "caption": "Figure 7 Per-case terminal errors for Allegro tasks. (a) Translation at 15 s. (b,c) Translation and rotation: Astra at its 120-decision endpoint, RL at matched control steps, and RL at 15 s. Shading and dashed lines mark the 22.4-mm position and 10◦rotation success thresholds.",
+    "bbox": [
+     66.9,
+     194.7,
+     545.1,
+     356.4
+    ],
+    "capBox": [
+     70.4,
+     355.0,
+     541.2,
+     386.9
+    ],
+    "id": "p10-Figure7"
+   }
+  ],
+  "11": [
+   {
+    "kind": "table",
+    "label": "Table 6",
+    "caption": "Table 6 RoboCasa completion on matched initial states. Each group contains five tasks with five episodes each; entries give successes/episodes and percentage. All conditions use the same 20-step feedback cadence and task horizons. Task groups describe the policy’s training coverage.",
+    "bbox": [
+     115.6,
+     311.9,
+     496.4,
+     385.5
+    ],
+    "capBox": [
+     70.6,
+     276.4,
+     541.4,
+     308.2
+    ],
+    "id": "p11-Table6"
+   },
+   {
+    "kind": "figure",
+    "label": "Figure 8",
+    "caption": "Figure 8 Cooperation changes the RoboCasa capability profile. (a) Success on matched physical starts. Error bars show descriptive episode-level 95% Wilson intervals [52]. (b) Step shares from accepted proposals and Astra actions.",
+    "bbox": [
+     66.9,
+     59.8,
+     545.1,
+     230.0
+    ],
+    "capBox": [
+     70.9,
+     228.6,
+     541.5,
+     249.4
+    ],
+    "id": "p11-Figure8"
+   }
+  ],
+  "12": [
+   {
+    "kind": "figure",
+    "label": "Figure 9",
+    "caption": "Figure 9 RoboCasa outcomes from matched physical starts. Rows identify four task/seed pairs. Initial images come from the independent-policy run; subsequent columns show each condition's terminal view. Labels report native outcomes and executed steps. All images are saved observations; the coffee case succeeds only with the standalone policy.",
+    "bbox": [
+     109.2,
+     59.8,
+     502.8,
+     493.0
+    ],
+    "capBox": [
+     70.9,
+     491.6,
+     541.1,
+     523.3
+    ],
+    "id": "p12-Figure9"
+   }
+  ],
+  "13": [
+   {
+    "kind": "table",
+    "label": "Table 7",
+    "caption": "Table 7 Navigation on four fixed subsets, 50 episodes each. Task, dataset, and split are listed separately. All metric values are percentages; RxR uses English guide instructions. ObjectNav has no instruction-specific reference trajectory.",
+    "bbox": [
+     66.9,
+     91.0,
+     545.1,
+     164.9
+    ],
+    "capBox": [
+     70.6,
+     66.4,
+     541.1,
+     87.2
+    ],
+    "id": "p13-Table7"
+   },
+   {
+    "kind": "figure",
+    "label": "Figure 10",
+    "caption": "Figure 10 Navigation success, efficiency, and termination. (a) SR and SPL. (b) Successful STOP, failed STOP, or exhaustion of the 500-step budget. Each subset contains 50 episodes.",
+    "bbox": [
+     66.9,
+     177.1,
+     545.1,
+     361.9
+    ],
+    "capBox": [
+     70.9,
+     360.5,
+     541.3,
+     381.3
+    ],
+    "id": "p13-Figure10"
+   }
+  ],
+  "14": [
+   {
+    "kind": "table",
+    "label": "Table 8",
+    "caption": "Table 8 Local evaluation of released navigation policies on the same episode lists. Each dataset contains 50 episodes per system; values are percentages. The first three systems share the front-camera specification. OmniNav Flow uses three wider-angle views and is separated accordingly. All systems share task-specific scoring and primitive-action budgets, while their history processing, prompts, and action adapters differ.",
+    "bbox": [
+     66.9,
+     112.9,
+     545.1,
+     252.1
+    ],
+    "capBox": [
+     70.5,
+     66.4,
+     542.4,
+     109.1
+    ],
+    "id": "p14-Table8"
+   },
+   {
+    "kind": "figure",
+    "label": "Figure 11",
+    "caption": "Figure 11 Two navigation successes and one budget-limited failure. Rows show initial, midpoint, and final front views beside the executed route on the Habitat navigation mesh. These evaluator-only maps were not shown to Astra.",
+    "bbox": [
+     90.4,
+     264.3,
+     521.6,
+     556.9
+    ],
+    "capBox": [
+     70.9,
+     555.5,
+     541.1,
+     576.3
+    ],
+    "id": "p14-Figure11"
+   }
+  ],
+  "15": [
+   {
+    "kind": "table",
+    "label": "Table 9",
+    "caption": "Table 9 PASSAGE and sequential Astra attempts on one matched open-clutter course. Progress is the reduction in planar distance to the goal, so a negative value denotes motion away from it. The Astra rows are successive stages of one adaptation trajectory, not independent trials.",
+    "bbox": [
+     67.0,
+     101.9,
+     545.0,
+     201.4
+    ],
+    "capBox": [
+     70.6,
+     66.4,
+     541.3,
+     98.2
+    ],
+    "id": "p15-Table9"
+   },
+   {
+    "kind": "table",
+    "label": "Table 10",
+    "caption": "Table 10 Paired analytic interface feasibility study over six courses and two physics backends. Each course–backend cell contains one rollout. Contact magnitudes are useful failure diagnostics, but are not treated as calibrated measurements across simulators. These rollouts do not use Astra.",
+    "bbox": [
+     67.0,
+     255.8,
+     545.0,
+     310.3
+    ],
+    "capBox": [
+     70.6,
+     220.2,
+     541.2,
+     252.0
+    ],
+    "id": "p15-Table10"
+   }
+  ],
+  "16": [
+   {
+    "kind": "table",
+    "label": "Table 11",
+    "caption": "Table 11 HumanoidBench returns against published methods. Entries are mean returns; bold marks the highest value per task. DreamerV3, TD-MPC2, and SAC results follow HumanoidBench [44]. Threshold denotes the native task criterion. Appendix E documents result sources and evaluation protocols.",
+    "bbox": [
+     130.3,
+     101.9,
+     481.7,
+     227.3
+    ],
+    "capBox": [
+     70.6,
+     66.4,
+     541.4,
+     98.2
+    ],
+    "id": "p16-Table11"
+   }
+  ],
+  "17": [
+   {
+    "kind": "figure",
+    "label": "Figure 12",
+    "caption": "Figure 12 Results across 30 HumanoidBench tasks. Green bars show Astra mean returns and sample SDs. Left bars reproduce published method returns [44]. Axes are task-specific; dashed lines mark native thresholds. Appendix E gives exact values and reference protocols.",
+    "bbox": [
+     79.1,
+     59.8,
+     532.9,
+     527.9
+    ],
+    "capBox": [
+     70.9,
+     526.5,
+     541.1,
+     558.3
+    ],
+    "id": "p17-Figure12"
+   }
+  ],
+  "18": [
+   {
+    "kind": "table",
+    "label": "Table 12",
+    "caption": "Table 12 Astra with ScaleBFM on SIMPLE L2. Success under the official evaluation protocol, with ten scenes per task.",
+    "bbox": [
+     83.8,
+     477.3,
+     283.8,
+     590.1
+    ],
+    "capBox": [
+     70.6,
+     452.7,
+     297.0,
+     473.6
+    ],
+    "id": "p18-Table12"
+   },
+   {
+    "kind": "figure",
+    "label": "Figure 13",
+    "caption": "Figure 13 Decisions and physical response in three separate experiments. Top left: Maze trajectories and supplied checkpoints; both runs reach stage 4. Top right: a scripted Walk frequency sweep with fixed weights and command speed; the dashed line marks the native threshold. Bottom: experience-conditioned Push, seed 7, ending at 4.81 cm box error. Parentheses give control steps.",
+    "bbox": [
+     66.9,
+     59.8,
+     545.1,
+     372.7
+    ],
+    "capBox": [
+     70.9,
+     383.0,
+     541.2,
+     425.7
+    ],
+    "id": "p18-Figure13"
+   }
+  ],
+  "19": [
+   {
+    "kind": "figure",
+    "label": "Figure 14",
+    "caption": "Figure 14 Interactive scenes from egocentric video. Source frames and reconstructed geometry for two apple-transfer cases. Object and support layout is recovered, while table edges and furniture remain approximate.",
+    "bbox": [
+     66.9,
+     59.6,
+     545.1,
+     168.3
+    ],
+    "capBox": [
+     70.9,
+     166.9,
+     541.4,
+     187.7
+    ],
+    "id": "p19-Figure14"
+   }
+  ],
+  "20": [
+   {
+    "kind": "table",
+    "label": "Table 13",
+    "caption": "Table 13 Inference demands across studies. M denotes million tokens; rounded totals may not sum exactly. Units and recording scope are listed for each study. Full manipulation accounting appears in Tables 17 and 37.",
+    "bbox": [
+     66.9,
+     91.0,
+     545.1,
+     227.3
+    ],
+    "capBox": [
+     70.6,
+     66.4,
+     541.1,
+     87.2
+    ],
+    "id": "p20-Table13"
+   }
+  ],
+  "25": [
+   {
+    "kind": "figure",
+    "label": "Figure 15",
+    "caption": "Figure 15 Action and development loops. Path 01 illustrates Direct control; paths 02 and 03 illustrate Hybrid with a task policy or whole-body controller. The action loop returns only study-permitted observations and feedback; task evaluation is a separate branch. The outer loop represents researcher and development-agent changes to guidance, tools, or interfaces before evaluation.",
+    "bbox": [
+     66.9,
+     122.3,
+     545.1,
+     412.4
+    ],
+    "capBox": [
+     70.9,
+     411.0,
+     542.5,
+     453.8
+    ],
+    "id": "p25-Figure15"
+   }
+  ],
+  "26": [
+   {
+    "kind": "table",
+    "label": "Table 14",
+    "caption": "Table 14 RoboDojo results. Each architecture has five evaluation instances per task. Direct and Hybrid are paired on scene configuration and recorded seeds.",
+    "bbox": [
+     102.2,
+     379.7,
+     509.8,
+     557.5
+    ],
+    "capBox": [
+     70.6,
+     355.1,
+     541.2,
+     376.0
+    ],
+    "id": "p26-Table14"
+   }
+  ],
+  "27": [
+   {
+    "kind": "table",
+    "label": "Table 15",
+    "caption": "Table 15 RoboLab task success. Each method contributes five outcomes per task. Cosmos denotes Cosmos3-Nano- Policy [30]; DreamZero follows Ye et al. [56].",
+    "bbox": [
+     90.4,
+     91.0,
+     521.6,
+     255.5
+    ],
+    "capBox": [
+     70.6,
+     66.4,
+     542.7,
+     87.2
+    ],
+    "id": "p27-Table15"
+   },
+   {
+    "kind": "table",
+    "label": "Table 16",
+    "caption": "Table 16 Focused online Astra runs under separately frozen configurations. Push uses calibrated examples, with seeds 3 and 5 reproducing supplied physical trajectories; its physical outcome gives the final box-to-goal error and native success. Walk uses a gait frequency calibrated offline and a supplied heading-feedback rule. These outcomes are not substituted into the 30-task suite.",
+    "bbox": [
+     80.4,
+     328.3,
+     531.6,
+     454.0
+    ],
+    "capBox": [
+     70.4,
+     281.8,
+     543.0,
+     324.6
+    ],
+    "id": "p27-Table16"
+   }
+  ],
+  "28": [
+   {
+    "kind": "table",
+    "label": "Table 17",
+    "caption": "Table 17 RoboDojo action and token accounting. Mean simulated duration is the total control-step count multiplied by 0.04 s and divided by 50 slots. Token totals include cached input and exclude earlier attempts.",
+    "bbox": [
+     113.9,
+     91.0,
+     498.1,
+     203.4
+    ],
+    "capBox": [
+     70.6,
+     66.4,
+     541.5,
+     87.2
+    ],
+    "id": "p28-Table17"
+   },
+   {
+    "kind": "figure",
+    "label": "Figure 16",
+    "caption": "Figure 16 The ten RoboDojo manipulation tasks. Task images from our evaluation website are reproduced without alteration. They illustrate the environments rather than evaluation outcomes; the Direct and Hybrid results in Table 2 use the paired episodes.",
+    "bbox": [
+     66.9,
+     274.6,
+     545.1,
+     404.0
+    ],
+    "capBox": [
+     70.9,
+     415.3,
+     541.4,
+     447.0
+    ],
+    "id": "p28-Figure16"
+   }
+  ],
+  "29": [
+   {
+    "kind": "table",
+    "label": "Table 18",
+    "caption": "Table 18 All 30 evaluated HumanoidBench tasks. Entries are means ± sample SD over two seeds. Bold values meet or exceed the listed return threshold.",
+    "bbox": [
+     94.4,
+     91.0,
+     517.6,
+     112.4
+    ],
+    "capBox": [
+     70.6,
+     66.4,
+     541.3,
+     87.2
+    ],
+    "id": "p29-Table18"
+   }
+  ],
+  "30": [
+   {
+    "kind": "table",
+    "label": "Table 19",
+    "caption": "Table 19 SIMPLE Handover development records. Native success and success with the additional hold check have identical counts in these trials and are reported together. Rows describe separate development conditions and are excluded from the L2 total in Table 12.",
+    "bbox": [
+     66.9,
+     334.3,
+     545.1,
+     482.0
+    ],
+    "capBox": [
+     70.6,
+     298.8,
+     541.2,
+     330.6
+    ],
+    "id": "p30-Table19"
+   }
+  ],
+  "31": [
+   {
+    "kind": "figure",
+    "label": "Figure 17",
+    "caption": "Figure 17 Example initial states for dexterous manipulation. Panels show eight benchmark tasks, with one initial state each.",
+    "bbox": [
+     66.9,
+     468.7,
+     545.1,
+     627.8
+    ],
+    "capBox": [
+     70.9,
+     643.6,
+     541.1,
+     653.8
+    ],
+    "id": "p31-Figure17"
+   }
+  ],
+  "32": [
+   {
+    "kind": "table",
+    "label": "Table 20",
+    "caption": "Table 20 Dexterous manipulation tasks and evaluation horizons. Task instructions reproduce the prompts used for training and evaluation. K is the number of subgoals used for partial-credit scoring. tmax and the continuous verification window are measured in simulation time. Subgoal predicates are specified in Table 22.",
+    "bbox": [
+     66.9,
+     101.9,
+     545.1,
+     354.8
+    ],
+    "capBox": [
+     70.5,
+     66.4,
+     541.2,
+     98.2
+    ],
+    "id": "p32-Table20"
+   }
+  ],
+  "34": [
+   {
+    "kind": "table",
+    "label": "Table 22",
+    "caption": "Table 22 Task-specific completion criteria. Positions refer to object roots unless stated otherwise. Full credit additionally requires continuous stability within 1 cm and the verification windows in Table 20; all tasks require release except pot holding. Headset and mahjong release conditions also apply to their subgoal predicates.",
+    "bbox": [
+     66.9,
+     101.9,
+     545.1,
+     123.3
+    ],
+    "capBox": [
+     70.6,
+     66.4,
+     541.5,
+     98.2
+    ],
+    "id": "p34-Table22"
+   }
+  ],
+  "35": [
+   {
+    "kind": "table",
+    "label": "Table 23",
+    "caption": "Table 23 In-hand manipulation benchmark. Each task contains five paired initial states evaluated by Astra Direct and the corresponding frozen RL policy.",
+    "bbox": [
+     66.9,
+     167.7,
+     545.1,
+     352.9
+    ],
+    "capBox": [
+     70.6,
+     143.1,
+     541.2,
+     163.9
+    ],
+    "id": "p35-Table23"
+   },
+   {
+    "kind": "figure",
+    "label": "Figure 18",
+    "caption": "Figure 18 The four dexterous-manipulation tasks. (a–b) The Sharpa hand rotates a cylinder or cuboid continuously about world-frame +Z at the stated target speed. (c) The Allegro Hand translates the cylinder center to a Cartesian target. (d) The second Allegro task additionally requires a −40◦long-axis rotation. The images and lower schematics define the tasks rather than illustrate performance.",
+    "bbox": [
+     66.9,
+     376.4,
+     545.1,
+     528.6
+    ],
+    "capBox": [
+     70.9,
+     527.1,
+     541.5,
+     569.9
+    ],
+    "id": "p35-Figure18"
+   }
+  ],
+  "36": [
+   {
+    "kind": "table",
+    "label": "Table 24",
+    "caption": "Table 24 Training provenance of the evaluated RL policies. N is the number of parallel training environments and H is the rollout length per PPO update. The translation baseline uses the released checkpoint without retraining; training counts are listed for the three policies trained in this study.",
+    "bbox": [
+     66.9,
+     101.9,
+     545.1,
+     219.4
+    ],
+    "capBox": [
+     70.6,
+     66.4,
+     541.2,
+     98.2
+    ],
+    "id": "p36-Table24"
+   }
+  ],
+  "38": [
+   {
+    "kind": "table",
+    "label": "Table 25",
+    "caption": "Table 25 Cylinder rotation over the 20-s analysis window. All five saved initial states are held out from the RL grasp bank.",
+    "bbox": [
+     66.9,
+     481.9,
+     545.1,
+     633.2
+    ],
+    "capBox": [
+     70.6,
+     468.3,
+     541.1,
+     478.5
+    ],
+    "id": "p38-Table25"
+   }
+  ],
+  "39": [
+   {
+    "kind": "table",
+    "label": "Table 26",
+    "caption": "Table 26 Cuboid rotation over the 10-s analysis window. Cases 000–003 overlap the RL initialization set; 004 is held out.",
+    "bbox": [
+     66.9,
+     80.0,
+     545.1,
+     231.3
+    ],
+    "capBox": [
+     70.6,
+     66.4,
+     541.0,
+     76.5
+    ],
+    "id": "p39-Table26"
+   },
+   {
+    "kind": "figure",
+    "label": "Figure 19",
+    "caption": "Figure 19 Per-case in-hand rotation performance. Columns report mean orientation error, axial-speed MAE, At-goal rate, and cumulative environment reward. Cylinder bars use all executed steps within the 20-s horizon; cuboid bars use the complete 10-s window. Reward is comparable only within each task row. Early termination and recording lengths are reported in Tables 25 and 26.",
+    "bbox": [
+     66.9,
+     245.7,
+     545.2,
+     487.6
+    ],
+    "capBox": [
+     70.9,
+     486.2,
+     541.2,
+     528.9
+    ],
+    "id": "p39-Figure19"
+   }
+  ],
+  "40": [
+   {
+    "kind": "table",
+    "label": "Table 27",
+    "caption": "Table 27 Cylinder translation at the complete 15-s endpoint. Pass denotes terminal position error below 22.4 mm.",
+    "bbox": [
+     66.9,
+     558.9,
+     545.1,
+     710.1
+    ],
+    "capBox": [
+     70.6,
+     545.2,
+     512.3,
+     555.4
+    ],
+    "id": "p40-Table27"
+   },
+   {
+    "kind": "figure",
+    "label": "Figure 20",
+    "caption": "Figure 20 Paired rotation sequences from identical saved starts. (a) Cylinder case 004: Astra drops the object at 16.3 s; RL completes 20 s. (b) Cuboid case 004: Astra rotates gradually with little contact reconfiguration, while RL continues reorientation through 10 s. Axes above the hand and on the object indicate world and object frames, respectively.",
+    "bbox": [
+     66.9,
+     59.8,
+     545.2,
+     353.2
+    ],
+    "capBox": [
+     70.9,
+     351.8,
+     542.4,
+     383.6
+    ],
+    "id": "p40-Figure20"
+   }
+  ],
+  "41": [
+   {
+    "kind": "table",
+    "label": "Table 28",
+    "caption": "Table 28 Translation-and-rotation terminal results. All Astra endpoints occur after 120 decisions. Error pairs are position in millimeters / long-axis rotation in degrees. Outcomes are listed for Astra / matched RL / full-horizon RL.",
+    "bbox": [
+     66.9,
+     91.0,
+     545.1,
+     177.5
+    ],
+    "capBox": [
+     70.6,
+     66.4,
+     541.2,
+     87.2
+    ],
+    "id": "p41-Table28"
+   },
+   {
+    "kind": "figure",
+    "label": "Figure 21",
+    "caption": "Figure 21 Qualitative Allegro rollouts from paired initial states. (a) Translation case 000. (b) Translation-and-rotation case 003, with a −40◦long-axis target. Each row shows the same front view at 0, 5, 10, and 15 s. Astra reaches its 120-decision endpoint at 6.0 s in (b), so its terminal frame remains displayed while RL continues to 15 s.",
+    "bbox": [
+     66.9,
+     190.5,
+     545.1,
+     463.9
+    ],
+    "capBox": [
+     70.4,
+     462.5,
+     541.2,
+     494.2
+    ],
+    "id": "p41-Figure21"
+   }
+  ],
+  "42": [
+   {
+    "kind": "table",
+    "label": "Table 29",
+    "caption": "Table 29 Navigation termination and travel. Each row has 50 episodes. Steps count primitive turns, forward moves, and STOP, rather than model requests or waypoint submissions. Mean path measures translation; turning consumes steps without adding equivalent path length.",
+    "bbox": [
+     66.9,
+     101.9,
+     545.1,
+     175.5
+    ],
+    "capBox": [
+     70.5,
+     66.4,
+     541.1,
+     98.2
+    ],
+    "id": "p42-Table29"
+   },
+   {
+    "kind": "table",
+    "label": "Table 30",
+    "caption": "Table 30 Source commits and released checkpoints. LightNav-0 and Uni-NaVid use their official Hugging Face releases; OmniNav uses the official ModelScope Flow release. Uni-NaVid is the uninavid-7b-full-224-video-fps-1-grid-2 checkpoint. The open models are evaluated without local finetuning.",
+    "bbox": [
+     138.1,
+     231.8,
+     473.9,
+     292.5
+    ],
+    "capBox": [
+     70.6,
+     196.3,
+     542.4,
+     228.1
+    ],
+    "id": "p42-Table30"
+   }
+  ],
+  "43": [
+   {
+    "kind": "table",
+    "label": "Table 31",
+    "caption": "Table 31 Route agreement and termination on every fixed subset. Each system–dataset row contains 50 episodes. nDTW and sDTW are percentages and apply only to VLN-CE. Successes, failed STOP, and step-limit terminations sum to 50 in every row. OmniNav Flow uses the separate three-view observation condition.",
+    "bbox": [
+     66.9,
+     101.9,
+     545.1,
+     331.8
+    ],
+    "capBox": [
+     70.6,
+     66.4,
+     541.6,
+     98.2
+    ],
+    "id": "p43-Table31"
+   },
+   {
+    "kind": "figure",
+    "label": "Figure 22",
+    "caption": "Figure 22 Navigation observation and execution adapters. Astra, LightNav-0, and Uni-NaVid share the front-camera specification; OmniNav Flow uses three views. Habitat executes adapted outputs and returns RGB observations. Goal distances and metrics remain evaluator-only.",
+    "bbox": [
+     66.9,
+     474.2,
+     545.1,
+     676.1
+    ],
+    "capBox": [
+     70.9,
+     674.7,
+     541.2,
+     706.5
+    ],
+    "id": "p43-Figure22"
+   }
+  ],
+  "44": [
+   {
+    "kind": "table",
+    "label": "Table 32",
+    "caption": "Table 32 VLN-CE: subset-to-full-benchmark reference comparison. Published rows report R2R and RxR Val-Unseen results under the published protocols; the Astra row uses only 50 fixed episodes per dataset. Values are percentages. Each row retains its source protocol for observations, actions, and scoring. Full-benchmark scope follows each paper; exact episode counts are not supplied for every reference.",
+    "bbox": [
+     66.9,
+     112.9,
+     545.1,
+     290.6
+    ],
+    "capBox": [
+     70.6,
+     66.4,
+     543.0,
+     109.1
+    ],
+    "id": "p44-Table32"
+   },
+   {
+    "kind": "table",
+    "label": "Table 33",
+    "caption": "Table 33 Object-goal navigation: subset-to-full-benchmark reference comparison. Published rows report full validation- benchmark results; the Astra row uses only 50 fixed episodes per dataset. Values are percentages. Coverage and protocols differ, as in Table 32. RGB without a view count preserves the source's unspecified camera configuration. A dash denotes no result for that dataset/version; HM3D v1 and HM3D-OVON scores are excluded from HM3D v2.",
+    "bbox": [
+     66.9,
+     356.0,
+     545.2,
+     481.9
+    ],
+    "capBox": [
+     70.6,
+     309.5,
+     542.7,
+     352.2
+    ],
+    "id": "p44-Table33"
+   }
+  ],
+  "45": [
+   {
+    "kind": "table",
+    "label": "Table 34",
+    "caption": "Table 34 All RoboCasa tasks and control horizons. Every method uses five matched initial states per task. Horizons count 20 Hz simulator steps. A single success changes a task’s observed rate by 20 percentage points.",
+    "bbox": [
+     67.6,
+     91.0,
+     544.4,
+     320.8
+    ],
+    "capBox": [
+     70.6,
+     66.4,
+     541.4,
+     87.2
+    ],
+    "id": "p45-Table34"
+   },
+   {
+    "kind": "table",
+    "label": "Table 35",
+    "caption": "Table 35 Paired outcomes on 75 shared starts. Hybrid adds optional π0.5. Two-sided exact McNemar tests [10] use discordant pairs. Exploratory p-values are unadjusted for multiple comparisons and account for neither within-task dependence nor harness differences.",
+    "bbox": [
+     90.4,
+     375.2,
+     521.6,
+     435.8
+    ],
+    "capBox": [
+     70.6,
+     339.6,
+     541.4,
+     371.4
+    ],
+    "id": "p45-Table35"
+   },
+   {
+    "kind": "table",
+    "label": "Table 36",
+    "caption": "Table 36 Harness configuration coverage for the two Astra conditions. Counts identify the configuration at the end of each trajectory; resumed trajectories may span multiple configurations. The independent policy does not use Astra context or proposal-review tools.",
+    "bbox": [
+     132.6,
+     490.2,
+     479.4,
+     550.9
+    ],
+    "capBox": [
+     70.6,
+     454.6,
+     541.4,
+     486.4
+    ],
+    "id": "p45-Table36"
+   }
+  ],
+  "46": [
+   {
+    "kind": "table",
+    "label": "Table 37",
+    "caption": "Table 37 Execution and request accounting. Policy-only prefixes execute automatically, without Astra acceptance. Retained-chain requests differ from upstream requests and action segments. Counts cover saved request logs, including recovery history, and exclude discarded attempts; they are not totals over all inference calls.",
+    "bbox": [
+     90.4,
+     101.9,
+     521.6,
+     214.4
+    ],
+    "capBox": [
+     70.6,
+     66.4,
+     542.9,
+     98.2
+    ],
+    "id": "p46-Table37"
+   }
+  ]
+ },
+ "sizes": {
+  "2": [
+   612.0,
+   792.0
+  ],
+  "3": [
+   612.0,
+   792.0
+  ],
+  "4": [
+   612.0,
+   792.0
+  ],
+  "5": [
+   612.0,
+   792.0
+  ],
+  "6": [
+   612.0,
+   792.0
+  ],
+  "7": [
+   612.0,
+   792.0
+  ],
+  "8": [
+   612.0,
+   792.0
+  ],
+  "9": [
+   612.0,
+   792.0
+  ],
+  "10": [
+   612.0,
+   792.0
+  ],
+  "11": [
+   612.0,
+   792.0
+  ],
+  "12": [
+   612.0,
+   792.0
+  ],
+  "13": [
+   612.0,
+   792.0
+  ],
+  "14": [
+   612.0,
+   792.0
+  ],
+  "15": [
+   612.0,
+   792.0
+  ],
+  "16": [
+   612.0,
+   792.0
+  ],
+  "17": [
+   612.0,
+   792.0
+  ],
+  "18": [
+   612.0,
+   792.0
+  ],
+  "19": [
+   612.0,
+   792.0
+  ],
+  "20": [
+   612.0,
+   792.0
+  ],
+  "25": [
+   612.0,
+   792.0
+  ],
+  "26": [
+   612.0,
+   792.0
+  ],
+  "27": [
+   612.0,
+   792.0
+  ],
+  "28": [
+   612.0,
+   792.0
+  ],
+  "29": [
+   612.0,
+   792.0
+  ],
+  "30": [
+   612.0,
+   792.0
+  ],
+  "31": [
+   612.0,
+   792.0
+  ],
+  "32": [
+   612.0,
+   792.0
+  ],
+  "34": [
+   612.0,
+   792.0
+  ],
+  "35": [
+   612.0,
+   792.0
+  ],
+  "36": [
+   612.0,
+   792.0
+  ],
+  "38": [
+   612.0,
+   792.0
+  ],
+  "39": [
+   612.0,
+   792.0
+  ],
+  "40": [
+   612.0,
+   792.0
+  ],
+  "41": [
+   612.0,
+   792.0
+  ],
+  "42": [
+   612.0,
+   792.0
+  ],
+  "43": [
+   612.0,
+   792.0
+  ],
+  "44": [
+   612.0,
+   792.0
+  ],
+  "45": [
+   612.0,
+   792.0
+  ],
+  "46": [
+   612.0,
+   792.0
+  ]
+ }
+}

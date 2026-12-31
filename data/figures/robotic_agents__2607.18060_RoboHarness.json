@@ -1,0 +1,288 @@
+{
+ "pages": {
+  "3": [
+   {
+    "kind": "figure",
+    "label": "Figure 1",
+    "caption": "Figure 1: Overall Framework. RoboHarness integrates heterogeneous robot policies with three auxiliary skill libraries: Understanding Skills, Memory Skills, and Evolution Skills. Understanding Skills transform multimodal observations into task-relevant information for planning and policy selection. Memory Skills retrieve execution evidence for routing and construct Memory Bridge for policy transitions. Evolution Skills use online execution evidence to update individual policies and the harness, forming a closed information loop for capability-aware planning and adaptive orchestration.",
+    "bbox": [
+     109.2,
+     81.0,
+     503.4,
+     272.9
+    ],
+    "capBox": [
+     108.0,
+     282.1,
+     504.3,
+     346.9
+    ],
+    "id": "p3-Figure1"
+   }
+  ],
+  "5": [
+   {
+    "kind": "figure",
+    "label": "Figure 2",
+    "caption": "Figure 2: Memory Bridge. (1) Retrieve top-K anchors from the next policy’s memory using the current observation and upcoming subtask instruction. (2) Fit a local progress estimator and construct a memory-supported neighborhood from robot states around these anchors. (3) Generate a bridge trajectory by balancing predicted progress score against motion cost.",
+    "bbox": [
+     115.5,
+     81.8,
+     493.5,
+     197.6
+    ],
+    "capBox": [
+     108.0,
+     201.4,
+     504.0,
+     244.5
+    ],
+    "id": "p5-Figure2"
+   }
+  ],
+  "7": [
+   {
+    "kind": "figure",
+    "label": "Figure 3",
+    "caption": "Figure 3: (a) Relationship between the VLA invocation ratio and its standalone performance across perturbation categories. (b) LIBERO-LoHo long-horizon evaluation results.",
+    "bbox": [
+     104.0,
+     35.2,
+     508.0,
+     200.3
+    ],
+    "capBox": [
+     108.0,
+     206.4,
+     504.0,
+     227.3
+    ],
+    "id": "p7-Figure3"
+   }
+  ],
+  "8": [
+   {
+    "kind": "figure",
+    "label": "Figure 4",
+    "caption": "Figure 4: Ablation study of RoboHarness on LIBERO-Complex. We compare average success rates and progress scores for the full system and variants with individual components removed.",
+    "bbox": [
+     104.0,
+     119.9,
+     508.0,
+     338.4
+    ],
+    "capBox": [
+     108.0,
+     344.5,
+     504.0,
+     365.4
+    ],
+    "id": "p8-Figure4"
+   }
+  ],
+  "9": [
+   {
+    "kind": "figure",
+    "label": "Figure 5",
+    "caption": "Figure 5: (a) Real robot experiment examples. (b) Overall success Rate of various target structure. (c) Overall success rate under different disturbances",
+    "bbox": [
+     107.2,
+     80.6,
+     502.8,
+     230.7
+    ],
+    "capBox": [
+     107.7,
+     248.2,
+     505.7,
+     269.2
+    ],
+    "id": "p9-Figure5"
+   }
+  ],
+  "16": [
+   {
+    "kind": "figure",
+    "label": "Figure 6",
+    "caption": "Figure 6: Full process of the real-robot experiment",
+    "bbox": [
+     104.0,
+     77.9,
+     508.0,
+     458.4
+    ],
+    "capBox": [
+     204.9,
+     464.5,
+     407.1,
+     474.4
+    ],
+    "id": "p16-Figure6"
+   }
+  ],
+  "18": [
+   {
+    "kind": "figure",
+    "label": "Figure 8",
+    "caption": "Figure 8: Memory Data Structure. Successful policy executions are stored in policy-specific episodic memory banks as temporally linked nodes containing observations, active subtask instructions, robot states, gripper states, and visual and semantic embeddings. Links support retrieval of execution context before and after an anchor node.",
+    "bbox": [
+     104.0,
+     77.9,
+     508.0,
+     192.2
+    ],
+    "capBox": [
+     108.0,
+     198.3,
+     504.0,
+     241.1
+    ],
+    "id": "p18-Figure8"
+   }
+  ],
+  "20": [
+   {
+    "kind": "figure",
+    "label": "Figure 9",
+    "caption": "Figure 9: A Memory Bridge handoff. Left: an out-of-distribution (OOD) robot configuration and sampled candidate states, colored by their relative state scores (red: lower; green: higher). Right: the robot configuration goes back to distribution after executing the memory bridge trajectory.",
+    "bbox": [
+     104.0,
+     77.9,
+     508.0,
+     308.6
+    ],
+    "capBox": [
+     108.0,
+     314.6,
+     504.0,
+     346.6
+    ],
+    "id": "p20-Figure9"
+   }
+  ],
+  "22": [
+   {
+    "kind": "table",
+    "label": "Table 3",
+    "caption": "Table 3: Heterogeneous policy configurations used by RoboHarness across benchmarks and ablation studies. A checkmark indicates that the policy is available for orchestration.",
+    "bbox": [
+     104.0,
+     491.5,
+     508.0,
+     619.4
+    ],
+    "capBox": [
+     107.7,
+     463.3,
+     504.0,
+     484.1
+    ],
+    "id": "p22-Table3"
+   }
+  ],
+  "23": [
+   {
+    "kind": "table",
+    "label": "Table 4",
+    "caption": "Table 4: Per-task success rates (%) on RMBench. Diffusion Policy, π0.5, X-VLA, and Mem-0 results are from the RMBench paper (Chen et al., 2026); RoboHarness results use our full nine-task evaluation.",
+    "bbox": [
+     104.0,
+     156.2,
+     508.0,
+     326.9
+    ],
+    "capBox": [
+     107.7,
+     116.8,
+     504.2,
+     148.9
+    ],
+    "id": "p23-Table4"
+   },
+   {
+    "kind": "table",
+    "label": "Table 5",
+    "caption": "Table 5: Per-task results on the six selected BEHAVIOR-1K tasks. SR and PS denote success rate and progress score, respectively. Dashes mark unavailable results. The average is the arithmetic mean across tasks, and all results are rounded to two decimal places.",
+    "bbox": [
+     104.0,
+     546.6,
+     508.0,
+     681.0
+    ],
+    "capBox": [
+     107.7,
+     507.4,
+     504.0,
+     539.4
+    ],
+    "id": "p23-Table5"
+   }
+  ],
+  "24": [
+   {
+    "kind": "table",
+    "label": "Table 6",
+    "caption": "Table 6: LIBERO-LoHo long-horizon evaluation. Each entry reports the progress score / success rate (%). The best and second-best results for each metric are shown in bold and underlined, respectively.",
+    "bbox": [
+     403.9,
+     164.5,
+     454.5,
+     212.5
+    ],
+    "capBox": [
+     107.7,
+     148.6,
+     504.0,
+     169.4
+    ],
+    "id": "p24-Table6"
+   }
+  ]
+ },
+ "sizes": {
+  "3": [
+   612.0,
+   792.0
+  ],
+  "5": [
+   612.0,
+   792.0
+  ],
+  "7": [
+   612.0,
+   792.0
+  ],
+  "8": [
+   612.0,
+   792.0
+  ],
+  "9": [
+   612.0,
+   792.0
+  ],
+  "16": [
+   612.0,
+   792.0
+  ],
+  "18": [
+   612.0,
+   792.0
+  ],
+  "20": [
+   612.0,
+   792.0
+  ],
+  "22": [
+   612.0,
+   792.0
+  ],
+  "23": [
+   612.0,
+   792.0
+  ],
+  "24": [
+   612.0,
+   792.0
+  ]
+ }
+}

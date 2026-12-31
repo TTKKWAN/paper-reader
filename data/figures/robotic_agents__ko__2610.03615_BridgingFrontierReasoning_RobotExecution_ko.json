@@ -1,0 +1,564 @@
+{
+ "pages": {
+  "3": [
+   {
+    "kind": "figure",
+    "label": "Figure 1",
+    "caption": "Figure 1: 성공한in-context demonstration 다섯개를사용한autonomous manipulation. 네task 에서Fable 5와GPT-6 Astra의task view와success count를보이며, model과task마다trial은 10회이다. 각trial은reset한environment에서시작하고timeout은1시간이며, 이후human intervention은없다.",
+    "bbox": [
+     104.0,
+     77.9,
+     508.0,
+     205.0
+    ],
+    "capBox": [
+     108.0,
+     213.4,
+     504.0,
+     256.1
+    ],
+    "id": "p3-Figure1"
+   }
+  ],
+  "4": [
+   {
+    "kind": "figure",
+    "label": "Figure 3",
+    "caption": "Figure 3: In-context example에corrective demonstration segment를추가한효과. 네manipulation task에서Fable 5와GPT-6 Astra의baseline condition과augmented condition의success count를 비교하며, condition마다trial은10회이다.",
+    "bbox": [
+     104.0,
+     77.9,
+     508.0,
+     145.9
+    ],
+    "capBox": [
+     108.0,
+     154.3,
+     504.0,
+     186.2
+    ],
+    "id": "p4-Figure3"
+   },
+   {
+    "kind": "figure",
+    "label": "Figure 2",
+    "caption": "Figure 2: Pickup을위한corrective seg- ment. 화살표는adjustment direction을 나타낸다. 기록된action이나model in- put이아니다.",
+    "bbox": [
+     341.6,
+     207.1,
+     508.0,
+     334.1
+    ],
+    "capBox": [
+     345.6,
+     342.5,
+     504.0,
+     385.2
+    ],
+    "id": "p4-Figure2"
+   }
+  ],
+  "5": [
+   {
+    "kind": "figure",
+    "label": "Figure 4",
+    "caption": "Figure 4: 성공한demonstration이context에축적될때의generation eﬀiciency. GPT-6 Astra의 task당성공한episode 10개에대해, 막대는time(분, 왼쪽축)을, 선은API cost(USD, 오른쪽축) 를나타낸다. Episode index는성공한rollout을센것이며, 실패한시도의time과API cost는 제외한다.",
+    "bbox": [
+     104.0,
+     77.9,
+     508.0,
+     188.3
+    ],
+    "capBox": [
+     108.0,
+     196.7,
+     504.0,
+     239.4
+    ],
+    "id": "p5-Figure4"
+   },
+   {
+    "kind": "figure",
+    "label": "Figure 5",
+    "caption": "Figure 5: 네control configuration의average elapsed task time과task success: GPT-6 Astra 단 독, corrective demonstration segment(CS)를사용하는Astra, local policy 단독, Astra를사용하는 harness. 각panel은하나의manipulation task를나타내며, configuration과task마다n = 20 trial 이다. Time은성공한trial만평균한값으로reasoning, planning, tool call, API latency를포함하고 hardware-fix interval은제외한다. Success rate는20 trial 전체를사용한다.",
+    "bbox": [
+     104.0,
+     249.5,
+     508.0,
+     338.6
+    ],
+    "capBox": [
+     108.0,
+     347.0,
+     504.0,
+     400.4
+    ],
+    "id": "p5-Figure5"
+   }
+  ],
+  "6": [
+   {
+    "kind": "table",
+    "label": "Table 1",
+    "caption": "Table 1: RoboCasa 365의example task인MakeFruitBowl에대한language supervision 예시. Cabinet에는apple과banana가, counter에는bowl이있다. (a) 전체task와subtask sequence이며, primitive는apple transfer에대해서만표시했다. (b) 같은apple-transfer subtask에대한네가지 description. Object name과kinematic description은demonstration episode와일치해야한다.",
+    "bbox": [
+     104.0,
+     131.5,
+     508.0,
+     300.2
+    ],
+    "capBox": [
+     108.0,
+     91.4,
+     504.0,
+     134.1
+    ],
+    "id": "p6-Table1"
+   }
+  ],
+  "7": [
+   {
+    "kind": "table",
+    "label": "Table 2",
+    "caption": "Table 2: Oracle instructor와frontier-model instructor에서 language supervision이long-horizon task performance에미 치는영향. 값은seed 42와142의평균이며, RoboCasa 365 는success rate, BEHAVIOR-1K는mean subgoal progress이 다. 두seed의개별결과는Table 10에있다.",
+    "bbox": [
+     254.5,
+     601.4,
+     508.0,
+     712.4
+    ],
+    "capBox": [
+     258.5,
+     551.8,
+     504.0,
+     605.2
+    ],
+    "id": "p7-Table2"
+   }
+  ],
+  "8": [
+   {
+    "kind": "table",
+    "label": "Table 3",
+    "caption": "Table 3: RoboCasa 365에서source planner별task success rate(seed 42). Rephrased instruction은 task goal을유지한채wording을바꾸어Fable 5가생성한다. 괄호는표시된original rate와 rephrased rate 사이의변화를나타낸다.",
+    "bbox": [
+     104.0,
+     120.7,
+     508.0,
+     206.8
+    ],
+    "capBox": [
+     108.0,
+     91.4,
+     504.0,
+     123.3
+    ],
+    "id": "p8-Table3"
+   }
+  ],
+  "9": [
+   {
+    "kind": "figure",
+    "label": "Figure 6",
+    "caption": "Figure 6: Crossword task. (a) Board state의예와robot workspace. (b) 네가지control configuration 에대해game 5개에서1시간후의mean total score. Game별score는Table 13에있다.",
+    "bbox": [
+     104.0,
+     77.9,
+     508.0,
+     167.6
+    ],
+    "capBox": [
+     108.0,
+     176.0,
+     504.0,
+     197.2
+    ],
+    "id": "p9-Figure6"
+   }
+  ],
+  "10": [
+   {
+    "kind": "figure",
+    "label": "Figure 7",
+    "caption": "Figure 7: Direct control과frontier harness에서cross- word execution의처음20분. 둘다GPT-6 Astra를사 용한다. 색칠한구간은frontier model의initial plan- ning, 이후의observation과reasoning, 그리고robot action execution을나타낸다. 눈금은model이요청한 camera observation을표시한다. 각timeline은config- uration당run 하나를나타낸다. 전체60분timeline은 Figure 11에있다.",
+    "bbox": [
+     278.2,
+     81.5,
+     508.0,
+     182.7
+    ],
+    "capBox": [
+     282.2,
+     191.1,
+     504.0,
+     276.8
+    ],
+    "id": "p10-Figure7"
+   }
+  ],
+  "14": [
+   {
+    "kind": "table",
+    "label": "Table 4",
+    "caption": "Table 4: Task당사용한corrective demonstration segment 수.",
+    "bbox": [
+     204.9,
+     622.7,
+     407.1,
+     700.0
+    ],
+    "capBox": [
+     181.4,
+     614.8,
+     430.6,
+     625.3
+    ],
+    "id": "p14-Table4"
+   },
+   {
+    "kind": "figure",
+    "label": "Figure 8",
+    "caption": "Figure 8: Robot control을위한다섯가지interface. Frontier model의output과, 이를physical action으로변환하는component에따라구분한다.",
+    "bbox": [
+     104.0,
+     77.9,
+     508.0,
+     227.8
+    ],
+    "capBox": [
+     108.0,
+     236.2,
+     504.0,
+     257.4
+    ],
+    "id": "p14-Figure8"
+   }
+  ],
+  "15": [
+   {
+    "kind": "figure",
+    "label": "Figure 9",
+    "caption": "Figure 9: Crossword cube pickup을위한corrective demonstration의예시. 인접한각pair는 기록된wrist-camera sequence에서initial offset(왼쪽)과이후의approach(오른쪽)를보여준다. 위행은B cube와L cube pickup이고, 아래행은두번째B cube pickup과W cube pickup이다. Cyan 화살표는target을향한alignment direction의예시로, visualization을위해직접그려넣은 것이다. 기록된action vector도아니고model에제공한overlay도아니다. Timestamp는각 episode 안에서의elapsed time을나타낸다.",
+    "bbox": [
+     104.0,
+     77.9,
+     508.0,
+     234.7
+    ],
+    "capBox": [
+     108.0,
+     243.1,
+     504.0,
+     307.3
+    ],
+    "id": "p15-Figure9"
+   }
+  ],
+  "16": [
+   {
+    "kind": "figure",
+    "label": "Figure 10",
+    "caption": "Figure 10: Mixed training corpus와human-only training corpus의policy success rate. “Human demo + Synthetic”은task당human demonstration 20개와autonomous하게생성한demonstra- tion 20개를, “Human demo only”는task당human demonstration 40개를사용한다. 각막대는 evaluation trial 20회의success를보고한다. 두condition 모두네task에걸쳐41/80 success를 달성한다.",
+    "bbox": [
+     104.0,
+     316.9,
+     508.0,
+     401.0
+    ],
+    "capBox": [
+     108.0,
+     409.4,
+     504.0,
+     462.8
+    ],
+    "id": "p16-Figure10"
+   }
+  ],
+  "17": [
+   {
+    "kind": "table",
+    "label": "Table 5",
+    "caption": "Table 5: RoboCasa primitive annotation corpus의구성.",
+    "bbox": [
+     104.0,
+     177.4,
+     508.0,
+     301.0
+    ],
+    "capBox": [
+     194.0,
+     169.5,
+     418.0,
+     180.0
+    ],
+    "id": "p17-Table5"
+   },
+   {
+    "kind": "table",
+    "label": "Table 6",
+    "caption": "Table 6: Primitive-segment object label의source. Simulator에서도출한coverage에는상속한 identity가포함되며, annotation accuracy의추정치는아니다.",
+    "bbox": [
+     104.0,
+     428.8,
+     508.0,
+     512.5
+    ],
+    "capBox": [
+     108.0,
+     410.2,
+     504.0,
+     431.4
+    ],
+    "id": "p17-Table6"
+   },
+   {
+    "kind": "table",
+    "label": "Table 7",
+    "caption": "Table 7: Primitive annotation의physical consistency check. 이check는downstream task success 가아니라motion signal과의일치를측정한다.",
+    "bbox": [
+     104.0,
+     654.7,
+     508.0,
+     733.5
+    ],
+    "capBox": [
+     108.0,
+     636.1,
+     504.0,
+     657.3
+    ],
+    "id": "p17-Table7"
+   }
+  ],
+  "18": [
+   {
+    "kind": "table",
+    "label": "Table 8",
+    "caption": "Table 8: Execution-plan depth별RoboCasa 365 evaluation task. Subgoal은evaluation predicate가 아니라서로다른instruction phase를센것이다.",
+    "bbox": [
+     238.1,
+     607.4,
+     373.9,
+     733.5
+    ],
+    "capBox": [
+     108.0,
+     588.8,
+     504.0,
+     610.0
+    ],
+    "id": "p18-Table8"
+   }
+  ],
+  "19": [
+   {
+    "kind": "table",
+    "label": "Table 9",
+    "caption": "Table 9: 여섯가지language supervision condition의prompt construction. 두hierarchical condition 모두고정문구“Current step:”을사용해episode-level goal과, sampling한segment의hierarchy level에해당하는instruction을짝지운다.",
+    "bbox": [
+     104.0,
+     538.4,
+     508.0,
+     694.2
+    ],
+    "capBox": [
+     108.0,
+     510.2,
+     504.0,
+     542.1
+    ],
+    "id": "p19-Table9"
+   }
+  ],
+  "20": [
+   {
+    "kind": "table",
+    "label": "Table 10",
+    "caption": "Table 10: Language supervision 결과. Mean 다음에(seed 42 / seed 142)를표기한다. Metric은 RoboCasa 365에서는success rate, BEHAVIOR-1K에서는mean subgoal progress이다. Task-level condition은고정된task instruction을사용하며benchmark당한번만표시한다.",
+    "bbox": [
+     104.0,
+     185.4,
+     508.0,
+     351.7
+    ],
+    "capBox": [
+     108.0,
+     157.2,
+     504.0,
+     189.2
+    ],
+    "id": "p20-Table10"
+   }
+  ],
+  "21": [
+   {
+    "kind": "table",
+    "label": "Table 11",
+    "caption": "Table 11: Oracle reference 대비plan quality. Step-count match와, Fable 5가개별step을직접0–1 로판정해얻은mean semantic similarity.",
+    "bbox": [
+     206.4,
+     338.9,
+     405.6,
+     396.5
+    ],
+    "capBox": [
+     108.0,
+     320.3,
+     504.0,
+     341.5
+    ],
+    "id": "p21-Table11"
+   }
+  ],
+  "22": [
+   {
+    "kind": "table",
+    "label": "Table 12",
+    "caption": "Table 12: Primitive kinematic instruction에대한single-seed policy compliance rate.",
+    "bbox": [
+     104.0,
+     99.3,
+     508.0,
+     196.6
+    ],
+    "capBox": [
+     135.3,
+     91.4,
+     476.7,
+     101.9
+    ],
+    "id": "p22-Table12"
+   },
+   {
+    "kind": "table",
+    "label": "Table 13",
+    "caption": "Table 13: Game당1시간후의crossword 결과. 각game cell은total score / completed word 수를 보고한다. Score는올바르게놓은cube마다+2점, 완성한valid word마다+2점이다. 마지막 column은mean total score를보고한다. 마지막두row는frontier-generated instruction에서cell ID를금지한경우이다.",
+    "bbox": [
+     104.0,
+     454.7,
+     508.0,
+     563.2
+    ],
+    "capBox": [
+     108.0,
+     415.7,
+     504.0,
+     458.4
+    ],
+    "id": "p22-Table13"
+   }
+  ],
+  "23": [
+   {
+    "kind": "table",
+    "label": "Table 14",
+    "caption": "Table 14: Configuration당20 trial의crossword pick-and-place accuracy (retry 제외).",
+    "bbox": [
+     186.9,
+     99.3,
+     425.1,
+     167.0
+    ],
+    "capBox": [
+     134.3,
+     91.4,
+     477.7,
+     101.9
+    ],
+    "id": "p23-Table14"
+   },
+   {
+    "kind": "figure",
+    "label": "Figure 11",
+    "caption": "Figure 11: GPT-6 Astra의전체60분crossword activity timeline, configuration당run 하나. 눈금 은model이요청한camera observation을표시한다. Cumulative action-execution time은direct control에서2 min 40 s, harness에서9 min 8.55 s이다. 이는개별run이며, game 전반의평균이 아니다.",
+    "bbox": [
+     104.0,
+     358.6,
+     508.0,
+     553.0
+    ],
+    "capBox": [
+     108.0,
+     561.4,
+     504.0,
+     604.0
+    ],
+    "id": "p23-Figure11"
+   }
+  ]
+ },
+ "sizes": {
+  "3": [
+   612.0,
+   792.0
+  ],
+  "4": [
+   612.0,
+   792.0
+  ],
+  "5": [
+   612.0,
+   792.0
+  ],
+  "6": [
+   612.0,
+   792.0
+  ],
+  "7": [
+   612.0,
+   792.0
+  ],
+  "8": [
+   612.0,
+   792.0
+  ],
+  "9": [
+   612.0,
+   792.0
+  ],
+  "10": [
+   612.0,
+   792.0
+  ],
+  "14": [
+   612.0,
+   792.0
+  ],
+  "15": [
+   612.0,
+   792.0
+  ],
+  "16": [
+   612.0,
+   792.0
+  ],
+  "17": [
+   612.0,
+   792.0
+  ],
+  "18": [
+   612.0,
+   792.0
+  ],
+  "19": [
+   612.0,
+   792.0
+  ],
+  "20": [
+   612.0,
+   792.0
+  ],
+  "21": [
+   612.0,
+   792.0
+  ],
+  "22": [
+   612.0,
+   792.0
+  ],
+  "23": [
+   612.0,
+   792.0
+  ]
+ }
+}

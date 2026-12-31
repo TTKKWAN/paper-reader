@@ -1,0 +1,120 @@
+{
+ "pages": {
+  "1": [
+   {
+    "kind": "figure",
+    "label": "Figure 1",
+    "caption": "Fig. 1. Experience-guided and behavior-validated initiation search for frozen learned skills. Historical execution experience from prior contexts is used to propose promising initiation configurations for an unseen target context. EVIS then uses a small number of target-environment rollouts to validate these proposals and identify a reliable initiation configuration for the desired execution objective.",
+    "bbox": [
+     309.2,
+     157.6,
+     562.0,
+     359.7
+    ],
+    "capBox": [
+     313.0,
+     367.6,
+     558.2,
+     420.4
+    ],
+    "id": "p1-Figure1"
+   }
+  ],
+  "3": [
+   {
+    "kind": "figure",
+    "label": "Figure 2",
+    "caption": "Fig. 2. Overview of EVIS. Historical execution experience from prior contexts is used to construct multiple scoring hypotheses over initiation configurations, which provide complementary proposals for a new unseen target context. Target-environment rollouts then behaviorally validate the proposed configurations under objective G and determine whether a candidate should be accepted or the search should continue. The underlying learned skill policy remains frozen throughout the process.",
+    "bbox": [
+     50.0,
+     50.0,
+     562.0,
+     315.7
+    ],
+    "capBox": [
+     53.7,
+     323.6,
+     559.0,
+     358.4
+    ],
+    "id": "p3-Figure2"
+   }
+  ],
+  "6": [
+   {
+    "kind": "figure",
+    "label": "Figure 3",
+    "caption": "Fig. 3. Representative historical contexts and unseen target contexts in RoboCasa365, illustrating variations in visual appearance and kitchen layout.",
+    "bbox": [
+     50.5,
+     50.0,
+     302.3,
+     218.9
+    ],
+    "capBox": [
+     54.0,
+     226.8,
+     300.2,
+     243.8
+    ],
+    "id": "p6-Figure3"
+   },
+   {
+    "kind": "figure",
+    "label": "Figure 4",
+    "caption": "Fig. 4. Representative single-skill initiation search on an unseen target context. Historical guidance prioritizes promising configurations, allowing EVIS to observe a successful candidate earlier than Scratch-Sobol.",
+    "bbox": [
+     309.2,
+     50.0,
+     562.0,
+     261.3
+    ],
+    "capBox": [
+     313.2,
+     269.1,
+     558.0,
+     295.1
+    ],
+    "id": "p6-Figure4"
+   }
+  ],
+  "7": [
+   {
+    "kind": "figure",
+    "label": "Figure 5",
+    "caption": "Fig. 5. Effect of experience-guided proposals. (a) Cross-context candidate ranking for single-skill drawer opening. (b) Multi-stage initiation search with and without historical initialization under increasing target-interaction budgets.",
+    "bbox": [
+     309.2,
+     50.0,
+     562.0,
+     276.0
+    ],
+    "capBox": [
+     312.9,
+     283.9,
+     558.0,
+     318.8
+    ],
+    "id": "p7-Figure5"
+   }
+  ]
+ },
+ "sizes": {
+  "1": [
+   612.0,
+   792.0
+  ],
+  "3": [
+   612.0,
+   792.0
+  ],
+  "6": [
+   612.0,
+   792.0
+  ],
+  "7": [
+   612.0,
+   792.0
+  ]
+ }
+}

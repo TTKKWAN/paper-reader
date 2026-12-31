@@ -1,0 +1,894 @@
+{
+ "pages": {
+  "1": [
+   {
+    "kind": "figure",
+    "label": "Figure 1",
+    "caption": "Figure 1 Overview of HarnessPAI, a general physical harness framework.",
+    "bbox": [
+     65.4,
+     202.2,
+     546.6,
+     694.3
+    ],
+    "capBox": [
+     158.0,
+     701.9,
+     454.0,
+     712.4
+    ],
+    "id": "p1-Figure1"
+   }
+  ],
+  "6": [
+   {
+    "kind": "table",
+    "label": "Table 1",
+    "caption": "Table 1 Qualitative comparison of action-model and executable-harness paradigms, corresponding to Fig. 2.",
+    "bbox": [
+     66.9,
+     86.3,
+     545.1,
+     200.5
+    ],
+    "capBox": [
+     86.7,
+     206.1,
+     525.1,
+     216.6
+    ],
+    "id": "p6-Table1"
+   },
+   {
+    "kind": "figure",
+    "label": "Figure 2",
+    "caption": "Figure 2 Our paradigm versus prior ones. (1) Post-training: an action model is trained on expert trajectories by SFT or by RL on a reward; at inference, the frozen model takes an instruction and image and outputs an action chunk. (2) Code as policy: an online variant evolves one program per task and seed, where the coding agent reads the instruction and image, calls APIs and the skill library, runs the code, revises it from the output, and evolves again; an offline variant instead evolves a single program over several selected seeds and runs that same program directly on scenes unseen during evolution. (3) VLA harness: a coding agent serves as the planner, receiving the image, instruction, and memory and deciding whether to call an environment primitive or the action-model policy. Our HarnessPAI instead first builds a task graph from expert trajectories, derives the code and skill-library architecture from that graph, and uses a coding agent as the planner that invokes VLA/WAM actions through code, so code manages perception, understanding and reasoning, and action execution; for one or many tasks it evolves code over multiple environment seeds and tests a single program on many unseen test scenes.",
+    "bbox": [
+     66.9,
+     360.8,
+     545.0,
+     517.3
+    ],
+    "capBox": [
+     69.8,
+     522.5,
+     542.5,
+     642.5
+    ],
+    "id": "p6-Figure2"
+   }
+  ],
+  "7": [
+   {
+    "kind": "figure",
+    "label": "Figure 3",
+    "caption": "Figure 3 In-distribution success of a strong VLA (π0.5) on LIBERO. Given the in-distribution instruction “pick up the black bowl between the plate and the ramekin,” the VLA approaches, grasps the correct bowl, transports it, and places it on the plate.",
+    "bbox": [
+     67.4,
+     370.5,
+     544.6,
+     522.8
+    ],
+    "capBox": [
+     70.9,
+     528.7,
+     541.2,
+     561.0
+    ],
+    "id": "p7-Figure3"
+   }
+  ],
+  "8": [
+   {
+    "kind": "figure",
+    "label": "Figure 4",
+    "caption": "Figure 4 Language perturbation on LIBERO. Adding “not” before “between” flips the intended target to a different bowl, yet π0.5 still grasps the original bowl, and externally masking the scene does not help. HarnessPAI re-grounds the instruction in code and grasps the correct bowl.",
+    "bbox": [
+     67.3,
+     86.5,
+     544.7,
+     476.5
+    ],
+    "capBox": [
+     70.9,
+     482.3,
+     541.5,
+     514.6
+    ],
+    "id": "p8-Figure4"
+   }
+  ],
+  "9": [
+   {
+    "kind": "figure",
+    "label": "Figure 5",
+    "caption": "Figure 5 Visual perturbation on LIBERO. After the positions of the plate and ramekin are swapped without changing the instruction, π0.5 grasps the bowl but attempts to place it at the plate’s original location and fails. HarnessPAI re-locates the objects in code and succeeds.",
+    "bbox": [
+     67.4,
+     86.4,
+     544.7,
+     497.5
+    ],
+    "capBox": [
+     70.9,
+     503.4,
+     541.2,
+     535.7
+    ],
+    "id": "p9-Figure5"
+   }
+  ],
+  "10": [
+   {
+    "kind": "figure",
+    "label": "Figure 6",
+    "caption": "Figure 6 Fine-manipulation error on RoboCasa. The evaluated WAM reaches the microwave but fails to press the small start button in the illustrated trials. HarnessPAI successfully completes the button-pressing task.",
+    "bbox": [
+     67.3,
+     86.5,
+     544.7,
+     358.3
+    ],
+    "capBox": [
+     70.9,
+     364.1,
+     541.2,
+     385.4
+    ],
+    "id": "p10-Figure6"
+   },
+   {
+    "kind": "figure",
+    "label": "Figure 7",
+    "caption": "Figure 7 Irreversible mistake on RoboCasa. The robotic arm may knock over the pot, and this mistake cannot be undone, ending the rollout in an unrecoverable state. HarnessPAI grounds the grasp in code and succeeds on the first attempt.",
+    "bbox": [
+     67.3,
+     390.1,
+     544.7,
+     513.3
+    ],
+    "capBox": [
+     70.9,
+     518.9,
+     541.4,
+     551.2
+    ],
+    "id": "p10-Figure7"
+   }
+  ],
+  "12": [
+   {
+    "kind": "figure",
+    "label": "Figure 8",
+    "caption": "Figure 8 The code framework. Knowledge is organized into three memories, a Task Memory of instructions, a Structured Skill Memory of failure-to-repair skills, and an Executable Code Memory of evolved code, around a central planner. An instruction is matched to code that draws on a Primitive Library of perception primitives (SAM3), control primitives (raw control APIs, e.g., grasp, motion), and model primitives (VLA, WAM, PPO), and that verifies each step before committing an action to the environment.",
+    "bbox": [
+     66.9,
+     85.9,
+     544.4,
+     243.7
+    ],
+    "capBox": [
+     70.4,
+     248.9,
+     542.5,
+     303.1
+    ],
+    "id": "p12-Figure8"
+   }
+  ],
+  "13": [
+   {
+    "kind": "figure",
+    "label": "Figure 9",
+    "caption": "Figure 9 The overall pipeline of HarnessPAI. (1) Optional: a VLM reads the expert-trajectory video and generates a workflow graph for the task, which fixes the structure of the code and the skills. (2) Optional: the VLA/WAM is rolled out on the task several times and a VLM judges at which workflow nodes the model errs and needs code takeover or repair, producing a capability assessment report. (3) Optional: for perception-dependent tasks, a coding agent calls SAM/Molmo to evolve perception code, verified against the expert trajectories by a VLM, yielding the initial perception module. (4) The main evolution loop: given the task instruction, environment information, and the success contract, the coding agent builds the code package from the previously built code structure, runs it on multiple environments, and uses the diagnostics and rollout videos to decide the next edit; on errors it retrieves the matching skill from the skill library to repair the code, maintaining temporary in-progress skills, and on success it stores the evolved code in the code library and merges the evolved skills into the skill library.",
+    "bbox": [
+     67.9,
+     86.3,
+     542.1,
+     315.8
+    ],
+    "capBox": [
+     70.9,
+     322.6,
+     541.4,
+     431.6
+    ],
+    "id": "p13-Figure9"
+   }
+  ],
+  "14": [
+   {
+    "kind": "table",
+    "label": "Table 2",
+    "caption": "Table 2 Division of labor between the two models.",
+    "bbox": [
+     68.8,
+     662.1,
+     543.2,
+     716.3
+    ],
+    "capBox": [
+     202.3,
+     644.0,
+     409.4,
+     654.6
+    ],
+    "id": "p14-Table2"
+   }
+  ],
+  "15": [
+   {
+    "kind": "table",
+    "label": "Table 3",
+    "caption": "Table 3 The hybrid rollout. Deterministic phases run as fixed code; semantic phases are delegated to the VLA.",
+    "bbox": [
+     167.4,
+     291.5,
+     444.6,
+     381.6
+    ],
+    "capBox": [
+     79.4,
+     273.5,
+     532.3,
+     284.0
+    ],
+    "id": "p15-Table3"
+   }
+  ],
+  "16": [
+   {
+    "kind": "figure",
+    "label": "Figure 10",
+    "caption": "Figure 10 How skills are stored and queried. (a) Storage: at the top a task memory holds the descriptions of the tasks already evolved; under each task sits its structured skill memory, and each task owns a workflow graph whose nodes each carry multiple skills describing how to repair the difficulties encountered at that node, with each skill pointing to the more detailed repair resources in the code memory. (b) Query: skills aggregate across tasks, so all skills under the same node are pooled together; when a new task hits a problem at an existing node (e.g., transport), it directly queries the skills stored under that node.",
+    "bbox": [
+     68.2,
+     100.8,
+     543.5,
+     359.8
+    ],
+    "capBox": [
+     70.9,
+     365.4,
+     541.5,
+     430.6
+    ],
+    "id": "p16-Figure10"
+   }
+  ],
+  "17": [
+   {
+    "kind": "figure",
+    "label": "Figure 11",
+    "caption": "Figure 11 Flat versus graph-organized skill storage. Left: writing each “problem →repair” pair to its own markdown file yields a heap of flat files with a weak association to the task stage. Right: mounting each pair onto the graph node where it occurs (approach, grasp, transport, place) makes every skill retrievable by the stage of the task it belongs to.",
+    "bbox": [
+     68.7,
+     86.5,
+     542.1,
+     257.5
+    ],
+    "capBox": [
+     70.5,
+     265.0,
+     541.2,
+     297.3
+    ],
+    "id": "p17-Figure11"
+   }
+  ],
+  "19": [
+   {
+    "kind": "figure",
+    "label": "Figure 12",
+    "caption": "Figure 12 Per-task success rate on robosuite. We report seven tasks: 2A-Hand, 2A-Lift, Insert, Lift, Stack, Restack, and Wipe, where 2A-Hand and 2A-Lift are bimanual (two-arm) tasks. For each task we evolve one program on the held-out seeds 101-125 and report its success rate averaged over the 100 evaluation seeds 1-100. CaP-Agent0, Human, and ASPIRE are taken from the ASPIRE paper (Lu et al., 2026).",
+    "bbox": [
+     66.9,
+     173.1,
+     545.1,
+     358.8
+    ],
+    "capBox": [
+     70.9,
+     364.1,
+     542.5,
+     407.3
+    ],
+    "id": "p19-Figure12"
+   }
+  ],
+  "20": [
+   {
+    "kind": "table",
+    "label": "Table 4",
+    "caption": "Table 4 Comparison of selected methods on the LIBERO benchmark (success rate, %). We report success on the Spatial, Object, and Goal suites; Overall is the unweighted mean of the three displayed suite scores. Note that different papers adopt evaluation settings that are not entirely identical; our method uses the official π0.5-LIBERO model (abbreviated as π0.5), and the π0.5 and DreamZero-LIBERO results are our own evaluation, with each task in every suite run over 50 seeds.",
+    "bbox": [
+     111.3,
+     151.1,
+     500.7,
+     522.2
+    ],
+    "capBox": [
+     70.6,
+     89.2,
+     541.4,
+     143.4
+    ],
+    "id": "p20-Table4"
+   }
+  ],
+  "21": [
+   {
+    "kind": "figure",
+    "label": "Figure 13",
+    "caption": "Figure 13 Macro-averaged success rate reproduction on LIBERO-PRO. We evaluate the Object, Goal, and Spatial suites, each under the two perturbations Swap and Task, with 10 tasks per suite, 60 tasks in total. Success is macro- averaged: for each perturbation, the reported rate is the mean over its 10 tasks, each scored over 50 layout seeds (env seeds 0-49). For HarnessPAI we evolve one program per task on the first 15 of the 50 layout seeds (seeds 0-14), and then run that same program unchanged on all 50 seeds. The same program serves the base suite and both perturbations, so Swap and Task exercise it unchanged as the unperturbed task. OpenVLA, π0, CaP-Agent0, and ASPIRE are taken from the ASPIRE paper (Lu et al., 2026), where ASPIRE is likewise evaluated over 50 seeds per task; π0.5 is evaluated by ourself; and the Harness VLA (Codex and CC) results are taken from the Harness VLA paper (Zhang et al., 2026b), where each result is evaluated over 10 seeds per task.",
+    "bbox": [
+     66.8,
+     180.6,
+     545.1,
+     315.3
+    ],
+    "capBox": [
+     69.8,
+     320.5,
+     542.7,
+     418.5
+    ],
+    "id": "p21-Figure13"
+   }
+  ],
+  "22": [
+   {
+    "kind": "table",
+    "label": "Table 5",
+    "caption": "Table 5 Results on the Atomic-Seen subset of RoboCasa Target50 (18 tasks; success rate, %). Type distinguishes pure VLAs, World Action Models (WAM), and Harness methods. Note that different RoboCasa papers adopt different evaluation settings: for instance, Harness VLA runs 10 seeds per task on Atomic-Seen, whereas our method runs 20 seeds in a fixed-layout scene, with obstacles and distractors varying across seeds; to ensure a fair comparison, we evaluate both WorldDreamer and our method under a unified experimental setting.",
+    "bbox": [
+     143.3,
+     151.1,
+     468.7,
+     282.0
+    ],
+    "capBox": [
+     70.6,
+     89.2,
+     541.4,
+     143.4
+    ],
+    "id": "p22-Table5"
+   },
+   {
+    "kind": "figure",
+    "label": "Figure 14",
+    "caption": "Figure 14 A long-horizon humanoid household robot on a mobile base on two BEHAVIOR-1K household tasks. ASPIRE evolves one program per seed on seeds 26-35, distills “how-to-repair” skills from those runs, and then uses the skills to evolve one program per seed on seeds 1-25. HarnessPAI evolves one program from scratch on seeds 26-35 and distills “how-to-repair” skills; zero-shot directly tests that program on seeds 1-25, while few-shot re-evolves the zero-shot program on the failing seeds, where few-shot denotes eight iterations. Human, CaP-Agent0, and ASPIRE are taken from the ASPIRE paper (Lu et al., 2026).",
+    "bbox": [
+     66.9,
+     448.4,
+     545.1,
+     622.5
+    ],
+    "capBox": [
+     70.5,
+     627.7,
+     543.0,
+     692.9
+    ],
+    "id": "p22-Figure14"
+   }
+  ],
+  "23": [
+   {
+    "kind": "figure",
+    "label": "Figure 15",
+    "caption": "Figure 15 Campaign-level evolution on VacuSim. Coverage improves from 4.90% to 63.76% on the unfurnished 40×40 map and from 11.7% to 53.92% on the furnished 25 × 25 map.",
+    "bbox": [
+     66.9,
+     280.6,
+     545.1,
+     464.7
+    ],
+    "capBox": [
+     70.9,
+     470.0,
+     541.4,
+     491.3
+    ],
+    "id": "p23-Figure15"
+   }
+  ],
+  "24": [
+   {
+    "kind": "figure",
+    "label": "Figure 16",
+    "caption": "Figure 16 Cleaning progress over time on VacuSim. Panel (a) compares the final HarnessPAI policy with four baselines (Mints and Neubert, 2023) on the unfurnished 40 × 40 apartment, while panel (b) compares the initial and evolved policies on the furnished 25 × 25 apartment. The final HarnessPAI policy reaches 63.76% coverage on the 40 × 40 map and improves from 11.72% to 53.92% on the 25 × 25 map; the 73.06% dashed line denotes the maximum physically cleanable coverage of the furnished map.",
+    "bbox": [
+     66.9,
+     85.5,
+     545.1,
+     270.1
+    ],
+    "capBox": [
+     70.5,
+     275.3,
+     541.3,
+     329.5
+    ],
+    "id": "p24-Figure16"
+   },
+   {
+    "kind": "figure",
+    "label": "Figure 17",
+    "caption": "Figure 17 Performance of the pure PPO model and the same model with the HarnessPAI harness on MicroDuck’s straight-line walking task: (a) the planar trajectory, showing how the lateral error evolves as forward progress increases; (b) the absolute lateral error over time; and (c) the distance between MicroDuck and the goal over time.",
+    "bbox": [
+     66.9,
+     333.8,
+     545.1,
+     497.3
+    ],
+    "capBox": [
+     69.8,
+     502.5,
+     542.4,
+     534.8
+    ],
+    "id": "p24-Figure17"
+   }
+  ],
+  "25": [
+   {
+    "kind": "figure",
+    "label": "Figure 18",
+    "caption": "Figure 18 Zero-shot transfer of the HarnessPAI harness to DreamZero, a World Action Model. Per-task success rate (%) on the LIBERO-Object suite under the Swap and Task perturbations of LIBERO-PRO, comparing DreamZero- Libero against the HarnessPAI harness applied zero-shot.",
+    "bbox": [
+     66.9,
+     85.9,
+     545.1,
+     271.9
+    ],
+    "capBox": [
+     69.8,
+     277.2,
+     542.7,
+     309.5
+    ],
+    "id": "p25-Figure18"
+   },
+   {
+    "kind": "figure",
+    "label": "Figure 19",
+    "caption": "Figure 19 The average results of closed-loop evolution of HarnessPAI on LIBERO Object, LIBERO-PRO Object Task and Swap. We evolve the task code under two conditions: with no access to the skill library (no-skill) and with the evolved skill library (with-skill), and plot success rate per round for three representative tasks: (a) Task 0, (b) Task 1, and (c) Task 5. Success rate is the number of successful rollouts summed over seeds 0-14 across the Swap and Task perturbations, 30 seeds in total.",
+    "bbox": [
+     65.4,
+     478.6,
+     545.1,
+     661.5
+    ],
+    "capBox": [
+     70.5,
+     666.7,
+     542.2,
+     721.0
+    ],
+    "id": "p25-Figure19"
+   }
+  ],
+  "26": [
+   {
+    "kind": "figure",
+    "label": "Figure 20",
+    "caption": "Figure 20 Few-shot evolution on BEHAVIOR-1K. On the two household tasks, picking up a radio and picking up a soda can, HarnessPAI re-evolves the zero-shot program on the failing seeds 1-25, and we separate the navigation stage from the full task: Nav measures how often the mobile base reaches the target object at all, while Task measures end-to-end success. Navigation is flat (100% and 92%), marking the set of episodes the agent can actually reach, and the task success rate climbs with each few-shot round (84%→100% and 72%→92%) until it converges to that ceiling.",
+    "bbox": [
+     66.3,
+     343.9,
+     545.1,
+     566.5
+    ],
+    "capBox": [
+     70.9,
+     571.8,
+     541.2,
+     626.0
+    ],
+    "id": "p26-Figure20"
+   }
+  ],
+  "27": [
+   {
+    "kind": "figure",
+    "label": "Figure 21",
+    "caption": "Figure 21 Cost on LIBERO-Goal Task 1 under the Swap and Task perturbations, each evaluated over seeds 0-49 (100 seeds in total). (a) Rollout time. (b) Relative speedup. (c) Online high-level LLM token usage; Harness VLA uses GPT-5.6-sol with reasoning effort xhigh. (d) Online high-level LLM API charges. Because Harness VLA queries GPT for an instruction at every action step, GPT’s input (the image and current state) dominates the token count and its deliberation dominates the time. Since HarnessPAI runs many tasks in parallel across GPUs, its parallel variant is the result of 7 GPUs rolling out simultaneously.",
+    "bbox": [
+     66.9,
+     106.3,
+     545.1,
+     228.3
+    ],
+    "capBox": [
+     70.9,
+     233.5,
+     541.5,
+     298.7
+    ],
+    "id": "p27-Figure21"
+   }
+  ],
+  "28": [
+   {
+    "kind": "figure",
+    "label": "Figure 22",
+    "caption": "Figure 22 Per-suite VLA fine-tuning on harness trajectories. Each π0.5-LIBERO model is fine-tuned on one suite (Object, Goal, or Spatial), mixing Base, Swap, and Task trajectories equally (1:1:1). Solid curves show raw checkpoint test success rates (%) against fine-tuning steps under the Swap and Task perturbations, with markers every third checkpoint. Dashed horizontal lines mark the original π0.5-LIBERO policy’s pre-fine-tuning success rate for each suite and perturbation. For each task, seeds 0-39 form the training set and seeds 40-49 the test set.",
+    "bbox": [
+     66.9,
+     85.9,
+     545.2,
+     270.6
+    ],
+    "capBox": [
+     69.8,
+     275.8,
+     541.4,
+     330.0
+    ],
+    "id": "p28-Figure22"
+   },
+   {
+    "kind": "figure",
+    "label": "Figure 23",
+    "caption": "Figure 23 VLA fine-tuning on the full harness-trajectory mixture. Both π0.5-Base and π0.5-LIBERO use trajectories from all three suites under the Base, Swap, and Task perturbations, sampling the nine categories equally. Curves show test success rate (%) against fine-tuning steps under Swap and Task perturbations. Faint lines show raw checkpoint results, and solid curves show five-checkpoint centered moving averages, with markers every third checkpoint. Dashed horizontal lines mark the original policy’s pre-fine-tuning success rate for each suite and perturbation. For each task, seeds 0-39 form the training set and seeds 40-49 the test set.",
+    "bbox": [
+     106.8,
+     334.3,
+     505.2,
+     628.3
+    ],
+    "capBox": [
+     70.9,
+     633.5,
+     542.5,
+     698.7
+    ],
+    "id": "p28-Figure23"
+   }
+  ],
+  "29": [
+   {
+    "kind": "figure",
+    "label": "Figure 24",
+    "caption": "Figure 24 WAM fine-tuning on harness trajectories. Curves show DreamZero success rate (%) on the LIBERO- Object Swap and Task perturbations against fine-tuning steps. Faint lines show raw checkpoint results, and solid curves show five-checkpoint centered moving averages, with markers every third checkpoint. Dashed lines mark pre-fine- tuning success: 0.6% on Swap and 9.6% on Task. Check- point selection and reported scores use the raw results.",
+    "bbox": [
+     302.0,
+     394.6,
+     545.1,
+     600.1
+    ],
+    "capBox": [
+     306.0,
+     605.3,
+     543.0,
+     692.4
+    ],
+    "id": "p29-Figure24"
+   }
+  ],
+  "37": [
+   {
+    "kind": "table",
+    "label": "Table 6",
+    "caption": "Table 6 Per-task success rate on robosuite (%).",
+    "bbox": [
+     104.3,
+     189.1,
+     507.7,
+     284.1
+    ],
+    "capBox": [
+     208.4,
+     171.0,
+     403.4,
+     181.6
+    ],
+    "id": "p37-Table6"
+   },
+   {
+    "kind": "table",
+    "label": "Table 7",
+    "caption": "Table 7 LIBERO-PRO success rate by suite and perturbation (%).",
+    "bbox": [
+     116.4,
+     349.2,
+     495.6,
+     508.8
+    ],
+    "capBox": [
+     169.2,
+     331.1,
+     442.5,
+     341.6
+    ],
+    "id": "p37-Table7"
+   }
+  ],
+  "38": [
+   {
+    "kind": "table",
+    "label": "Table 8",
+    "caption": "Table 8 Per-task results of HarnessPAI on the three LIBERO suites (success rate, %). All results are our own evaluation over 50 seeds per task.",
+    "bbox": [
+     85.9,
+     138.2,
+     523.0,
+     716.6
+    ],
+    "capBox": [
+     70.6,
+     109.2,
+     541.2,
+     130.6
+    ],
+    "id": "p38-Table8"
+   }
+  ],
+  "39": [
+   {
+    "kind": "table",
+    "label": "Table 9",
+    "caption": "Table 9 Per-task results of π0.5 on the three LIBERO suites (success rate, %). All results are our own evaluation over 50 seeds per task.",
+    "bbox": [
+     85.9,
+     138.2,
+     523.0,
+     716.6
+    ],
+    "capBox": [
+     70.6,
+     109.2,
+     541.1,
+     130.6
+    ],
+    "id": "p39-Table9"
+   }
+  ],
+  "40": [
+   {
+    "kind": "table",
+    "label": "Table 10",
+    "caption": "Table 10 Per-task results of DreamZero-LIBERO on the three LIBERO suites (success rate, %). All results are our own evaluation over 50 seeds per task.",
+    "bbox": [
+     85.9,
+     138.2,
+     523.0,
+     716.6
+    ],
+    "capBox": [
+     70.6,
+     109.2,
+     541.3,
+     130.6
+    ],
+    "id": "p40-Table10"
+   }
+  ],
+  "41": [
+   {
+    "kind": "table",
+    "label": "Table 11",
+    "caption": "Table 11 Per-task results of HarnessPAI on LIBERO-PRO under Swap and Task perturbations (success rate, %).",
+    "bbox": [
+     135.3,
+     154.8,
+     476.7,
+     689.1
+    ],
+    "capBox": [
+     76.2,
+     136.7,
+     535.6,
+     147.2
+    ],
+    "id": "p41-Table11"
+   }
+  ],
+  "42": [
+   {
+    "kind": "table",
+    "label": "Table 12",
+    "caption": "Table 12 Per-task results of π0.5 on LIBERO-PRO under Swap and Task perturbations (success rate, %).",
+    "bbox": [
+     133.4,
+     154.8,
+     478.6,
+     689.1
+    ],
+    "capBox": [
+     91.6,
+     136.7,
+     520.1,
+     148.1
+    ],
+    "id": "p42-Table12"
+   }
+  ],
+  "43": [
+   {
+    "kind": "table",
+    "label": "Table 13",
+    "caption": "Table 13 Per-task results on RoboCasa atomic tasks (success rate, %).",
+    "bbox": [
+     100.4,
+     168.4,
+     511.6,
+     430.8
+    ],
+    "capBox": [
+     162.1,
+     150.3,
+     449.6,
+     160.9
+    ],
+    "id": "p43-Table13"
+   },
+   {
+    "kind": "table",
+    "label": "Table 14",
+    "caption": "Table 14 Per-task results of the underlying WorldDreamer WAM on RoboCasa atomic tasks (success rate, %).",
+    "bbox": [
+     100.4,
+     452.5,
+     511.6,
+     714.9
+    ],
+    "capBox": [
+     81.2,
+     434.4,
+     530.6,
+     445.0
+    ],
+    "id": "p43-Table14"
+   }
+  ],
+  "44": [
+   {
+    "kind": "table",
+    "label": "Table 15",
+    "caption": "Table 15 Per-task results of DreamZero and DreamZero with HarnessPAI on LIBERO-PRO Object Suite under Swap and Task perturbation (success rate, %)",
+    "bbox": [
+     133.9,
+     189.4,
+     478.1,
+     372.9
+    ],
+    "capBox": [
+     70.6,
+     160.4,
+     541.2,
+     181.7
+    ],
+    "id": "p44-Table15"
+   }
+  ]
+ },
+ "sizes": {
+  "1": [
+   612.0,
+   792.0
+  ],
+  "6": [
+   612.0,
+   792.0
+  ],
+  "7": [
+   612.0,
+   792.0
+  ],
+  "8": [
+   612.0,
+   792.0
+  ],
+  "9": [
+   612.0,
+   792.0
+  ],
+  "10": [
+   612.0,
+   792.0
+  ],
+  "12": [
+   612.0,
+   792.0
+  ],
+  "13": [
+   612.0,
+   792.0
+  ],
+  "14": [
+   612.0,
+   792.0
+  ],
+  "15": [
+   612.0,
+   792.0
+  ],
+  "16": [
+   612.0,
+   792.0
+  ],
+  "17": [
+   612.0,
+   792.0
+  ],
+  "19": [
+   612.0,
+   792.0
+  ],
+  "20": [
+   612.0,
+   792.0
+  ],
+  "21": [
+   612.0,
+   792.0
+  ],
+  "22": [
+   612.0,
+   792.0
+  ],
+  "23": [
+   612.0,
+   792.0
+  ],
+  "24": [
+   612.0,
+   792.0
+  ],
+  "25": [
+   612.0,
+   792.0
+  ],
+  "26": [
+   612.0,
+   792.0
+  ],
+  "27": [
+   612.0,
+   792.0
+  ],
+  "28": [
+   612.0,
+   792.0
+  ],
+  "29": [
+   612.0,
+   792.0
+  ],
+  "37": [
+   612.0,
+   792.0
+  ],
+  "38": [
+   612.0,
+   792.0
+  ],
+  "39": [
+   612.0,
+   792.0
+  ],
+  "40": [
+   612.0,
+   792.0
+  ],
+  "41": [
+   612.0,
+   792.0
+  ],
+  "42": [
+   612.0,
+   792.0
+  ],
+  "43": [
+   612.0,
+   792.0
+  ],
+  "44": [
+   612.0,
+   792.0
+  ]
+ }
+}

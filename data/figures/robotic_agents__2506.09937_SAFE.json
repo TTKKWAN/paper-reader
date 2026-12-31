@@ -1,0 +1,450 @@
+{
+ "pages": {
+  "4": [
+   {
+    "kind": "figure",
+    "label": "Figure 1",
+    "caption": "Figure 1: The internal features of a VLA capture high-level information about task success and failure. When the VLA is failing, the features, even those from different tasks, fall into the same “failure zone”. This motivates SAFE, an efficient multitask failure detector that is based on VLA internal features and can generalize to unseen tasks. Plot (a) visualizes the latent features of π0-FAST on LIBERO-10 [56] using t-SNE [57]. For successful rollouts, features are colored in blue. For failed rollouts, features follow a blue-to-red gradient based on timestep progression, with red corresponding to later timesteps that often coincide with failure. Plot (b) visualizes the same set of t-SNE features, colored by task ID. In (c), we show two example rollouts over time and mark their corresponding projected features in (a) and (b).",
+    "bbox": [
+     92.3,
+     60.1,
+     518.4,
+     303.5
+    ],
+    "capBox": [
+     106.7,
+     305.4,
+     505.2,
+     402.7
+    ],
+    "id": "p4-Figure1"
+   }
+  ],
+  "5": [
+   {
+    "kind": "figure",
+    "label": "Figure 2",
+    "caption": "Figure 2: The proposed failure detector, SAFE, has three major components: (1) SAFE extracts the latent feature from the last layer of a VLA model; (2) SAFE sequentially processes the latent feature and predicts a failure score, using an MLP or an LSTM backbone; and (3) SAFE determines a time-varying threshold using functional conformal prediction (CP) on a hold-out calibration set. If the predicted score exceeds the threshold during testing, SAFE confidently detects a failure.",
+    "bbox": [
+     106.4,
+     89.7,
+     507.6,
+     232.2
+    ],
+    "capBox": [
+     108.0,
+     233.1,
+     504.0,
+     286.9
+    ],
+    "id": "p5-Figure2"
+   }
+  ],
+  "6": [
+   {
+    "kind": "table",
+    "label": "Table 1",
+    "caption": "Table 1: Failure detection results on simulation benchmarks, measured by area under ROC (ROC- AUC). “-” indicates that the failure detection method does not apply. Entries with gray background indicate the failure detection methods that sample 10 actions per inference timestep, while others use only 1 action. The first and second best-performing methods are colored in red and orange, respectively. Results are averaged over 3 random seeds with different splits of seen and unseen tasks. SAFE achieves the highest averaged ROC-AUC over all simulation benchmarks.",
+    "bbox": [
+     104.0,
+     140.7,
+     508.0,
+     327.9
+    ],
+    "capBox": [
+     107.6,
+     79.0,
+     505.7,
+     143.6
+    ],
+    "id": "p6-Table1"
+   }
+  ],
+  "7": [
+   {
+    "kind": "figure",
+    "label": "Figure 3",
+    "caption": "Figure 3: Illustration of real-world experiment setup (left) and example rollouts collected (right).",
+    "bbox": [
+     104.0,
+     67.5,
+     536.2,
+     298.2
+    ],
+    "capBox": [
+     111.6,
+     301.4,
+     497.3,
+     311.3
+    ],
+    "id": "p7-Figure3"
+   }
+  ],
+  "8": [
+   {
+    "kind": "figure",
+    "label": "Figure 4",
+    "caption": "Figure 4: In all simulation experiments, the proposed SAFE-LSTM and SAFE-MLP perform better than or on par with the best baselines. The plots show the variation of balanced accuracy (bal-acc) with respect to average detection time (T-det) on Deval-unseen, under different significance levels α used for functional CP. Good failure detection methods should detect policy failures both accurately (high bal-acc) and proactively (lower T-det), and thus place curves towards the top left in each plot. Note that baselines in gray require multiple action samples.",
+    "bbox": [
+     104.0,
+     68.0,
+     508.0,
+     260.2
+    ],
+    "capBox": [
+     107.6,
+     262.6,
+     505.7,
+     327.3
+    ],
+    "id": "p8-Figure4"
+   }
+  ],
+  "9": [
+   {
+    "kind": "figure",
+    "label": "Figure 5",
+    "caption": "Figure 5: Failures detected by SAFE-LSTM align well with the actual robot failures, as shown in the corresponding camera observations from simulation experiments. The blue-shaded areas show the functional CP band Cα. Once failure scores exceed Cα, a failure flag is raised. In (a), the π0-FAST policy misses the insertion, and its actions become unstable after that. In (b) and (c), OpenVLA and π∗ 0 miss the grasp but still proceed to the placing action, causing a failure detection. Note that these tasks are not seen when training SAFE-LSTM.",
+    "bbox": [
+     104.6,
+     68.2,
+     502.5,
+     210.8
+    ],
+    "capBox": [
+     108.0,
+     210.6,
+     504.3,
+     275.2
+    ],
+    "id": "p9-Figure5"
+   }
+  ],
+  "10": [
+   {
+    "kind": "figure",
+    "label": "Figure 6",
+    "caption": "Figure 6: SAFE-MLP achieves the best failure detection performance in real-world experiments with both π0-FAST Franka and OpenVLA WidowX. Plot (a) presents quantitative results, while (b–e) show qualitative examples from SAFE-MLP on the real robot. ROC-AUC values are averaged over five random seeds with different task splits.",
+    "bbox": [
+     104.0,
+     68.2,
+     514.5,
+     194.3
+    ],
+    "capBox": [
+     108.0,
+     196.8,
+     504.7,
+     239.6
+    ],
+    "id": "p10-Figure6"
+   }
+  ],
+  "18": [
+   {
+    "kind": "table",
+    "label": "Table 2",
+    "caption": "Table 2: List of tasks used in π∗ 0 + SimplerEnv benchmark.",
+    "bbox": [
+     104.0,
+     86.2,
+     508.0,
+     188.0
+    ],
+    "capBox": [
+     188.3,
+     77.5,
+     423.4,
+     91.5
+    ],
+    "id": "p18-Table2"
+   },
+   {
+    "kind": "table",
+    "label": "Table 3",
+    "caption": "Table 3: List of tasks used in the real-world Franka experiments. Task Instruction Rollout Length T 1 close the door 300 2 close the drawer 200 3 pick up the ball and place it in the bowl 400 4 pick up the knife and put it on the plate 350 5 pick up the lid and place it on the pot 400 6 pick up the lid from the pot and place it on the table 400 7 pick up the marker and place it in the cup 400 8 place the green block on the yellow block 350 9 place the pink cup to the right of the blue cup 300 10 press the button 200 11 put both the carrot and the ball in the bowl 500 12 put the cup to the upright position 500 13 unfold the cloth 500",
+    "bbox": [
+     104.0,
+     86.2,
+     508.0,
+     188.0
+    ],
+    "capBox": [
+     142.0,
+     211.7,
+     466.1,
+     379.9
+    ],
+    "id": "p18-Table3"
+   }
+  ],
+  "19": [
+   {
+    "kind": "table",
+    "label": "Table 4",
+    "caption": "Table 4: List of tasks used in the real-world experiments.",
+    "bbox": [
+     217.5,
+     86.1,
+     392.0,
+     105.4
+    ],
+    "capBox": [
+     192.3,
+     79.1,
+     419.3,
+     89.0
+    ],
+    "id": "p19-Table4"
+   }
+  ],
+  "21": [
+   {
+    "kind": "table",
+    "label": "Table 6",
+    "caption": "Table 6: Performance on the OpenVLA+LIBERO benchmark using different numbers of training tasks.",
+    "bbox": [
+     143.6,
+     97.1,
+     468.4,
+     207.1
+    ],
+    "capBox": [
+     107.7,
+     79.0,
+     504.0,
+     99.9
+    ],
+    "id": "p21-Table6"
+   }
+  ],
+  "22": [
+   {
+    "kind": "table",
+    "label": "Table 7",
+    "caption": "Table 7: Comparison of model performance across different visual encoders and architectures.",
+    "bbox": [
+     186.4,
+     86.3,
+     423.1,
+     175.5
+    ],
+    "capBox": [
+     117.9,
+     79.1,
+     493.8,
+     89.0
+    ],
+    "id": "p22-Table7"
+   }
+  ],
+  "24": [
+   {
+    "kind": "table",
+    "label": "Table 8",
+    "caption": "Table 8: Mean and standard deviation of failure detection ROC-AUC on all benchmarks. This table complements the results from Table 1 and Fig. 6 left.",
+    "bbox": [
+     104.0,
+     97.0,
+     508.0,
+     258.6
+    ],
+    "capBox": [
+     107.7,
+     79.0,
+     504.0,
+     99.9
+    ],
+    "id": "p24-Table8"
+   },
+   {
+    "kind": "table",
+    "label": "Table 9",
+    "caption": "Table 9: Grid-searched and best-performing hyperparameters (in bold text) for OpenVLA+LIBERO (left) and π0-FAST+LIBERO (right).",
+    "bbox": [
+     304.0,
+     334.7,
+     508.0,
+     351.0
+    ],
+    "capBox": [
+     107.7,
+     316.8,
+     504.0,
+     338.2
+    ],
+    "id": "p24-Table9"
+   }
+  ],
+  "25": [
+   {
+    "kind": "table",
+    "label": "Table 11",
+    "caption": "Table 11: Grid-searched and best-performing hyperparameters (in bold text) for π0-FAST on real- world rollouts.",
+    "bbox": [
+     212.0,
+     534.6,
+     400.0,
+     551.0
+    ],
+    "capBox": [
+     107.6,
+     516.4,
+     505.7,
+     537.5
+    ],
+    "id": "p25-Table11"
+   }
+  ],
+  "26": [
+   {
+    "kind": "figure",
+    "label": "Figure 7",
+    "caption": "Figure 7: Example successful and failed rollouts from real-world experiments.",
+    "bbox": [
+     90.1,
+     68.0,
+     498.1,
+     706.1
+    ],
+    "capBox": [
+     149.8,
+     709.2,
+     462.2,
+     719.2
+    ],
+    "id": "p26-Figure7"
+   }
+  ],
+  "27": [
+   {
+    "kind": "figure",
+    "label": "Figure 8",
+    "caption": "Figure 8: t-SNE plots of VLA’s internal features, from different evaluation benchmarks.",
+    "bbox": [
+     104.0,
+     74.5,
+     508.0,
+     683.6
+    ],
+    "capBox": [
+     131.1,
+     702.6,
+     480.9,
+     712.6
+    ],
+    "id": "p27-Figure8"
+   }
+  ],
+  "28": [
+   {
+    "kind": "figure",
+    "label": "Figure 9",
+    "caption": "Figure 9: Additional failure detection results using δt obtained by functional CP. These plots show TNR (left column), TPR (middle column), and Bal-acc (right column) w.r.t. the significance level α, for each evaluation benchmark. These plots are obtained with random seed= 0.",
+    "bbox": [
+     104.0,
+     110.0,
+     508.0,
+     642.3
+    ],
+    "capBox": [
+     107.7,
+     645.1,
+     505.2,
+     677.2
+    ],
+    "id": "p28-Figure9"
+   }
+  ],
+  "29": [
+   {
+    "kind": "figure",
+    "label": "Figure 10",
+    "caption": "Figure 10: Comparison between detected and ground truth (GT) failure w.r.t time. On the left column, we plot the cumulative number of true failures (true positives) detected by SAFE-MLP (red) and a human annotator (blue), w.r.t. elapsed time in each rollout. The right column shows the time of failures detected by SAFE-MLP (y-axis) and a human annotator (x-axis) for each rollout, where failures missed by the detector (false negatives) are plotted in blue crosses. Experiments are done with seed 0 and functional CP with significance level α = 0.15.",
+    "bbox": [
+     104.0,
+     93.3,
+     508.0,
+     610.4
+    ],
+    "capBox": [
+     107.6,
+     629.4,
+     505.2,
+     693.9
+    ],
+    "id": "p29-Figure10"
+   }
+  ]
+ },
+ "sizes": {
+  "4": [
+   612.0,
+   792.0
+  ],
+  "5": [
+   612.0,
+   792.0
+  ],
+  "6": [
+   612.0,
+   792.0
+  ],
+  "7": [
+   612.0,
+   792.0
+  ],
+  "8": [
+   612.0,
+   792.0
+  ],
+  "9": [
+   612.0,
+   792.0
+  ],
+  "10": [
+   612.0,
+   792.0
+  ],
+  "18": [
+   612.0,
+   792.0
+  ],
+  "19": [
+   612.0,
+   792.0
+  ],
+  "21": [
+   612.0,
+   792.0
+  ],
+  "22": [
+   612.0,
+   792.0
+  ],
+  "24": [
+   612.0,
+   792.0
+  ],
+  "25": [
+   612.0,
+   792.0
+  ],
+  "26": [
+   612.0,
+   792.0
+  ],
+  "27": [
+   612.0,
+   792.0
+  ],
+  "28": [
+   612.0,
+   792.0
+  ],
+  "29": [
+   612.0,
+   792.0
+  ]
+ }
+}

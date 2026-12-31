@@ -1,0 +1,276 @@
+{
+ "pages": {
+  "1": [
+   {
+    "kind": "figure",
+    "label": "Figure 1",
+    "caption": "Figure 1. VLASH enables VLA to play ping-pong rallies with humans. Snapshots showing 𝜋0.5 [16] with VLASH successfully tracking and striking a fast-moving ping-pong ball during a rally. The robot initiates its reaction by the third frame, demonstrating low-latency perception-to-action response. The task requires both fast reaction and smooth continuous motion, which are enabled by our asynchronous inference with future-state-awareness. Under synchronous inference, the robot fails to achieve this dynamic interaction.",
+    "bbox": [
+     56.7,
+     237.9,
+     555.3,
+     325.6
+    ],
+    "capBox": [
+     58.5,
+     330.4,
+     553.5,
+     374.2
+    ],
+    "id": "p1-Figure1"
+   }
+  ],
+  "2": [
+   {
+    "kind": "figure",
+    "label": "Figure 2",
+    "caption": "Figure 2. Prediction-execution misalignment in asynchronous inference. Due to inference delay Δ, the model predicts actions for the prediction interval [𝑡, 𝑡+ 𝐾) but they execute during the execution interval [𝑡+ Δ, 𝑡+ Δ + 𝐾).",
+    "bbox": [
+     73.8,
+     67.7,
+     298.4,
+     170.6
+    ],
+    "capBox": [
+     58.5,
+     188.5,
+     294.7,
+     230.4
+    ],
+    "id": "p2-Figure2"
+   }
+  ],
+  "3": [
+   {
+    "kind": "figure",
+    "label": "Figure 3",
+    "caption": "Figure 3. Comparison between VLASH and existing methods. (a) Synchronous inference: the robot stalls during inference, introducing slow reactions. (b) Naive async: the model predicts based on stale state 𝑠1 while execution begins at future state 𝑠3, causing misalignment and discontinuity. (c) VLASH rolls forward the robot state (𝑠3 = 𝑠1 + 𝑎1 + 𝑎2) and condition on the execution-time state, achieving fast reaction and smooth actions.",
+    "bbox": [
+     54.5,
+     68.0,
+     557.5,
+     217.4
+    ],
+    "capBox": [
+     58.5,
+     224.2,
+     553.5,
+     266.1
+    ],
+    "id": "p3-Figure3"
+   }
+  ],
+  "4": [
+   {
+    "kind": "figure",
+    "label": "Figure 4",
+    "caption": "Figure 4. Attention pattern for efficient fine-tuning with shared observation. We pack one shared observation 𝑜𝑡and multiple off- set branches (𝑠𝑡+𝛿, 𝐴𝑡+𝛿) into a single sequence. Blue and yellow cells indicate allowed attention, while gray cells indicate masked attention. Positional encodings of each offset branch are reassigned to start at the same index, equal to the length of observation tokens.",
+    "bbox": [
+     100.4,
+     77.2,
+     246.7,
+     224.3
+    ],
+    "capBox": [
+     58.5,
+     249.7,
+     294.7,
+     313.5
+    ],
+    "id": "p4-Figure4"
+   },
+   {
+    "kind": "figure",
+    "label": "Figure 5",
+    "caption": "Figure 5. Action quantization for efficient execution. We group consecutive fine-grained micro-actions into coarser macro-actions to accelerate robot motion. The original trajectory with fine- grained actions 𝑎0, 𝑎1, 𝑎2, . . . (gray) is quantized into a shorter trajectory with macro-actions ˆ𝑎0, ˆ𝑎1, ˆ𝑎2, ˆ𝑎3 (black), where each macro-action summarizes 𝑞consecutive fine-grained actions (e.g., ˆ𝑎0 = 𝑎0 + 𝑎1 + 𝑎2 for quantization factor 𝑞= 3).",
+    "bbox": [
+     382.1,
+     64.7,
+     487.1,
+     157.0
+    ],
+    "capBox": [
+     317.2,
+     163.8,
+     553.5,
+     239.9
+    ],
+    "id": "p4-Figure5"
+   }
+  ],
+  "5": [
+   {
+    "kind": "figure",
+    "label": "Figure 6",
+    "caption": "Figure 6. Performance on Kinetix benchmark. We evaluate the success rate under different execution horizons 𝐾and inference delays Δ. Left: Fixed inference delay Δ = 1 with varying execution horizon 𝐾. Right: Execution horizon adapts to inference delay, i.e., 𝐾= max(Δ, 1), with varying Δ. For the Sync baseline, inference delay is always Δ = 0, but the execution horizon 𝐾 follows the same settings as other baselines for fair comparison.",
+    "bbox": [
+     313.2,
+     68.0,
+     557.5,
+     202.3
+    ],
+    "capBox": [
+     317.2,
+     209.1,
+     553.5,
+     283.8
+    ],
+    "id": "p5-Figure6"
+   }
+  ],
+  "6": [
+   {
+    "kind": "table",
+    "label": "Table 1",
+    "caption": "Table 1. Performance on LIBERO benchmarks with different inference delays. We evaluate 𝜋0.5 [16] across four LIBERO sub- benchmarks (Spatial, Object, Goal, LIBERO-10) under various inference delays (0 to 4 steps). SR: average success rate; Steps: average execution steps to task completion; Time: completion time on a laptop RTX 4090 GPU (inference latency: 103ms for 2 images). Sync (w/o state): fine-tuned and evaluated with synchronous inference without robot state input.",
+    "bbox": [
+     76.4,
+     122.2,
+     533.3,
+     238.0
+    ],
+    "capBox": [
+     58.5,
+     70.9,
+     553.5,
+     114.7
+    ],
+    "id": "p6-Table1"
+   }
+  ],
+  "7": [
+   {
+    "kind": "figure",
+    "label": "Figure 7",
+    "caption": "Figure 7. Real-world evaluation results on manipulation tasks. We evaluate 𝜋0.5 [16] on three tasks with different inference methods. Left: Score percentages (based on 2-point scoring: 1 for success of picking up the object, 1 for task completion) of VLASH and baselines across three tasks. Right: Task completion times with green arrows indicating speedup of VLASH (𝑞=2) relative to synchronous baseline. VLASH (𝑞) applies action quantization with quantization ratio 𝑞.",
+    "bbox": [
+     79.3,
+     68.0,
+     532.8,
+     239.9
+    ],
+    "capBox": [
+     58.5,
+     244.8,
+     553.5,
+     288.6
+    ],
+    "id": "p7-Figure7"
+   }
+  ],
+  "8": [
+   {
+    "kind": "table",
+    "label": "Table 2",
+    "caption": "Table 2. Reaction speed comparison across devices. Latency of 𝜋0.5 [16] with 1 image input, 𝐾= 25 at 50Hz. Execution duration is 500ms. Max reaction latency = execution duration + inference latency for Sync, inference latency only for Async.",
+    "bbox": [
+     60.5,
+     122.2,
+     292.7,
+     227.2
+    ],
+    "capBox": [
+     58.5,
+     72.8,
+     294.7,
+     114.7
+    ],
+    "id": "p8-Table2"
+   },
+   {
+    "kind": "table",
+    "label": "Table 3",
+    "caption": "Table 3. Fine-tuning efficiency. Original (without offset augmen- tation) vs VLASH (with offset augmentation and shared observa- tion) on LIBERO with 𝜋0.5 [16]. Training on 4×H100 GPUs using DDP, with effective batch size 16 per GPU (total 64). We report average LIBERO scores at different training steps. Both evaluated under synchronous inference.",
+    "bbox": [
+     331.9,
+     144.1,
+     538.8,
+     227.0
+    ],
+    "capBox": [
+     317.2,
+     72.8,
+     553.5,
+     136.6
+    ],
+    "id": "p8-Table3"
+   }
+  ],
+  "12": [
+   {
+    "kind": "table",
+    "label": "Table 5",
+    "caption": "Table 5. Training hyperparameters for fine-tuning VLAs. We use these hyperparameters for fine-tuning 𝜋0.5 and SmolVLA on LIBERO and real-world tasks.",
+    "bbox": [
+     326.4,
+     163.6,
+     544.4,
+     345.3
+    ],
+    "capBox": [
+     317.2,
+     125.1,
+     553.5,
+     156.1
+    ],
+    "id": "p12-Table5"
+   },
+   {
+    "kind": "table",
+    "label": "Table 4",
+    "caption": "Table 4. Performance on LIBERO benchmarks with SmolVLA-450M and different inference delays. We evaluate SmolVLA across four LIBERO sub-benchmarks (Spatial, Object, Goal, LIBERO-10) under various inference delays (1 to 4 steps). SR: average success rate; Steps: average execution steps to task completion; Latency: inference latency in seconds.",
+    "bbox": [
+     54.5,
+     602.2,
+     557.5,
+     714.5
+    ],
+    "capBox": [
+     58.5,
+     563.7,
+     553.5,
+     594.6
+    ],
+    "id": "p12-Table4"
+   }
+  ]
+ },
+ "sizes": {
+  "1": [
+   612.0,
+   792.0
+  ],
+  "2": [
+   612.0,
+   792.0
+  ],
+  "3": [
+   612.0,
+   792.0
+  ],
+  "4": [
+   612.0,
+   792.0
+  ],
+  "5": [
+   612.0,
+   792.0
+  ],
+  "6": [
+   612.0,
+   792.0
+  ],
+  "7": [
+   612.0,
+   792.0
+  ],
+  "8": [
+   612.0,
+   792.0
+  ],
+  "12": [
+   612.0,
+   792.0
+  ]
+ }
+}

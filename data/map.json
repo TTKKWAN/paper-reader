@@ -1,0 +1,796 @@
+{
+ "title": "Robot Agent Harness — 내가 읽은 논문 지도",
+ "subtitle": "frontier 모델의 '머리'와 로봇의 '손'을 어떻게 잇는가",
+ "rows": [
+  {
+   "id": "gist",
+   "label": "한 줄 요약"
+  },
+  {
+   "id": "brain",
+   "label": "두뇌 (frontier / LLM)"
+  },
+  {
+   "id": "actor",
+   "label": "손 (저수준 실행기)"
+  },
+  {
+   "id": "weights",
+   "label": "정책 가중치"
+  },
+  {
+   "id": "evolves",
+   "label": "무엇이 쌓이고 진화하나"
+  },
+  {
+   "id": "loop",
+   "label": "언제 고치나 (피드백 루프)"
+  },
+  {
+   "id": "bench",
+   "label": "대표 결과"
+  },
+  {
+   "id": "real",
+   "label": "실로봇"
+  },
+  {
+   "id": "limit",
+   "label": "한계 · 물음표"
+  }
+ ],
+ "common": [
+  {
+   "title": "end-to-end 정책만으로는 배포 섭동을 못 넘는다",
+   "text": "VLA/WAM은 학습 궤적 분포 안의 국소 visuomotor 제어엔 강하지만, 언어 재지정·레이아웃 변화·long-horizon에서 무너진다. 그래서 정책 '바깥'에 무언가(harness, 코드, frontier 모델)를 둔다.",
+   "papers": [
+    "harnessvla",
+    "harnesspai",
+    "zetta",
+    "aspire",
+    "bridging"
+   ]
+  },
+  {
+   "title": "frontier 모델은 계획·진단만, 저수준 실행은 다른 것에게",
+   "text": "LLM이 매 step action을 내지 않는다. 구조화된 primitive call(Harness VLA), 고정 프로그램(HarnessPAI), 생성된 critic 코드(Zetta), robot program(ASPIRE), local policy에 내리는 지시(Bridging)로 '실행'을 위임한다.",
+   "papers": [
+    "harnessvla",
+    "harnesspai",
+    "zetta",
+    "aspire",
+    "bridging"
+   ]
+  },
+  {
+   "title": "정책 가중치는 얼린 채 harness 쪽을 키운다",
+   "text": "fine-tune 없이 frozen π0.5 / GR00T 등을 그대로 쓰고, 성능 향상은 harness(코드·메모리·critic)에서 나온다.",
+   "papers": [
+    "harnessvla",
+    "harnesspai",
+    "zetta"
+   ]
+  },
+  {
+   "title": "코드가 인터페이스다 (Code as Policy의 후예)",
+   "text": "행동을 코드/프로그램으로 표현하면 사람이든 에이전트든 읽고, 디버깅하고, 고칠 수 있다.",
+   "papers": [
+    "harnessvla",
+    "harnesspai",
+    "zetta",
+    "aspire"
+   ]
+  },
+  {
+   "title": "경험은 재사용 가능한 skill·memory로 증류한다",
+   "text": "성공 trace, 실패 원인, 수리법을 다음 rollout/과제가 꺼내 쓸 수 있는 형태로 저장한다 — 이름만 다를 뿐 모두 '외부 기억'.",
+   "papers": [
+    "harnessvla",
+    "harnesspai",
+    "zetta",
+    "aspire"
+   ]
+  },
+  {
+   "title": "벤치마크: LIBERO-Pro · RoboCasa · BEHAVIOR-1K",
+   "text": "섭동이 들어간 LIBERO-Pro가 사실상 공통 경기장. 표준 LIBERO 90%+ 정책이 여기서 급락하는 것이 모든 harness 논문의 출발점.",
+   "papers": [
+    "harnessvla",
+    "harnesspai",
+    "zetta",
+    "aspire",
+    "bridging"
+   ]
+  }
+ ],
+ "axes": [
+  {
+   "q": "학습된 visuomotor 정책을 어떻게 다루나?",
+   "a": {
+    "harnessvla": "frozen VLA를 VLA_ACT라는 primitive 하나로 격하 — 접촉 구간에서만 호출",
+    "harnesspai": "모델 불문(VLA·WAM·grasp·PPO) action primitive로 감싸고, 나중엔 harness 데이터로 fine-tune까지",
+    "zetta": "frozen 정책이 주행하고, 코드 critic이 옆에서 감시하다 끼어들어 recovery",
+    "aspire": "아예 안 씀 — perception·grasp·motion planning API로만 프로그램 작성",
+    "bridging": "핵심 — frontier가 만든 demo + dense language로 빠른 local policy를 '학습'시킴"
+   }
+  },
+  {
+   "q": "rollout 도중(실행 중)에 누가 판단하나?",
+   "a": {
+    "harnessvla": "LLM planner가 primitive 단위로 다음 call 선택·재시도",
+    "harnesspai": "아무도 — 고정 프로그램 open-loop 실행 (프로그램 안의 체크만)",
+    "zetta": "LLM이 써 둔 code critic이 action 주파수로 판단 (LLM은 루프 밖)",
+    "aspire": "작성된 프로그램이 실행, engine이 multimodal trace 기록",
+    "bridging": "frontier가 instruction을 주고, local policy가 저지연으로 실행"
+   }
+  },
+  {
+   "q": "무엇이 쌓이며 좋아지나?",
+   "a": {
+    "harnessvla": "Task Memory(성공 command trace) + Global Memory(성공 규칙·실패 모델). primitive vocabulary는 고정",
+    "harnesspai": "프로그램 자체 + graph 구조 skill memory + 수렴한 code 라이브러리",
+    "zetta": "Critic·Recovery·Tool 코드 → 버전 관리되는 Harness Package",
+    "aspire": "공유 /skills 라이브러리 — 과제가 늘수록 skill이 늘어남",
+    "bridging": "in-context demo 풀(성공 demo + corrective segment) → 생성 비용↓"
+   }
+  },
+  {
+   "q": "핵심 병목을 무엇으로 보나?",
+   "a": {
+    "harnessvla": "VLA가 분포 밖으로 나가는 것 → analytic primitive로 분포 안까지 데려다 줌",
+    "harnesspai": "post-training이 perception·reasoning을 깎는 것 → 코드로 perceive-reason-act 통합",
+    "zetta": "harness가 사실상 open-loop라 실행 중 개입을 못 하는 것 + rollout 인프라 속도",
+    "aspire": "coding agent가 받는 피드백이 '성공/실패'뿐이라 원인을 못 짚는 것",
+    "bridging": "frontier 지연 → 실행을 넘기면 이번엔 policy의 instruction-following"
+   }
+  },
+  {
+   "q": "frontier 모델의 출력은? (Bridging Fig.8 기준)",
+   "a": {
+    "harnessvla": "primitive call (코드) + VLA 호출 → (b)와 (c)의 혼합",
+    "harnesspai": "실행 프로그램 (c), 그 안에서 VLA/WAM 호출",
+    "zetta": "critic·recovery 코드 — 정책 (a) 위에 덧씌운 (c)",
+    "aspire": "순수 robot program (c)",
+    "bridging": "policy에 내리는 language instruction (b) + demo 생성 시 직접 제어 (e)"
+   }
+  }
+ ],
+ "spectrumFig": {
+  "path": "robotic_agents/2610.03615_BridgingFrontierReasoning_RobotExecution.pdf",
+  "page": 13,
+  "id": "p13-Figure8"
+ },
+ "spectrum": [
+  {
+   "key": "a",
+   "label": "Policy alone"
+  },
+  {
+   "key": "b",
+   "label": "Frontier + Policy"
+  },
+  {
+   "key": "c",
+   "label": "Frontier + Code"
+  },
+  {
+   "key": "d",
+   "label": "Frontier as guide"
+  },
+  {
+   "key": "e",
+   "label": "Frontier as controller"
+  }
+ ],
+ "concepts": [
+  {
+   "id": "frozen-policy",
+   "label": "Frozen VLA / WAM",
+   "kind": "idea",
+   "desc": "정책 가중치는 그대로 두고 바깥(harness)에서 성능을 끌어올린다"
+  },
+  {
+   "id": "code-harness",
+   "label": "Code as harness",
+   "kind": "idea",
+   "desc": "행동을 코드/프로그램으로 표현 — 읽고, 디버깅하고, 고칠 수 있다"
+  },
+  {
+   "id": "memory-skill",
+   "label": "Memory · Skill library",
+   "kind": "idea",
+   "desc": "성공 trace·실패 원인·수리법을 재사용 가능한 형태로 저장"
+  },
+  {
+   "id": "self-evolution",
+   "label": "Rollout 간 자기진화",
+   "kind": "idea",
+   "desc": "실행 피드백으로 harness를 반복 수정해 점점 좋아진다"
+  },
+  {
+   "id": "runtime-critic",
+   "label": "실행 중 감시·복구",
+   "kind": "idea",
+   "desc": "episode가 끝나기 전에, 실행 도중 실패를 감지하고 recovery"
+  },
+  {
+   "id": "latency",
+   "label": "Frontier 지연 문제",
+   "kind": "idea",
+   "desc": "LLM은 action 주파수로 돌기엔 느리다 — 실행을 어디로 넘길까"
+  },
+  {
+   "id": "data-engine",
+   "label": "→ 학습 데이터 생성",
+   "kind": "idea",
+   "desc": "harness/frontier가 만든 성공 궤적을 정책 학습 데이터로"
+  },
+  {
+   "id": "language-interface",
+   "label": "Policy 언어 인터페이스",
+   "kind": "idea",
+   "desc": "local policy가 다양한 세분도의 지시를 따르게 만들기"
+  },
+  {
+   "id": "libero-pro",
+   "label": "LIBERO-Pro",
+   "kind": "bench",
+   "desc": "섭동(위치·과제·언어)이 들어간 LIBERO"
+  },
+  {
+   "id": "robocasa",
+   "label": "RoboCasa",
+   "kind": "bench",
+   "desc": "가정 주방 조작 (RoboCasa365 / Atomic-Seen)"
+  },
+  {
+   "id": "behavior",
+   "label": "BEHAVIOR-1K",
+   "kind": "bench",
+   "desc": "long-horizon 가정 과제, 모바일 매니퓰레이터"
+  },
+  {
+   "id": "robosuite",
+   "label": "Robosuite",
+   "kind": "bench",
+   "desc": "단일/양팔 조작 (handover, insert, wipe…)"
+  },
+  {
+   "id": "real-robot",
+   "label": "실로봇",
+   "kind": "bench",
+   "desc": "실제 하드웨어 시연"
+  }
+ ],
+ "papers": [
+  {
+   "id": "harnessvla",
+   "path": "robotic_agents/2607.08448_HarnessVLA.pdf",
+   "short": "Harness VLA",
+   "title": "Harness VLA: Steering Frozen VLAs into Reliable Manipulation Primitives via Memory-Guided Agents",
+   "arxiv": "2607.08448",
+   "date": "2026-07",
+   "org": "Tsinghua 외 (RLinf / RPent)",
+   "status": "read",
+   "color": "#c0582f",
+   "oneLiner": "frozen VLA를 'VLA_ACT'라는 재시도 가능한 contact-rich primitive 하나로 격하시키고, 나머지는 LLM 에이전트가 analytic primitive로 조립한다.",
+   "problem": "VLA는 학습 궤적 분포 안의 국소 접촉 제어엔 강하지만 semantic retargeting · goal re-binding · layout shift 같은 배포 섭동에서 무너진다. 반대로 coding agent의 analytic primitive는 불규칙한 grasp · articulated object에 약하다.",
+   "idea": "primitive 라이브러리는 작게 '고정'하고, 에이전트가 그 primitive들의 작동 범위를 메모리로 학습한다. analytic primitive가 섭동 공간을 건너 VLA가 익숙한 국소 영역까지 데려다 놓고, 접촉 구간에서만 VLA_ACT를 부른다.",
+   "how": [
+    "Planner(Claude Code / Codex)가 RGB-D와 robot state를 보고 구조화된 primitive call을 선택 — 저수준 action을 직접 내지 않음",
+    "Primitive = VLA_ACT(frozen π0.5 계열) + MOVE_TO · ROTATE · SET_GRIPPER 등 analytic primitive",
+    "Task-Specific Memory: reference seed 탐색에서 성공한 command trace → few-shot re-grounding",
+    "Global Memory: 재사용 가능한 success rule과 failure model",
+    "VLA 실패 시 planner가 re-staging 후 재시도 (retryable primitive)"
+   ],
+   "results": [
+    {
+     "k": "LIBERO-Pro",
+     "v": "+38.6pp"
+    },
+    {
+     "k": "RoboCasa365",
+     "v": "+27.1pp"
+    },
+    {
+     "k": "RoboTwin C2R",
+     "v": "58.4%"
+    },
+    {
+     "k": "실로봇",
+     "v": "dual-Franka"
+    }
+   ],
+   "limits": [
+    "primitive vocabulary가 고정 — 새 추상화는 사람이 추가해야 함 (저자도 ASPIRE식 skill discovery와의 결합을 future work로 제시)",
+    "LLM planner가 실행 루프 안에 있음 → Zetta는 RPent(이 논문 코드) 대비 추론 지연 11.1× 단축을 보고",
+    "메모리가 과제별 reference-seed 탐색에 의존"
+   ],
+   "keyFig": {
+    "page": 3,
+    "id": "p3-Figure2",
+    "note": "섭동 공간(파랑)을 analytic primitive(초록)로 건너고, VLA 분포 안(빗금)에서만 VLA_ACT(주황)를 호출 — 논문 아이디어가 한 장에."
+   },
+   "figs": [
+    {
+     "page": 1,
+     "id": "p1-Figure1",
+     "note": "시스템 개요: planner · primitive library · 두 메모리 · 결과 요약"
+    },
+    {
+     "page": 11,
+     "id": "p11-Figure4",
+     "note": "adaptive VLA invocation이 벤치마크 전반에서 성공률을 올림"
+    },
+    {
+     "page": 13,
+     "id": "p13-Figure6",
+     "note": "성공 기여도 분해: VLA vs analytic primitive"
+    }
+   ],
+   "concepts": [
+    "frozen-policy",
+    "code-harness",
+    "memory-skill",
+    "runtime-critic",
+    "libero-pro",
+    "robocasa",
+    "real-robot"
+   ],
+   "links": [
+    {
+     "to": "aspire",
+     "type": "보완",
+     "text": "ASPIRE는 skill을 늘리고, Harness VLA는 vocabulary를 고정한 채 조합을 학습 — 저자가 결합을 future work로 언급"
+    }
+   ],
+   "compare": {
+    "gist": "frozen VLA = 접촉 전문 primitive 하나, 나머지는 LLM이 조립",
+    "brain": "Claude Code (Opus 4.7) / Codex (GPT-5.5); GPT-6 Astra 추가 실험",
+    "actor": "frozen VLA (π0.5 계열, RoboTwin은 LingBot-VLA) + analytic primitive",
+    "weights": "고정 (fine-tune 없음)",
+    "evolves": "Task Memory(성공 trace) + Global Memory(규칙·실패 모델)",
+    "loop": "실행 중 planner가 primitive 단위로 판단·재시도",
+    "bench": "LIBERO-Pro +38.6pp · RoboCasa365 +27.1pp · RoboTwin C2R 58.4%",
+    "real": "dual-Franka (target redirection, grasp recovery)",
+    "limit": "고정 vocabulary, LLM-in-the-loop 지연"
+   },
+   "spectrum": [
+    1.5
+   ],
+   "quad": {
+    "x": 0.35,
+    "y": 0.08
+   }
+  },
+  {
+   "id": "aspire",
+   "path": "robotic_agents/2607.00272_ASPIRE.pdf",
+   "short": "ASPIRE",
+   "title": "ASPIRE: Agentic /Skills Discovery for Robotics",
+   "arxiv": "2607.00272",
+   "date": "2026-07",
+   "org": "NVIDIA GEAR 외",
+   "status": "read",
+   "color": "#3f7d3a",
+   "oneLiner": "VLA 없이 순수 code-as-policy — 세밀한 multimodal trace로 디버깅하고, 검증된 수리를 skill library에 쌓아 과제가 늘수록 빨라지는 continual learning.",
+   "problem": "기존 robotic coding agent는 '성공/실패'라는 거친 피드백만 받아 원인(perception? grasp? planning?)을 못 짚고, 한 과제에서 찾은 수리법을 다음 과제로 가져가지 못한다.",
+   "idea": "SWE agent처럼 디버깅하게 만든다: (1) per-primitive multimodal trace를 주는 robot execution engine, (2) 검증된 수리를 재사용 skill로 증류하는 skill library, (3) 단일 궤적 refinement를 넘는 evolutionary search.",
+   "how": [
+    "Coordinator가 과제마다 Actor(코딩 에이전트)를 spawn → 과제 병렬 학습",
+    "Execution engine: perception overlay(SAM3·depth), grasp 후보, motion plan, collision 피드백을 trace로 노출",
+    "Evolutionary search: 후보 프로그램 π0…πk 실행 → 살아남은 프로그램 + 남은 실패 trace로 다음 세대",
+    "검증된 repair를 공유 /skills 라이브러리에 기록 → 이후 actor가 in-context로 검색",
+    "sim에서 찾은 skill을 실로봇 · 다른 embodiment 프로그래밍 가이드로 전이"
+   ],
+   "results": [
+    {
+     "k": "LIBERO-Pro 섭동",
+     "v": "최대 +77%"
+    },
+    {
+     "k": "Opus 5.5",
+     "v": "80과제 99%"
+    },
+    {
+     "k": "unseen zero-shot",
+     "v": "31% vs 4%"
+    },
+    {
+     "k": "실로봇",
+     "v": "Rubik's Cube"
+    }
+   ],
+   "limits": [
+    "학습된 visuomotor 정책이 없음 → 접촉이 까다로운 조작은 grasp·motion API 품질에 묶임 (Harness VLA가 지적한 analytic primitive의 한계)",
+    "frontier 모델 성능과 API 비용에 크게 의존 (모델 ablation: 성공 vs 비용)",
+    "skill library가 커질 때 검색·중복·충돌 관리"
+   ],
+   "keyFig": {
+    "page": 2,
+    "id": "p2-Figure1",
+    "note": "Coordinator → Actor(코딩 에이전트) → Execution engine의 multimodal trace → evolutionary search → 공유 /skills. sim skill이 real로 전이."
+   },
+   "figs": [
+    {
+     "page": 4,
+     "id": "p4-Figure2",
+     "note": "trace-guided 디버깅 예시 (BEHAVIOR-1K navigate-and-pick)"
+    },
+    {
+     "page": 5,
+     "id": "p5-Figure3",
+     "note": "skill library: 검증된 repair 지식을 재사용 skill로"
+    },
+    {
+     "page": 11,
+     "id": "p11-Figure6",
+     "note": "실로봇 Rubik's Cube"
+    },
+    {
+     "page": 14,
+     "id": "p14-Figure8",
+     "note": "모델별 성공률 vs API 비용"
+    }
+   ],
+   "concepts": [
+    "code-harness",
+    "memory-skill",
+    "self-evolution",
+    "libero-pro",
+    "behavior",
+    "robosuite",
+    "real-robot"
+   ],
+   "links": [],
+   "compare": {
+    "gist": "VLA 없는 code-as-policy + trace 디버깅 + skill library",
+    "brain": "Claude Opus 4.6~5.5 · GPT-6 Astra 등 코딩 에이전트",
+    "actor": "VLA 없음 — perception(SAM3·depth) · grasp · motion planning API",
+    "weights": "학습되는 정책 없음",
+    "evolves": "공유 /skills 라이브러리 (debug · localization · navigation · grasp · motion · scene)",
+    "loop": "rollout 간: trace 기반 iterative debugging + evolutionary search",
+    "bench": "LIBERO-Pro 최대 +77% (Opus 5.5 99%) · Robosuite · BEHAVIOR-1K",
+    "real": "Rubik's Cube, cross-embodiment skill 전이",
+    "limit": "접촉-rich 조작은 analytic API 한계, 모델·비용 의존"
+   },
+   "spectrum": [
+    2.0
+   ],
+   "quad": {
+    "x": 0.9,
+    "y": 0.0
+   }
+  },
+  {
+   "id": "zetta",
+   "path": "robotic_agents/2608.16590_Zetta.pdf",
+   "short": "Zetta ζ",
+   "title": "Zetta-ζ: An Efficient Closed-Loop Embodied Harness for Self-Evolving Physical Intelligence",
+   "arxiv": "2608.16590",
+   "date": "2026-08",
+   "org": "Tsinghua AIR · Z-Trans AI",
+   "status": "read",
+   "color": "#2f6f9f",
+   "oneLiner": "기존 harness는 사실상 open-loop — Zetta는 LLM이 써 둔 code critic이 action 주파수로 실행을 감시·복구하고, 검증된 실패는 critic/recovery skill로 증류해 계속 진화한다.",
+   "problem": "agentic harness가 rollout 동안엔 고정 skill을 따르고 episode가 끝나야 반성(post-hoc)한다 → 빠르게 변하는 물리 상태를 실행 중에 통제하지 못한다. LLM은 action 주파수로 돌기엔 너무 느리다.",
+   "idea": "LLM을 실행 루프에서 빼고, LLM이 '작성한 코드'(critic/recovery)가 action 주파수로 돈다. 세 timescale: action-frequency governance / rollout-level critic-recovery 제안 / validation-gated skill update. 베이스 정책은 frozen.",
+   "how": [
+    "Evolvable Harness H = Critics C + Recovery R + Tools T, Orchestrator Agent가 상위 판정",
+    "Phase I: 실패 rollout을 성공 reference 기준으로 실패 단계별 clustering",
+    "Phase II: causal diagnosis로 root layer L*를 찾고 최소 repair로 C · R · T 수정 → validate",
+    "Phase III: seed별 수리를 통합 Harness Package(H_merged)로 consolidate",
+    "Z-Infra: agent 로직과 이질적 GPU·CPU·env 실행을 분리 → 병렬 rollout 1.7 → 35.1 ep/min"
+   ],
+   "results": [
+    {
+     "k": "LIBERO-Pro",
+     "v": "90.8%"
+    },
+    {
+     "k": "RoboCasa",
+     "v": "93.6%"
+    },
+    {
+     "k": "추론 지연",
+     "v": "11.1× ↓ (vs RPent)"
+    },
+    {
+     "k": "Z-Infra",
+     "v": "20.6× throughput"
+    }
+   ],
+   "limits": [
+    "'현재 rollout budget 하에서' SOTA — 탐색 예산에 의존",
+    "seed·task별 수리가 과적합될 위험 → Phase III 통합으로 완화하지만 일반화 범위는 제한적",
+    "시뮬레이션 벤치마크(LIBERO-Pro, RoboCasa) 중심"
+   ],
+   "keyFig": {
+    "page": 6,
+    "id": "p6-Figure2",
+    "note": "왼쪽: 정책이 실행하고 Evolvable Harness(C·R·T)가 감시. 오른쪽: 실패 rollout → 3-phase 진화(Profiling → Diagnosis & Repair → Generalization)."
+   },
+   "figs": [
+    {
+     "page": 1,
+     "id": "p1-Figure1",
+     "note": "세 개의 루프 + Z-Infra 요약"
+    },
+    {
+     "page": 21,
+     "id": "p21-Figure4",
+     "note": "LIBERO-Pro의 'Aha' moment"
+    },
+    {
+     "page": 23,
+     "id": "p23-Figure6",
+     "note": "자기탐색 경험에 따른 누적 scaling"
+    },
+    {
+     "page": 14,
+     "id": "p14-Figure3",
+     "note": "Z-Infra 3-layer 아키텍처"
+    }
+   ],
+   "concepts": [
+    "frozen-policy",
+    "code-harness",
+    "memory-skill",
+    "self-evolution",
+    "runtime-critic",
+    "latency",
+    "libero-pro",
+    "robocasa"
+   ],
+   "links": [
+    {
+     "to": "harnessvla",
+     "type": "baseline",
+     "text": "RPent(Harness VLA 코드)를 baseline으로 — 추론 지연 91%↓ (11.1×)"
+    },
+    {
+     "to": "aspire",
+     "type": "관련",
+     "text": "skill-centric 자기개선 계열로 인용"
+    }
+   ],
+   "compare": {
+    "gist": "실행 중 code critic + rollout 간 3-phase 진화 + 빠른 인프라",
+    "brain": "Orchestrator Agent (LLM) — 실행 중엔 생성된 code critic이 대신 동작",
+    "actor": "frozen π0.5 (LIBERO-Pro) / GR00T N1.5 (RoboCasa)",
+    "weights": "고정",
+    "evolves": "Critic · Recovery · Tool 코드 → 버전된 Harness Package",
+    "loop": "실행 중 action 주파수 critic + rollout 간 3-phase 진화",
+    "bench": "LIBERO-Pro 90.8% · RoboCasa 93.6% · 11.1× 가속",
+    "real": "— (시뮬레이션)",
+    "limit": "rollout budget 의존, 시뮬 중심"
+   },
+   "spectrum": [
+    1.3
+   ],
+   "quad": {
+    "x": 0.85,
+    "y": 0.1
+   }
+  },
+  {
+   "id": "harnesspai",
+   "path": "robotic_agents/2609.29166_HarnessPAI.pdf",
+   "short": "HarnessPAI",
+   "title": "HarnessPAI: An Evolving Harness for Physical AI",
+   "arxiv": "2609.29166",
+   "date": "2026-09",
+   "org": "Darwin Agent Team",
+   "status": "read",
+   "color": "#8a4fa3",
+   "oneLiner": "코드를 '실행 가능하고 진화 가능한 인터페이스'로 — rollout 안에서는 고정 프로그램을 open-loop로 돌리고, rollout 사이에서 프로그램을 고치며 실패를 skill로 증류한다.",
+   "problem": "action model 중심의 post-training이 perception · reasoning 능력을 깎아, 강한 VLA/WAM도 언어·시각 섭동, 미세 조작, 되돌릴 수 없는 실수, long-horizon에서 깨진다.",
+   "idea": "두 timescale 분리 — within-rollout: program-level open-loop 실행(프로그램이 실행을 안내·체크), across-rollout: closed-loop 진화(실행 피드백으로 프로그램 수정, 실패를 skill로). 수렴한 프로그램은 값싼 expert data 생성기가 된다.",
+   "how": [
+    "(선택) VLM이 expert trajectory 영상 → workflow graph → 코드·skill 구조 고정",
+    "(선택) VLA/WAM rollout을 VLM이 노드별로 진단 → policy capability report (어디를 코드가 대신할지)",
+    "Codex가 contract(scope · goal · terminal state) 기반으로 코드 패키지 작성 → 여러 env에서 open-loop 실행 → VLM 진단 + video reward로 다음 수정",
+    "Memory 3종: Task Memory · graph 구조 Skill Memory · Executable Code Memory",
+    "수렴한 harness 궤적으로 π0.5 / DreamZero fine-tune (model feedback)"
+   ],
+   "results": [
+    {
+     "k": "LIBERO-PRO",
+     "v": "96.5% (+8.8)"
+    },
+    {
+     "k": "세팅",
+     "v": "7개 · 4 embodiment"
+    },
+    {
+     "k": "VacuSim",
+     "v": "4.9→63.8%"
+    },
+    {
+     "k": "데이터",
+     "v": "VLA·WAM fine-tune"
+    }
+   ],
+   "limits": [
+    "fine-tune된 모델로 harness를 다시 진화시키는 co-evolution 루프는 닫지 않음 (저자 명시)",
+    "rollout 안은 open-loop — 예상 못 한 상황엔 프로그램에 짜 둔 체크만큼만 대응",
+    "실험이 시뮬레이션 중심 (MicroDuck 등 포함)"
+   ],
+   "keyFig": {
+    "page": 13,
+    "id": "p13-Figure9",
+    "note": "graph 추출 → policy 진단 → perception 진화 → coding agent의 code evolution 루프 + skill library merge → 최종 코드."
+   },
+   "figs": [
+    {
+     "page": 6,
+     "id": "p6-Figure2",
+     "note": "post-training vs harness 패러다임 비교"
+    },
+    {
+     "page": 1,
+     "id": "p1-Figure1",
+     "note": "7개 세팅 · 5개 downstream interface 개요"
+    },
+    {
+     "page": 16,
+     "id": "p16-Figure10",
+     "note": "skill 저장 · 조회 (graph)"
+    },
+    {
+     "page": 28,
+     "id": "p28-Figure22",
+     "note": "harness 궤적으로 VLA fine-tune"
+    }
+   ],
+   "concepts": [
+    "frozen-policy",
+    "code-harness",
+    "memory-skill",
+    "self-evolution",
+    "data-engine",
+    "latency",
+    "libero-pro",
+    "robocasa",
+    "behavior",
+    "robosuite"
+   ],
+   "links": [
+    {
+     "to": "harnessvla",
+     "type": "baseline",
+     "text": "Harness VLA를 harness baseline으로 직접 비교 (LIBERO-PRO · 비용)"
+    },
+    {
+     "to": "zetta",
+     "type": "대비",
+     "text": "Zetta는 실행 중 critic(closed-loop), HarnessPAI는 실행 중 open-loop + rollout 간 진화"
+    },
+    {
+     "to": "aspire",
+     "type": "baseline",
+     "text": "robosuite 수치를 ASPIRE 논문에서 가져와 비교"
+    }
+   ],
+   "compare": {
+    "gist": "open-loop 프로그램 실행 + rollout 간 코드 진화 + 데이터 엔진",
+    "brain": "Codex (GPT-5.6) 코딩 에이전트 + Gemini-3.5-Flash VLM 진단기",
+    "actor": "π0.5 · WorldDreamer/DreamZero(WAM) · GraspNet · raw API · PPO — model-agnostic",
+    "weights": "harness는 고정 모델 위에서; 이후 harness 데이터로 VLA·WAM fine-tune",
+    "evolves": "코드(프로그램) 자체 + graph형 skill memory",
+    "loop": "rollout 안: open-loop / rollout 간: closed-loop 진화",
+    "bench": "LIBERO-PRO 96.5% · 7 settings · VacuSim 4.9→63.8%",
+    "real": "— (시뮬레이션 중심)",
+    "limit": "harness↔model co-evolution 미완"
+   },
+   "spectrum": [
+    2.0
+   ],
+   "quad": {
+    "x": 0.8,
+    "y": 0.55
+   }
+  },
+  {
+   "id": "bridging",
+   "path": "robotic_agents/2610.03615_BridgingFrontierReasoning_RobotExecution.pdf",
+   "short": "Bridging Frontier",
+   "title": "Bridging Frontier Reasoning and Robot Execution: From Autonomous Demonstration Generation to Dense Language Supervision",
+   "arxiv": "2610.03615",
+   "date": "2026-10",
+   "org": "UCSD · NVIDIA",
+   "status": "reading",
+   "color": "#b8860b",
+   "oneLiner": "frontier 모델은 똑똑하지만 느리다 → ① frontier가 demo를 자동 생성해 빠른 local policy를 학습시키고, ② dense language supervision으로 그 policy가 frontier의 다양한 지시를 따르게 한다.",
+   "problem": "frontier 모델은 few-shot in-context로 조작까지 하지만 추론·API 지연 때문에 실시간 제어가 어렵다. 실행을 local policy에 넘기면, 이번엔 policy의 instruction-following이 병목이 된다.",
+   "idea": "두 개의 bridge. ① Autonomous demo generation: 성공 demo + corrective segment(물리 오류 회복 조각)를 in-context로 주면 frontier가 직접 조작해 demo를 생성, 쌓일수록 시간·비용↓. ② Dense language supervision: 같은 demo를 primitive / atomic / composite 3단계 + multi-aspect 설명으로 주석.",
+   "how": [
+    "Fable 5 · GPT-6 Astra가 in-context demo 5개로 실로봇 직접 조작 (claw machine, stack cups, fold cloth, close lid)",
+    "corrective demonstration segment로 contact 오류 회복 → 생성 신뢰도↑",
+    "human + generated 혼합 corpus ≈ 같은 크기 human-only corpus의 policy 성공률",
+    "배포: frontier가 instruction 생성 → local policy가 저지연 실행 (harness)",
+    "RoboCasa 365 · BEHAVIOR-1K에서 hierarchical + multi-aspect가 최고, crossword 과제로 통합 평가"
+   ],
+   "results": [
+    {
+     "k": "혼합 demo",
+     "v": "≈ human-only"
+    },
+    {
+     "k": "dense supervision",
+     "v": "두 instructor 모두 최고"
+    },
+    {
+     "k": "평가",
+     "v": "RoboCasa365 · B-1K · crossword"
+    }
+   ],
+   "limits": [
+    "생성 demo가 human demo를 '대체'할 수 있는 수준인지, '보충'에 그치는지?",
+    "frontier→policy 지시의 granularity(primitive/atomic/composite)는 누가, 언제 고르나?",
+    "harness 계열(코드)과 비교하면 어떤 과제에서 policy 경로가 이기나?"
+   ],
+   "keyFig": {
+    "page": 3,
+    "id": "p3-Figure1",
+    "note": "in-context demo 5개만으로 frontier 모델이 실로봇을 직접 조작 (Fable 5 vs GPT-6 Astra) — 'demo 생성기'로서의 frontier."
+   },
+   "figs": [
+    {
+     "page": 13,
+     "id": "p13-Figure8",
+     "note": "로봇 제어 인터페이스 5가지 (a)~(e) — 이 지도의 '스펙트럼' 축 출처"
+    },
+    {
+     "page": 4,
+     "id": "p4-Figure3",
+     "note": "corrective segment를 넣었을 때의 효과"
+    },
+    {
+     "page": 5,
+     "id": "p5-Figure4",
+     "note": "성공 demo가 쌓일수록 생성 시간·비용 감소"
+    },
+    {
+     "page": 10,
+     "id": "p10-Figure6",
+     "note": "crossword 과제"
+    }
+   ],
+   "concepts": [
+    "latency",
+    "data-engine",
+    "language-interface",
+    "robocasa",
+    "behavior",
+    "real-robot"
+   ],
+   "links": [
+    {
+     "to": "aspire",
+     "type": "관련",
+     "text": "program-synthesis 계열로 ASPIRE 인용 — Bridging은 코드 대신 local policy 경로"
+    }
+   ],
+   "compare": {
+    "gist": "frontier = demo 생성기 + 지시자, 실행은 학습된 local policy",
+    "brain": "Fable 5 · GPT-6 Astra (in-context demo 5개)",
+    "actor": "학습된 local policy (human + frontier 생성 demo)",
+    "weights": "학습함 (생성 demo + dense language supervision)",
+    "evolves": "in-context demo 풀 (성공 demo · corrective segment 누적)",
+    "loop": "생성 단계: frontier 직접 제어 / 배포: frontier 지시 → policy 실행",
+    "bench": "RoboCasa 365 · BEHAVIOR-1K · crossword",
+    "real": "실로봇 4과제 demo 생성",
+    "limit": "(읽는 중)"
+   },
+   "spectrum": [
+    1.0,
+    4.0
+   ],
+   "quad": {
+    "x": 0.25,
+    "y": 0.92
+   }
+  }
+ ]
+}

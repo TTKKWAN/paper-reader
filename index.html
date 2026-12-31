@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper Reader</title>
+<meta name="robots" content="noindex">
+<script src="shim.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/web/pdf_viewer.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="map.css">
+<link rel="stylesheet" href="web.css">
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+</head>
+<body>
+<div id="app">
+  <aside id="library">
+    <div class="lib-head">
+      <span class="brand">Paper Reader</span>
+      <button id="mapOpenLib" class="pill map-pill" title="읽은 논문 비교 지도">🗺 논문 지도</button>
+      <button id="libClose" class="icon" title="목록 접기">⟨</button>
+    </div>
+    <input id="libSearch" placeholder="논문 검색…" autocomplete="off">
+    <label class="chk"><input type="checkbox" id="showKo"> 번역본(ko)도 표시</label>
+    <nav id="paperList"></nav>
+  </aside>
+
+  <main id="center">
+    <header id="toolbar">
+      <button id="libOpen" class="icon" title="논문 목록">☰</button>
+      <div id="title">논문을 선택하세요</div>
+      <div class="spacer"></div>
+      <button id="mapOpenBar" class="pill map-pill" title="읽은 논문 비교 지도 (공통점 · 차이점 · 핵심 피규어)">🗺 지도</button>
+      <button id="koToggle" class="pill" hidden>한글본</button>
+      <a id="arxivLink" class="pill" target="_blank" rel="noopener" title="arXiv 페이지를 새 탭으로 열기" hidden>arXiv ↗</a>
+      <label class="chk" id="hlWrap" hidden><input type="checkbox" id="showHl" checked> 핵심문장</label>
+      <span id="pageInfo"></span>
+      <button id="zoomOut" class="icon" title="축소">−</button>
+      <span id="zoomPct" title="⌘/Ctrl + 휠·핀치, ⌘+ / ⌘− 로도 확대·축소">100%</span>
+      <button id="zoomFit" class="pill" title="폭 맞춤 (⌘0)">폭</button>
+      <button id="zoomIn" class="icon" title="확대">+</button>
+      <button id="panelOpen" class="pill" title="설명·퀴즈·메모 패널 열기">⟨ 패널</button>
+    </header>
+    <div id="viewerContainer">
+      <div id="viewer" class="pdfViewer"></div>
+    </div>
+    <div id="empty">
+      <p>왼쪽에서 논문을 고르세요.</p>
+      <p class="sub">본문을 드래그하면 Claude가 그 문장/문단을 설명해 줍니다.</p>
+    </div>
+  </main>
+
+  <aside id="panel">
+    <div class="tabs">
+      <button data-tab="explain" class="on">설명</button>
+      <button data-tab="translate">해석 <span id="trCount"></span></button>
+      <button data-tab="quiz">핵심 문장 퀴즈 <span id="quizCount"></span></button>
+      <button data-tab="marks">메모 <span id="markCount"></span></button>
+      <div class="spacer"></div>
+      <select id="model" title="Claude 모델">
+        <option value="sonnet">Sonnet</option>
+        <option value="opus">Opus</option>
+        <option value="haiku">Haiku</option>
+      </select>
+      <button id="panelClose" class="icon" title="패널 접기">⟩</button>
+    </div>
+    <section id="tab-explain" class="tab on">
+      <div id="threads"></div>
+      <div id="threadsEmpty" class="hint">
+        <b>드래그 → 설명</b><br>
+        본문에서 문장이나 문단을 드래그하면 작은 메뉴가 뜹니다.<br>
+        <kbd>해석</kbd> <kbd>설명</kbd> <kbd>쉽게</kbd> <kbd>수식</kbd> <kbd>비판</kbd> 중 하나를 누르거나, 직접 질문을 입력하세요.<br><br>
+        <b>그림 · 표 설명</b><br>
+        그림이나 표 위에 마우스를 올리면 <kbd>✦ 풀어서 설명받기</kbd> 버튼이 떠요.
+      </div>
+    </section>
+    <section id="tab-translate" class="tab">
+      <div id="trThreads"></div>
+      <div id="trEmpty" class="hint">
+        <b>드래그 → 해석</b><br>
+        본문을 드래그하고 메뉴의 <kbd>해석</kbd>을 누르면 번역문만 여기에 쌓여요.<br>
+        번역 아래에서 이어서 질문할 수도 있어요.
+      </div>
+    </section>
+    <section id="tab-quiz" class="tab">
+      <div id="quizIntro"></div>
+      <div id="quizList"></div>
+    </section>
+    <section id="tab-marks" class="tab">
+      <div id="markList"></div>
+      <div id="marksEmpty" class="hint">
+        <b>형광펜 · 메모</b><br>
+        본문을 드래그한 뒤 메뉴의 색 동그라미(형광펜), <kbd>밑줄</kbd>, <kbd>메모</kbd>를 누르세요.<br>
+        칠한 부분을 클릭하면 색을 바꾸거나 메모를 달 수 있어요.
+      </div>
+    </section>
+  </aside>
+</div>
+
+<div id="selMenu" hidden>
+  <button data-mode="translate">해석</button>
+  <button data-mode="explain">설명</button>
+  <button data-mode="simple">쉽게</button>
+  <button data-mode="math">수식</button>
+  <button data-mode="critique">비판</button>
+  <form id="selAsk"><input placeholder="직접 질문…" autocomplete="off"></form>
+  <span class="sep"></span>
+  <button class="sw" data-color="yellow" title="형광펜 (노랑)"></button>
+  <button class="sw" data-color="green" title="형광펜 (초록)"></button>
+  <button class="sw" data-color="pink" title="형광펜 (분홍)"></button>
+  <button class="sw" data-color="blue" title="형광펜 (파랑)"></button>
+  <button data-act="ul" title="밑줄"><u>밑줄</u></button>
+  <button data-act="memo" title="형광펜 + 메모">메모</button>
+</div>
+
+<div id="markPop" hidden>
+  <div class="row">
+    <button class="sw" data-color="yellow" title="노랑"></button>
+    <button class="sw" data-color="green" title="초록"></button>
+    <button class="sw" data-color="pink" title="분홍"></button>
+    <button class="sw" data-color="blue" title="파랑"></button>
+    <button data-act="ul" title="형광펜 ↔ 밑줄"><u>밑줄</u></button>
+    <span class="spacer"></span>
+    <button data-act="explain" title="Claude 설명">설명</button>
+    <button data-act="del" title="지우기">삭제</button>
+  </div>
+  <textarea placeholder="메모를 적어보세요…"></textarea>
+</div>
+
+<div id="mapView" hidden>
+  <header class="mv-head">
+    <button id="mvBack" class="pill" title="리더로 돌아가기">← 읽기</button>
+    <div id="mvTitle"></div>
+    <nav class="mv-tabs">
+      <button data-key="home">지도</button>
+      <button data-key="common">공통점</button>
+      <button data-key="diff">차이점</button>
+      <button data-key="pos">포지셔닝</button>
+      <button data-key="cmp">비교표</button>
+    </nav>
+    <div class="spacer"></div>
+    <button id="mvAdd" class="pill" title="Opus가 논문을 읽고 지도에 추가">+ 논문 추가</button>
+  </header>
+  <div id="mvStage">
+    <div id="mvWorld"></div>
+    <div id="mvTip" hidden></div>
+    <nav id="mvPath"></nav>
+    <div id="mvToast" hidden></div>
+    <div id="mvAddPop" hidden></div>
+  </div>
+  <div id="mvLight" hidden>
+    <div class="lb-top"><b class="lb-name"></b><span class="lb-note"></span><span class="spacer"></span>
+      <button class="lb-pdf pill"></button><button class="lb-x icon" title="닫기 (Esc)">✕</button></div>
+    <div class="lb-img"><button class="lb-prev" title="이전 (←)">‹</button><img alt=""><button class="lb-next" title="다음 (→)">›</button></div>
+    <div class="lb-strip"></div>
+  </div>
+</div>
+
+<script type="module" src="app.js"></script>
+<script type="module" src="map.js"></script>
+</body>
+</html>

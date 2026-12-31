@@ -1,0 +1,312 @@
+{
+ "pages": {
+  "2": [
+   {
+    "kind": "figure",
+    "label": "Figure 1",
+    "caption": "Figure 1: MemER 개요. 우리는robotic control의memory를확장하는framework인MemER를 제시한다. MemER는task-relevant past information을활용해복잡한long-horizon task 세개를 효과적으로reasoning한다. 이때적은수의expert demonstration만으로학습한single policy를 쓴다.",
+    "bbox": [
+     104.0,
+     77.9,
+     508.0,
+     200.7
+    ],
+    "capBox": [
+     108.0,
+     206.1,
+     504.0,
+     250.3
+    ],
+    "id": "p2-Figure1"
+   }
+  ],
+  "4": [
+   {
+    "kind": "figure",
+    "label": "Figure 2",
+    "caption": "Figure 2: MemER의Architecture. High-level policy는task instruction, selected keyframe(있는 경우), 그리고base camera와wrist-mounted camera의recent images를처리한다. 그리고low- level language subtask와candidate keyframe(있는경우)을생성한다. Low-level policy는subtask, current image, robot joint state를써서action을만든다. Candidate keyframe은keyframe filter를 거치고, 여기서나온selected keyframe이다음inference step의입력으로들어간다.",
+    "bbox": [
+     142.4,
+     77.9,
+     467.2,
+     235.7
+    ],
+    "capBox": [
+     108.0,
+     231.1,
+     504.0,
+     286.4
+    ],
+    "id": "p4-Figure2"
+   }
+  ],
+  "5": [
+   {
+    "kind": "figure",
+    "label": "Figure 3",
+    "caption": "Figure 3: Nominated frame에대한1D single-linkage. 매timestep마다high-level policy는can- didate keyframe을지명한다(주황색표시). 모든candidate keyframe을시간축을따라모으고 merge distance d = 5 frame으로1D single-linkage를적용하면서로겹치지않는cluster가나 온다. 각cluster에서색막대는해당timestamp의observation이받은nomination을나타내고, 막대높이는nomination 수에비례한다. 우리는cluster마다모든candidate의median keyframe 을representative frame으로하나골라memory에추가한다.",
+    "bbox": [
+     104.0,
+     77.9,
+     508.0,
+     246.4
+    ],
+    "capBox": [
+     108.0,
+     251.8,
+     504.0,
+     318.3
+    ],
+    "id": "p5-Figure3"
+   }
+  ],
+  "7": [
+   {
+    "kind": "figure",
+    "label": "Figure 4",
+    "caption": "Figure 4: Evaluation에쓴task. 세domain에서complex instruction, intermediate subtask, keyframe prediction을평가한다. Method마다task당20 trial의성능을보고한다.",
+    "bbox": [
+     104.0,
+     77.9,
+     508.0,
+     407.0
+    ],
+    "capBox": [
+     108.0,
+     412.4,
+     504.0,
+     434.2
+    ],
+    "id": "p7-Figure4"
+   },
+   {
+    "kind": "figure",
+    "label": "Figure 5",
+    "caption": "Figure 5: 주요결과. 세long-horizon memory-based task에서우리방법은no history, short history (8 frame의context), long history (32 frame의context) baseline보다확실히뛰어나다. 성능은 human high-level policy와대등하다.",
+    "bbox": [
+     103.8,
+     443.1,
+     508.0,
+     573.2
+    ],
+    "capBox": [
+     108.0,
+     578.5,
+     504.0,
+     611.5
+    ],
+    "id": "p7-Figure5"
+   }
+  ],
+  "8": [
+   {
+    "kind": "figure",
+    "label": "Figure 6",
+    "caption": "Figure 6: (왼쪽) Modality 결과. Memory를image만으로표현하는것이text만쓰거나text와 image를함께쓰는baseline보다성능이좋다. 우리는high-level policy가memory의text token 에지나치게의존해visual input의중요한세부정보를놓친다고추측한다. (오른쪽) Model Merging 결과. Finetuning한high-level policy의weight를pretrained Qwen2.5-VL-7B-Instruct의 weight와merging하면모든task에서성능이좋아지거나유지된다.",
+    "bbox": [
+     103.8,
+     77.2,
+     508.0,
+     185.3
+    ],
+    "capBox": [
+     108.0,
+     190.6,
+     504.0,
+     246.0
+    ],
+    "id": "p8-Figure6"
+   }
+  ],
+  "9": [
+   {
+    "kind": "table",
+    "label": "Table 1",
+    "caption": "Table 1: 세부주요결과. Q1에대한우리방법과baseline의online evaluation이다. Task별 evaluation metric과, task의각구성요소에대한20 trial의raw count를제시한다. 굵은글씨는 각행에서가장좋은non-oracle method를나타낸다. ↑는높을수록, ↓는낮을수록좋다는뜻이 다.",
+    "bbox": [
+     104.0,
+     78.3,
+     508.0,
+     204.4
+    ],
+    "capBox": [
+     108.0,
+     210.2,
+     504.0,
+     254.3
+    ],
+    "id": "p9-Table1"
+   }
+  ],
+  "10": [
+   {
+    "kind": "table",
+    "label": "Table 2",
+    "caption": "Table 2: API-Based VLM과의비교. MemER, GPT-5, Gemini Robotics-ER 1.5의subtask prediction 을offline으로평가한task별trajectory accuracy와boundary accuracy이다. Open-source VLM 을finetuning한우리의high-level policy를proprietary VLM과비교하기위한것이다.",
+    "bbox": [
+     104.0,
+     208.2,
+     508.0,
+     275.2
+    ],
+    "capBox": [
+     108.0,
+     165.8,
+     504.0,
+     198.8
+    ],
+    "id": "p10-Table2"
+   },
+   {
+    "kind": "table",
+    "label": "Table 3",
+    "caption": "Table 3: 세부Modality 결과. Textual modality를ablation한방법들의online evaluation이다. 굵은 글씨는가장좋은method를나타낸다. ↑는높을수록, ↓는낮을수록좋다는뜻이다.",
+    "bbox": [
+     104.0,
+     208.2,
+     508.0,
+     275.2
+    ],
+    "capBox": [
+     108.0,
+     280.8,
+     504.0,
+     302.6
+    ],
+    "id": "p10-Table3"
+   }
+  ],
+  "15": [
+   {
+    "kind": "table",
+    "label": "Table 4",
+    "caption": "Table 4: High-Level Policy (Qwen2.5-VL-7B-Instruct) fine-tuning의hyperparameter.",
+    "bbox": [
+     183.6,
+     158.4,
+     428.4,
+     322.0
+    ],
+    "capBox": [
+     134.6,
+     140.4,
+     477.4,
+     150.8
+    ],
+    "id": "p15-Table4"
+   },
+   {
+    "kind": "table",
+    "label": "Table 5",
+    "caption": "Table 5: Low-Level Policy (π0.5) fine-tuning의hyperparameter.",
+    "bbox": [
+     209.1,
+     393.2,
+     402.9,
+     534.5
+    ],
+    "capBox": [
+     177.8,
+     375.2,
+     434.2,
+     386.5
+    ],
+    "id": "p15-Table5"
+   }
+  ],
+  "16": [
+   {
+    "kind": "figure",
+    "label": "Figure 7",
+    "caption": "Figure 7: 세task의image. Video는https://jen-pan.github.io/memer/에서볼수 있다.",
+    "bbox": [
+     152.3,
+     77.9,
+     457.3,
+     230.4
+    ],
+    "capBox": [
+     108.0,
+     235.9,
+     504.0,
+     257.6
+    ],
+    "id": "p16-Figure7"
+   },
+   {
+    "kind": "figure",
+    "label": "Figure 8",
+    "caption": "Figure 8: (왼쪽) Single-Task와Multi-Task 결과비교. Object Search와Dust & Replace task에 서MemER의single-task version과multi-task version은성능이비슷하다. (오른쪽) Cross-Task Object Generalization 결과. Evaluation 중에Object Search와Dust & Replace task의물체를서로 맞바꾼다(Figure 9 참고). Multi-task policy는training에서한번도보지못한새로운object-task combination에도evaluation에서generalization할수있다.",
+    "bbox": [
+     104.0,
+     266.0,
+     508.0,
+     404.0
+    ],
+    "capBox": [
+     108.0,
+     409.3,
+     504.0,
+     464.7
+    ],
+    "id": "p16-Figure8"
+   },
+   {
+    "kind": "figure",
+    "label": "Figure 9",
+    "caption": "Figure 9: (왼쪽) Object Search task의물체. (가운데) Counting task의물체. (오른쪽) Dust & Replace task의물체.",
+    "bbox": [
+     137.1,
+     580.9,
+     501.8,
+     676.0
+    ],
+    "capBox": [
+     108.0,
+     681.4,
+     504.0,
+     703.2
+    ],
+    "id": "p16-Figure9"
+   }
+  ]
+ },
+ "sizes": {
+  "2": [
+   612.0,
+   792.0
+  ],
+  "4": [
+   612.0,
+   792.0
+  ],
+  "5": [
+   612.0,
+   792.0
+  ],
+  "7": [
+   612.0,
+   792.0
+  ],
+  "8": [
+   612.0,
+   792.0
+  ],
+  "9": [
+   612.0,
+   792.0
+  ],
+  "10": [
+   612.0,
+   792.0
+  ],
+  "15": [
+   612.0,
+   792.0
+  ],
+  "16": [
+   612.0,
+   792.0
+  ]
+ }
+}

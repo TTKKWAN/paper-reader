@@ -1,0 +1,180 @@
+{
+ "pages": {
+  "2": [
+   {
+    "kind": "figure",
+    "label": "Figure 1",
+    "caption": "Figure 1: Overview of AgenticRoboRL. (a) Agentic robotics systems combine planners with robot harnesses for multi-turn interaction with the environment. (b) We post-train planners through SFT on successful trajectories followed by multi-turn RL. (c) On LIBERO-PRO, post-training improves a 9B planner’s success rate from 18.1% to 71.0%, approaching the 72.1% achieved by Codex (GPT-5.5)with memory. Mem denotes external memory.",
+    "bbox": [
+     0.0,
+     0.0,
+     595.3,
+     377.3
+    ],
+    "capBox": [
+     70.6,
+     382.5,
+     524.6,
+     428.4
+    ],
+    "id": "p2-Figure1"
+   }
+  ],
+  "4": [
+   {
+    "kind": "figure",
+    "label": "Figure 2",
+    "caption": "Figure 2: AgenticRoboRL training pipeline. (a) Successful trajectories are converted into training examples for SFT. (b) The planner interacts with the environment through a robot harness, while a proxy records its model calls. (c) Recorded calls are matched with episode outcomes for RL updates, excluding episodes invalidated by infrastructure failures. Harness-specific adapters support a common training pipeline across different harnesses. Only the planner is trained; execution components remain fixed.",
+    "bbox": [
+     0.0,
+     0.0,
+     584.0,
+     304.7
+    ],
+    "capBox": [
+     70.9,
+     299.2,
+     526.1,
+     357.2
+    ],
+    "id": "p4-Figure2"
+   }
+  ],
+  "7": [
+   {
+    "kind": "table",
+    "label": "Table 1",
+    "caption": "Table 1: Success rate (%) on LIBERO-PRO. Each cell aggregates 100 episodes (10 tasks × 10 initial states). T: task perturbation; S: position swap. Rows marked † are taken from Harness VLA (Zhang et al., 2026c); “/” means not reported. Mem.: the planner retrieves memory at test time. RPent is the harness released with Harness VLA: the Harness VLA rows and the RPent rows use the same harness and the same frozen VLA (πRLinf), and differ only in the planner. The row shaded in blue is our final planner. The best entry in each column is in bold.",
+    "bbox": [
+     66.9,
+     306.4,
+     528.4,
+     439.8
+    ],
+    "capBox": [
+     70.6,
+     240.8,
+     525.8,
+     299.0
+    ],
+    "id": "p7-Table1"
+   },
+   {
+    "kind": "table",
+    "label": "Table 2",
+    "caption": "Table 2: Success rate (%) on LIBERO-Plus by perturbation category. Rows marked † are from the LIBERO-Plus leaderboard (Fei et al., 2025a) and are single VLA policies; our rows are a planner with the same frozen VLA as in Table 1 (πRLinf). The green numbers give the gain over the untrained RPent + 9B row. The row shaded in blue is our final planner. Among methods not trained on LIBERO-Plus, the best entry in each column is in bold.",
+    "bbox": [
+     66.9,
+     306.4,
+     528.4,
+     439.8
+    ],
+    "capBox": [
+     70.6,
+     441.5,
+     524.4,
+     490.8
+    ],
+    "id": "p7-Table2"
+   }
+  ],
+  "8": [
+   {
+    "kind": "table",
+    "label": "Table 3",
+    "caption": "Table 3: Success rate (%) with the CaP-X harness on LIBERO-PRO. Pos: position swap; Task: task per- turbation. Green: gain over the 9B row. Bold: best per column.",
+    "bbox": [
+     66.9,
+     67.2,
+     293.1,
+     159.6
+    ],
+    "capBox": [
+     70.6,
+     164.6,
+     290.8,
+     210.6
+    ],
+    "id": "p8-Table3"
+   },
+   {
+    "kind": "table",
+    "label": "Table 4",
+    "caption": "Table 4: Ablation of the SFT supervision recipe on LIBERO-PRO (success, %). Table 1 reports the se- lected step-563 checkpoint of rewrite-and-filter (65.1%).",
+    "bbox": [
+     319.1,
+     297.7,
+     511.5,
+     389.7
+    ],
+    "capBox": [
+     305.8,
+     390.8,
+     526.1,
+     424.8
+    ],
+    "id": "p8-Table4"
+   },
+   {
+    "kind": "figure",
+    "label": "Figure 3",
+    "caption": "Figure 3: Success on LIBERO-PRO during super- vised fine-tuning for the two supervision recipes. Each point is one evaluation on the 800 episodes. The circle marks the checkpoint used as the starting point for RL.",
+    "bbox": [
+     302.1,
+     66.9,
+     528.4,
+     227.0
+    ],
+    "capBox": [
+     305.9,
+     238.2,
+     526.2,
+     296.1
+    ],
+    "id": "p8-Figure3"
+   }
+  ],
+  "13": [
+   {
+    "kind": "table",
+    "label": "Table 5",
+    "caption": "Table 5: Fields reported by a harness adapter and their sources in RPent and CaP-X.",
+    "bbox": [
+     70.2,
+     77.4,
+     525.1,
+     185.5
+    ],
+    "capBox": [
+     118.2,
+     190.3,
+     476.8,
+     200.4
+    ],
+    "id": "p13-Table5"
+   }
+  ]
+ },
+ "sizes": {
+  "2": [
+   595.28,
+   841.89
+  ],
+  "4": [
+   595.28,
+   841.89
+  ],
+  "7": [
+   595.28,
+   841.89
+  ],
+  "8": [
+   595.28,
+   841.89
+  ],
+  "13": [
+   595.28,
+   841.89
+  ]
+ }
+}

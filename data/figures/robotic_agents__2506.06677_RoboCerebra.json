@@ -1,0 +1,534 @@
+{
+ "pages": {
+  "1": [
+   {
+    "kind": "figure",
+    "label": "Figure 1",
+    "caption": "Figure 1: We shift the focus of robotic imitation learning from fast, reactive System 1 behavior to slow, deliberative System 2 reasoning. To support this, we introduce RoboCerebra, a benchmark centered on long-horizon tasks composed of extended subtask sequences. (a) A top-down data generation pipeline uses an LLM to produce high-level task instructions and decompose them into subtasks. Human operators execute these in simulation to collect trajectories, with multi-stage verification ensuring quality and semantic consistency. (b) A dataset example showing a long, fine- grained subtask sequence under dynamically changing visual conditions. (c) RoboCerebra features significantly longer trajectories, approximately 6× those in existing robotic manipulation benchmarks.",
+    "bbox": [
+     104.0,
+     252.7,
+     508.0,
+     430.0
+    ],
+    "capBox": [
+     107.8,
+     423.0,
+     505.6,
+     509.4
+    ],
+    "id": "p1-Figure1"
+   }
+  ],
+  "2": [
+   {
+    "kind": "table",
+    "label": "Table 1",
+    "caption": "Table 1: Comparison of Benchmarks. Our RoboCerebra benchmark is designed to evaluate System 2 capabilities in robotic manipulation. It is designed to generate long-horizon tasks with large language models (LLMs), enriched with human-collected trajectories.Our benchmark also includes fine-grained decomposed substeps, dynamic scene variations, and time-segment annotations, all of which are critical factors in long-horizon tasks yet currently missing in existing benchmarks.",
+    "bbox": [
+     104.0,
+     135.8,
+     506.4,
+     224.9
+    ],
+    "capBox": [
+     107.6,
+     78.9,
+     504.0,
+     132.7
+    ],
+    "id": "p2-Table1"
+   }
+  ],
+  "4": [
+   {
+    "kind": "figure",
+    "label": "Figure 2",
+    "caption": "Figure 2: Task generation pipeline in RoboCerebra. (a) Objects are randomly sampled from Libero’s item library and converted into structured representations based on their categories and attributes. (b) The structured data is fed into an LLM to generate high-level task descriptions, which are hierarchically decomposed into low-level substeps. (c) The resulting task plan is parsed into executable simulator code via rule-based transformations. The generated scene is then validated through a closed-loop process involving symbolic checks and vision-language consistency via VLMs.",
+    "bbox": [
+     104.0,
+     68.0,
+     508.0,
+     295.4
+    ],
+    "capBox": [
+     108.0,
+     292.6,
+     504.0,
+     357.3
+    ],
+    "id": "p4-Figure2"
+   }
+  ],
+  "5": [
+   {
+    "kind": "figure",
+    "label": "Figure 3",
+    "caption": "Figure 3: The statistical analysis of our RoboCerebra dataset. . (a) Distribution of minimum steps per task, highlighting its long-horizon nature. (b) Frequency of action categories, with dominant primitives (place, pick, pour) and rare fine-grained actions. (c) Number of action categories per task, showing high compositional diversity—over 10% of tasks involve five or more action types.",
+    "bbox": [
+     104.0,
+     68.0,
+     508.0,
+     194.8
+    ],
+    "capBox": [
+     108.0,
+     197.4,
+     505.2,
+     240.1
+    ],
+    "id": "p5-Figure3"
+   }
+  ],
+  "7": [
+   {
+    "kind": "figure",
+    "label": "Figure 4",
+    "caption": "Figure 4: Overview of our HPE framework. Left: VLA model training uses paired images and single-step instructions to optimize a visual token policy. VLM training uses execution videos with success-labeled instructions for temporal grounding. Right: During execution, the VLM processes low-frequency observations to update low-level plans stored in memory bank, while the VLA consumes high-frequency observations to execute fine-grained actions based on the detailed plan.",
+    "bbox": [
+     104.0,
+     68.0,
+     508.0,
+     165.6
+    ],
+    "capBox": [
+     108.0,
+     168.4,
+     504.4,
+     222.3
+    ],
+    "id": "p7-Figure4"
+   }
+  ],
+  "8": [
+   {
+    "kind": "table",
+    "label": "Table 3",
+    "caption": "Table 3: Performance comparison across six sub-tasks. * indicates models fine-tuned on our data. Average success rates (%) are reported over 10 rollouts for each method on Random Disturbance (Ran.), Observation Mismatching (Obs.), Memory Exploration (Exp.), Memory Execution (Exe.), Mix, and Ideal tasks.",
+    "bbox": [
+     104.0,
+     125.0,
+     508.0,
+     210.3
+    ],
+    "capBox": [
+     107.6,
+     79.0,
+     505.7,
+     121.7
+    ],
+    "id": "p8-Table3"
+   }
+  ],
+  "9": [
+   {
+    "kind": "table",
+    "label": "Table 5",
+    "caption": "Table 5: Evaluation of System 2 capabilities from multiple perspectives, including Average Planning Accuracy (AccP ), Observation Judgment (AccC), Success Rate (SR), Average Plan Length (Len) and Plan Efficiency (η).",
+    "bbox": [
+     166.4,
+     400.8,
+     445.6,
+     479.3
+    ],
+    "capBox": [
+     107.6,
+     366.8,
+     504.7,
+     398.5
+    ],
+    "id": "p9-Table5"
+   }
+  ],
+  "13": [
+   {
+    "kind": "figure",
+    "label": "Figure 5",
+    "caption": "Figure 5: Example from RoboCerebra for different tasks.",
+    "bbox": [
+     104.0,
+     126.2,
+     508.0,
+     542.9
+    ],
+    "capBox": [
+     186.8,
+     540.2,
+     425.2,
+     550.3
+    ],
+    "id": "p13-Figure5"
+   }
+  ],
+  "14": [
+   {
+    "kind": "table",
+    "label": "Table 6",
+    "caption": "Table 6: Performance comparison of VLMs under OpenVLA and π0-fast. Results show that the current VLM maintains comparable performance across both settings, indicating that its System 2 capability is independent of the specific VLA architecture.",
+    "bbox": [
+     133.6,
+     188.6,
+     478.4,
+     356.8
+    ],
+    "capBox": [
+     107.7,
+     154.4,
+     504.0,
+     186.4
+    ],
+    "id": "p14-Table6"
+   },
+   {
+    "kind": "table",
+    "label": "Table 7",
+    "caption": "Table 7: Comparison of specialized embodied VLMs with general-purpose models. Specialized VLMs show stronger performance on Embodied-QA benchmarks and complex scenarios (Exp. and Mix), though their abilities have not fully generalized to Embodied Planning.",
+    "bbox": [
+     137.2,
+     556.2,
+     474.8,
+     654.6
+    ],
+    "capBox": [
+     107.6,
+     522.1,
+     504.0,
+     553.9
+    ],
+    "id": "p14-Table7"
+   }
+  ],
+  "15": [
+   {
+    "kind": "table",
+    "label": "Table 8",
+    "caption": "Table 8: Evaluation of different VLMs under the Hierarchical Framework, including Memory Exploration Success Rate (SRExp.), Exploration-only Success Rate (SRExp.−only), Exploration Efficiency (ηExp.), Memory Execution Success Rate (SRExe.), and Decision Accuracy (AccDec.).",
+    "bbox": [
+     144.7,
+     222.6,
+     467.3,
+     271.2
+    ],
+    "capBox": [
+     107.7,
+     188.4,
+     504.3,
+     221.0
+    ],
+    "id": "p15-Table8"
+   }
+  ],
+  "16": [
+   {
+    "kind": "figure",
+    "label": "Figure 6",
+    "caption": "Figure 6: Task and Steps Generation Prompt.",
+    "bbox": [
+     104.0,
+     337.2,
+     508.0,
+     695.5
+    ],
+    "capBox": [
+     210.4,
+     692.8,
+     401.6,
+     702.9
+    ],
+    "id": "p16-Figure6"
+   }
+  ],
+  "17": [
+   {
+    "kind": "figure",
+    "label": "Figure 7",
+    "caption": "Figure 7: Task and Steps Verification Prompt.",
+    "bbox": [
+     104.0,
+     68.0,
+     508.0,
+     274.2
+    ],
+    "capBox": [
+     209.7,
+     271.6,
+     402.3,
+     281.6
+    ],
+    "id": "p17-Figure7"
+   },
+   {
+    "kind": "figure",
+    "label": "Figure 8",
+    "caption": "Figure 8: Primitive Actions Generation Prompt.",
+    "bbox": [
+     104.0,
+     289.7,
+     508.0,
+     480.4
+    ],
+    "capBox": [
+     205.2,
+     477.7,
+     406.8,
+     487.7
+    ],
+    "id": "p17-Figure8"
+   }
+  ],
+  "18": [
+   {
+    "kind": "figure",
+    "label": "Figure 9",
+    "caption": "Figure 9: Affordance Generation Prompt.",
+    "bbox": [
+     104.0,
+     68.0,
+     508.0,
+     319.9
+    ],
+    "capBox": [
+     218.3,
+     317.2,
+     393.7,
+     327.3
+    ],
+    "id": "p18-Figure9"
+   }
+  ],
+  "19": [
+   {
+    "kind": "figure",
+    "label": "Figure 10",
+    "caption": "Figure 10: Format Verification Prompt.",
+    "bbox": [
+     109.8,
+     71.2,
+     502.2,
+     506.9
+    ],
+    "capBox": [
+     223.3,
+     507.5,
+     388.7,
+     517.5
+    ],
+    "id": "p19-Figure10"
+   }
+  ],
+  "21": [
+   {
+    "kind": "figure",
+    "label": "Figure 12",
+    "caption": "Figure 12: Memory Related Goal Generation Prompt.",
+    "bbox": [
+     104.0,
+     137.5,
+     508.0,
+     648.1
+    ],
+    "capBox": [
+     192.5,
+     645.2,
+     419.5,
+     655.3
+    ],
+    "id": "p21-Figure12"
+   }
+  ],
+  "22": [
+   {
+    "kind": "figure",
+    "label": "Figure 13",
+    "caption": "Figure 13: Plan & Memory Updating Prompt.",
+    "bbox": [
+     104.0,
+     116.7,
+     508.0,
+     338.0
+    ],
+    "capBox": [
+     209.4,
+     335.3,
+     402.6,
+     345.4
+    ],
+    "id": "p22-Figure13"
+   },
+   {
+    "kind": "figure",
+    "label": "Figure 14",
+    "caption": "Figure 14: Comparison of Planning Quality.",
+    "bbox": [
+     104.0,
+     442.0,
+     508.0,
+     668.7
+    ],
+    "capBox": [
+     213.6,
+     666.0,
+     398.4,
+     676.1
+    ],
+    "id": "p22-Figure14"
+   }
+  ],
+  "23": [
+   {
+    "kind": "figure",
+    "label": "Figure 15",
+    "caption": "Figure 15: Comparison of Planning Quality.",
+    "bbox": [
+     104.0,
+     90.5,
+     508.0,
+     437.8
+    ],
+    "capBox": [
+     213.6,
+     434.9,
+     398.4,
+     444.9
+    ],
+    "id": "p23-Figure15"
+   },
+   {
+    "kind": "figure",
+    "label": "Figure 16",
+    "caption": "Figure 16: Comparison of Sub Plan Quality",
+    "bbox": [
+     104.0,
+     489.0,
+     508.0,
+     695.0
+    ],
+    "capBox": [
+     214.4,
+     692.3,
+     397.6,
+     702.4
+    ],
+    "id": "p23-Figure16"
+   }
+  ],
+  "24": [
+   {
+    "kind": "figure",
+    "label": "Figure 17",
+    "caption": "Figure 17: Comparison of Task Completion Update Capabilities in Memory Exploration Task.",
+    "bbox": [
+     104.0,
+     183.8,
+     508.0,
+     601.7
+    ],
+    "capBox": [
+     108.0,
+     599.0,
+     504.0,
+     609.0
+    ],
+    "id": "p24-Figure17"
+   }
+  ],
+  "25": [
+   {
+    "kind": "figure",
+    "label": "Figure 18",
+    "caption": "Figure 18: Comparison of Task Completion Update Capabilities in Memory Execution Task.",
+    "bbox": [
+     104.0,
+     242.9,
+     507.9,
+     542.7
+    ],
+    "capBox": [
+     111.2,
+     539.8,
+     500.8,
+     549.9
+    ],
+    "id": "p25-Figure18"
+   }
+  ]
+ },
+ "sizes": {
+  "1": [
+   612.0,
+   792.0
+  ],
+  "2": [
+   612.0,
+   792.0
+  ],
+  "4": [
+   612.0,
+   792.0
+  ],
+  "5": [
+   612.0,
+   792.0
+  ],
+  "7": [
+   612.0,
+   792.0
+  ],
+  "8": [
+   612.0,
+   792.0
+  ],
+  "9": [
+   612.0,
+   792.0
+  ],
+  "13": [
+   612.0,
+   792.0
+  ],
+  "14": [
+   612.0,
+   792.0
+  ],
+  "15": [
+   612.0,
+   792.0
+  ],
+  "16": [
+   612.0,
+   792.0
+  ],
+  "17": [
+   612.0,
+   792.0
+  ],
+  "18": [
+   612.0,
+   792.0
+  ],
+  "19": [
+   612.0,
+   792.0
+  ],
+  "21": [
+   612.0,
+   792.0
+  ],
+  "22": [
+   612.0,
+   792.0
+  ],
+  "23": [
+   612.0,
+   792.0
+  ],
+  "24": [
+   612.0,
+   792.0
+  ],
+  "25": [
+   612.0,
+   792.0
+  ]
+ }
+}

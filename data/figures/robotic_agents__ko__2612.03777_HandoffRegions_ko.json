@@ -1,0 +1,282 @@
+{
+ "pages": {
+  "1": [
+   {
+    "kind": "figure",
+    "label": "Figure 1",
+    "caption": "Figure 1. Frozen VLA는어디서넘겨받아야하는가? (1) 도달가능한handoff position이라도grasp outcome은서로다를수 있다. (2) Capability-region hypothesis는task와execution context를조건으로하는state를안정적인execution과연결한다. (3) 적절한endpoint를선택하면유리한state에서motion control이VLA에control을넘길수있다. Region, 시간에따른 변화, success curve는개념을보여주기위한그림이다.",
+    "bbox": [
+     71.6,
+     142.4,
+     540.4,
+     691.4
+    ],
+    "capBox": [
+     81.6,
+     694.5,
+     530.4,
+     736.6
+    ],
+    "id": "p1-Figure1"
+   }
+  ],
+  "5": [
+   {
+    "kind": "figure",
+    "label": "Figure 2",
+    "caption": "Figure 2. (a) alphabet soup와(b) ketchup에서handoff position과height에따른grasp capability. 점은policy seed 4개에대한 success를나타낸다. 좌표의단위는cm이다. 음영과점선등고선은exploratory fit을나타내고, 회색영역은sampled support 바깥이다.",
+    "bbox": [
+     106.2,
+     46.4,
+     505.8,
+     441.4
+    ],
+    "capBox": [
+     75.6,
+     458.8,
+     536.4,
+     489.9
+    ],
+    "id": "p5-Figure2"
+   }
+  ],
+  "6": [
+   {
+    "kind": "table",
+    "label": "Table 1",
+    "caption": "Table 1. Stage별success rate(%). Policy–method pair마다500번실행했다. Cap., Hist. best, Top20 random은각각capability- guided selection, historical-best selection, top-20% random selection을뜻한다. 대괄호안은pure VLA 대비변화량(%p)이다. 굵은글씨는각metric에서같은policy 안의최댓값을나타내며, 동률도포함한다. 줄표는해당사항이없는stage를뜻한다.",
+    "bbox": [
+     71.6,
+     346.9,
+     540.4,
+     475.5
+    ],
+    "capBox": [
+     75.6,
+     312.2,
+     536.4,
+     343.3
+    ],
+    "id": "p6-Table1"
+   },
+   {
+    "kind": "figure",
+    "label": "Figure 3",
+    "caption": "Figure 3. Capability-guided handoff framework. (a) Verified-arrival rollout에서candidate description과grasp outcome을얻는 다. (b) Candidate-conditioned scorer는empirical success rate로부터classification과within-scene ranking을통해학습한다. (c) Controller는점수가가장높은pose로접근하고, 도착을확인한뒤frozen VLA에control을넘긴다.",
+    "bbox": [
+     71.6,
+     46.4,
+     540.3,
+     267.1
+    ],
+    "capBox": [
+     75.6,
+     269.2,
+     536.4,
+     300.3
+    ],
+    "id": "p6-Figure3"
+   }
+  ],
+  "7": [
+   {
+    "kind": "figure",
+    "label": "Figure 4",
+    "caption": "Figure 4. Frozen π0.5 에서model이선택한handoff의성공사례: (a) ketchup, (b) tomato sauce. 시간은verified handoff를 기준으로한값이다. 빨간테두리는VLA가제어하는grasping과placement를나타낸다. Motion-controller transport는 생략했다.",
+    "bbox": [
+     63.2,
+     0.0,
+     548.8,
+     296.4
+    ],
+    "capBox": [
+     75.6,
+     292.1,
+     536.4,
+     323.3
+    ],
+    "id": "p7-Figure4"
+   }
+  ],
+  "9": [
+   {
+    "kind": "table",
+    "label": "Table 2",
+    "caption": "Table 2. All candidate에대한scene별상위–하위구간의grasp success 차이(%p). 각구간은position 10개를포함하며, matched seed 4개로평가했다. S1–S8은각task 안의scene을나타낸다. H/T/L은각각차이가양수, 0, 음수인scene의 수이다.",
+    "bbox": [
+     71.6,
+     85.3,
+     540.4,
+     230.7
+    ],
+    "capBox": [
+     75.6,
+     50.5,
+     536.4,
+     81.6
+    ],
+    "id": "p9-Table2"
+   },
+   {
+    "kind": "table",
+    "label": "Table 3",
+    "caption": "Table 3. Scorer와frozen π0.5 를고정한handoff-selection ablation. 비율(%)은strategy마다100회의execution으로구했다. Highest-score 결과는main evaluation에서미리지정한subset을재사용했다.",
+    "bbox": [
+     71.6,
+     586.4,
+     540.4,
+     648.2
+    ],
+    "capBox": [
+     75.6,
+     562.5,
+     536.4,
+     582.7
+    ],
+    "id": "p9-Table3"
+   }
+  ],
+  "10": [
+   {
+    "kind": "table",
+    "label": "Table 4",
+    "caption": "Table 4. Frozen π0.5 를사용한training-objective ablation. 모든비율은백분율이다. Full-task evaluation의횟수는괄호안에 표시했다. 굵은글씨는각metric에서가장높은값을나타낸다.",
+    "bbox": [
+     71.6,
+     204.1,
+     540.4,
+     325.4
+    ],
+    "capBox": [
+     75.6,
+     180.1,
+     536.4,
+     200.4
+    ],
+    "id": "p10-Table4"
+   }
+  ],
+  "13": [
+   {
+    "kind": "figure",
+    "label": "Figure S1",
+    "caption": "Figure S1. R1 Lite에서LoRA-adapted π0.5 로수행한model-selected cube-to-basket execution. 시간은verified handoff를기 준으로한값이다. 빨간테두리는VLA가제어하는grasping과placement를나타낸다.",
+    "bbox": [
+     71.6,
+     186.2,
+     540.4,
+     294.6
+    ],
+    "capBox": [
+     75.6,
+     296.4,
+     536.4,
+     316.4
+    ],
+    "id": "p13-FigureS1"
+   }
+  ],
+  "14": [
+   {
+    "kind": "table",
+    "label": "Table S1",
+    "caption": "Table S1. LoRA-adapted π0.5 를고정했을때의cube-to-basket success. 각method는같은조건에서수행해최종결과에 포함한trial 20회를사용한다. Baseline은success가가장높은training region 안에서sampling한다.",
+    "bbox": [
+     199.8,
+     274.9,
+     412.2,
+     327.7
+    ],
+    "capBox": [
+     75.6,
+     251.3,
+     536.4,
+     271.3
+    ],
+    "id": "p14-TableS1"
+   }
+  ],
+  "15": [
+   {
+    "kind": "table",
+    "label": "Table S2",
+    "caption": "Table S2. Development epoch과full-data refit 길이. 세값은차례로seed 20261110, 20261111, 20261112의결과이다. 선택된 epoch의median이refit 길이를정한다.",
+    "bbox": [
+     187.8,
+     586.4,
+     424.2,
+     647.2
+    ],
+    "capBox": [
+     75.6,
+     562.9,
+     536.4,
+     582.8
+    ],
+    "id": "p15-TableS2"
+   }
+  ],
+  "17": [
+   {
+    "kind": "table",
+    "label": "Table S3",
+    "caption": "Table S3. 80-scene evaluation의initial-state index. Task마다저장된state가8개씩있다. Task ID는0부터시작한다. Index를 정렬해놓은순서는execution 순서를나타내지않는다.",
+    "bbox": [
+     230.1,
+     73.8,
+     381.9,
+     208.3
+    ],
+    "capBox": [
+     75.6,
+     50.3,
+     536.4,
+     70.2
+    ],
+    "id": "p17-TableS3"
+   }
+  ]
+ },
+ "sizes": {
+  "1": [
+   612.0,
+   792.0
+  ],
+  "5": [
+   612.0,
+   792.0
+  ],
+  "6": [
+   612.0,
+   792.0
+  ],
+  "7": [
+   612.0,
+   792.0
+  ],
+  "9": [
+   612.0,
+   792.0
+  ],
+  "10": [
+   612.0,
+   792.0
+  ],
+  "13": [
+   612.0,
+   792.0
+  ],
+  "14": [
+   612.0,
+   792.0
+  ],
+  "15": [
+   612.0,
+   792.0
+  ],
+  "17": [
+   612.0,
+   792.0
+  ]
+ }
+}

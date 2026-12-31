@@ -1,0 +1,906 @@
+{
+ "pages": {
+  "2": [
+   {
+    "kind": "figure",
+    "label": "Figure 1",
+    "caption": "Figure 1: ASPIRE system overview. coordinator는task마다actor agent(coding agent)를 하나씩생성해여러task에걸친learning을병렬로진행한다. 각actor는robot execution engine과 함께iterative debugging을하며robot program을다듬고검증한다. 이engine은failure attribution 과repair를위한per-primitive multimodal trace를드러낸다. Evolutionary search는다양한 candidate program(π0, . . . , πk)을sampling해각각engine에보낸다. 그리고살아남은program과 남은failure trace를condition으로다음generation(π′ 0, . . . , π′ k)을만든다. coordinator는검증된 repair를공유skill library에기록한다. 이후의actor는이를in-context guidance로가져다쓴다. Simulation에서찾아낸skill은real-robot programming을위한cross-embodiment guidance로도 바꿔쓸수있다.",
+    "bbox": [
+     58.4,
+     61.6,
+     539.4,
+     376.2
+    ],
+    "capBox": [
+     62.4,
+     382.7,
+     530.4,
+     502.3
+    ],
+    "id": "p2-Figure1"
+   }
+  ],
+  "4": [
+   {
+    "kind": "figure",
+    "label": "Figure 2",
+    "caption": "Figure 2: Robot execution engine. BEHAVIOR-1K의navigate-and-pick-up-radio task 에서수행한trace-guided debugging. (a) Ego-view keyframe과overlay를보면robot이radio의 위치는찾지만접근에는실패한다. (b) Primitive trace는failure의원인을반복되는 PLANNING_ERROR로좁힌다. Candidate navigation goal이table의collision-avoidance buffer 안에 들어간다. (c) Agent는multi-angle approach routine을넣어program을고친다. 그런다음도달 가능한쪽에서radio에대한perception을다시수행하고grasp를완료한다. 검증된repair는 reusable한Multi-Angle Approach skill로library에들어간다.",
+    "bbox": [
+     58.4,
+     61.6,
+     536.9,
+     343.9
+    ],
+    "capBox": [
+     62.4,
+     350.3,
+     519.5,
+     442.8
+    ],
+    "id": "p4-Figure2"
+   }
+  ],
+  "5": [
+   {
+    "kind": "figure",
+    "label": "Figure 3",
+    "caption": "Figure 3: Skill library. ASPIRE는검증을거친, agent가찾아낸repair knowledge를reusable in-context skill로저장한다. 사람이작성한fixed primitive 집합이아니다. 위: 대표entry는 localization disambiguation, motion-primitive construction, navigation recovery에대해학습한 skill을보여준다. 가운데: library는localization, navigation, motion primitive, object-level grasping, scene understanding, debugging workflow 등heterogeneous한category에걸쳐커진다. 아래: simulation에서찾아낸skill 중선별한것을real-robot programming의in-context guidance로 사용한다. 이는skill이embodiment를넘어transfer할수있다는evidence다. 추가skill 예시와 prompt는Appendix A에있다.",
+    "bbox": [
+     35.3,
+     134.8,
+     543.9,
+     593.5
+    ],
+    "capBox": [
+     62.4,
+     600.0,
+     532.5,
+     706.0
+    ],
+    "id": "p5-Figure3"
+   }
+  ],
+  "10": [
+   {
+    "kind": "table",
+    "label": "Table 1",
+    "caption": "Table 1: Real-robot cross-embodiment skill transfer. 각task에대해, ASPIRE의library 에서simulation에서찾아낸해당skill을retrieval로가져온경우와가져오지않은경우의real-robot debugging을비교한다. Token count는첫번째로성공하는real-robot program이나올때까지, success에도달하지못한run은debugging budget이소진될때까지측정한다. Success rate는 생성된program의evaluation trial 결과다.",
+    "bbox": [
+     69.8,
+     438.5,
+     521.8,
+     530.8
+    ],
+    "capBox": [
+     62.0,
+     362.0,
+     533.2,
+     427.4
+    ],
+    "id": "p10-Table1"
+   }
+  ],
+  "11": [
+   {
+    "kind": "figure",
+    "label": "Figure 6",
+    "caption": "Figure 6: Real robot에서Rubik’s Cube 풀기. (a) GPT-6 Astra는두gripper를위치시키고, cube 를잡고, layer 하나를돌리고, layer를정렬한뒤놓는다. (b) Context와skill이쌓이면서, 완료한 turn당time과token이episode를거치며줄어든다.",
+    "bbox": [
+     58.4,
+     61.6,
+     536.9,
+     241.7
+    ],
+    "capBox": [
+     62.4,
+     265.8,
+     532.9,
+     304.3
+    ],
+    "id": "p11-Figure6"
+   }
+  ],
+  "12": [
+   {
+    "kind": "table",
+    "label": "Table 2",
+    "caption": "Table 2: LIBERO-Pro Long에서의backward skill transfer. Rerun 전후의held-out Claude Opus 5 success. 각task는held-out seed가50개다. Rerun 대상task 5개는initial success가낮아서 선정했다. Task ID는perturbation(pos: position, task: task)과task index를나타낸다.",
+    "bbox": [
+     94.3,
+     524.9,
+     500.9,
+     626.4
+    ],
+    "capBox": [
+     62.0,
+     478.0,
+     531.9,
+     516.9
+    ],
+    "id": "p12-Table2"
+   },
+   {
+    "kind": "figure",
+    "label": "Figure 7",
+    "caption": "Figure 7: LIBERO-Pro에서의robot execution engine과evolutionary search ablation. (a), (b) Position perturbation과task perturbation에서의stacked bar. Robot execution engine과 evolutionary search가모두없는base system, engine을추가해얻는gain, evolutionary search로 얻는additional gain을나타낸다. (c) Evolutionary-search iteration에따른low-performing task의 average progress. Per-task 결과는Appendix E에있다.",
+    "bbox": [
+     58.4,
+     61.6,
+     536.9,
+     179.0
+    ],
+    "capBox": [
+     61.1,
+     203.1,
+     525.2,
+     268.7
+    ],
+    "id": "p12-Figure7"
+   }
+  ],
+  "13": [
+   {
+    "kind": "figure",
+    "label": "Figure 8",
+    "caption": "Figure 8: Model ablation: success 대cost. Position perturbation을적용한LIBERO-Pro Goal task 10개에서의held-out success와task당추정API cost(list price, log scale)를나타낸다. ASPIRE의iterative debugging을evolutionary search 없이, 처음에는빈skill library로사용했다. 색은model family를나타내고, 속이빈marker는open-weight인Kimi K3와Qwen 3.8 Max다. 녹색선은cost/success frontier로, 더싼어떤model도앞서지못하는model을이으며success와 task당cost를표기했다. Success 축은GPT-6 Luna(15%)를표시하기위해50% 아래에서끊었다. 모든값은Table 18에있으며, Claude Opus 5, Opus 5.5, GPT-6 Astra의per-task 결과는 Appendix E.6에있다.",
+    "bbox": [
+     58.4,
+     61.6,
+     536.9,
+     314.0
+    ],
+    "capBox": [
+     61.9,
+     320.2,
+     529.0,
+     426.4
+    ],
+    "id": "p13-Figure8"
+   }
+  ],
+  "14": [
+   {
+    "kind": "table",
+    "label": "Table 4",
+    "caption": "Table 4: Robosuite. 가장어려운task 3개에 대한held-out trial 100회의success(7개전체는 Appendix E.5).",
+    "bbox": [
+     333.4,
+     249.8,
+     525.4,
+     321.7
+    ],
+    "capBox": [
+     325.5,
+     216.6,
+     529.1,
+     250.7
+    ],
+    "id": "p14-Table4"
+   }
+  ],
+  "15": [
+   {
+    "kind": "figure",
+    "label": "Figure 10",
+    "caption": "Figure 10: Case study: solver 다섯, task 둘. 각row는episode 하나를보여준다. 원본LIBERO dataset의human teleoperation demonstration과, 각model이작성한ASPIRE program의held-out evaluation episode 하나씩이다. Frame은왼쪽에서오른쪽으로시간순서이며, 보여주는step이 표시되어있다. Percentage는seed 50개에대한held-out success다(Table 26). Demonstration은 모두성공한다. 녹색과빨간색테두리는해당episode의성공과실패를나타낸다. Plate demonstration은장애물이없는original layout을사용한다. 다른task 두개는Appendix F에있다.",
+    "bbox": [
+     58.4,
+     61.6,
+     537.0,
+     370.0
+    ],
+    "capBox": [
+     62.4,
+     376.1,
+     533.2,
+     455.3
+    ],
+    "id": "p15-Figure10"
+   }
+  ],
+  "22": [
+   {
+    "kind": "figure",
+    "label": "Figure 11",
+    "caption": "Figure 11: Debugging skill. Reusable debugging strategy를담은대표skill-library entry다. Failure signature, when-to-apply guard, 검증된repair sketch가포함된다.",
+    "bbox": [
+     70.1,
+     171.0,
+     525.2,
+     327.1
+    ],
+    "capBox": [
+     62.4,
+     333.3,
+     507.5,
+     358.1
+    ],
+    "id": "p22-Figure11"
+   },
+   {
+    "kind": "figure",
+    "label": "Figure 12",
+    "caption": "Figure 12: Localization skill. 모호한language와object reference를robust한perception 및 localization routine으로grounding하는대표entry다.",
+    "bbox": [
+     70.1,
+     380.9,
+     525.2,
+     536.5
+    ],
+    "capBox": [
+     62.4,
+     542.7,
+     507.6,
+     567.5
+    ],
+    "id": "p22-Figure12"
+   }
+  ],
+  "23": [
+   {
+    "kind": "figure",
+    "label": "Figure 13",
+    "caption": "Figure 13: Navigation skill. Motion-planning failure로부터의recovery와collision-aware approach pose 선택을다루는대표entry다.",
+    "bbox": [
+     58.4,
+     61.6,
+     536.9,
+     266.3
+    ],
+    "capBox": [
+     62.4,
+     272.6,
+     492.3,
+     297.4
+    ],
+    "id": "p23-Figure13"
+   },
+   {
+    "kind": "figure",
+    "label": "Figure 14",
+    "caption": "Figure 14: Strategic grasping skill. Task에맞는grasp point를고르고, object geometry와scene context에따라grasp strategy를조정하는대표entry다.",
+    "bbox": [
+     70.1,
+     320.2,
+     525.2,
+     490.4
+    ],
+    "capBox": [
+     62.4,
+     496.9,
+     532.9,
+     521.7
+    ],
+    "id": "p23-Figure14"
+   },
+   {
+    "kind": "figure",
+    "label": "Figure 15",
+    "caption": "Figure 15: Motion-primitive skill. Reusable low-level motion pattern, contact-rich alignment, execution-time recovery에대한대표entry다.",
+    "bbox": [
+     70.1,
+     544.5,
+     525.2,
+     700.4
+    ],
+    "capBox": [
+     62.4,
+     707.1,
+     523.7,
+     731.6
+    ],
+    "id": "p23-Figure15"
+   }
+  ],
+  "24": [
+   {
+    "kind": "figure",
+    "label": "Figure 16",
+    "caption": "Figure 16: Scene-reasoning skill. Spatial relation, support surface, occlusion, scene-level task constraint에대한reasoning을다루는대표entry다.",
+    "bbox": [
+     58.4,
+     61.6,
+     536.9,
+     237.0
+    ],
+    "capBox": [
+     62.4,
+     243.6,
+     520.7,
+     268.1
+    ],
+    "id": "p24-Figure16"
+   }
+  ],
+  "25": [
+   {
+    "kind": "table",
+    "label": "Table 5",
+    "caption": "Table 5: LIBERO-Pro의main result. Position (Pos) perturbation과task (Task) perturbation 을적용한LIBERO-Pro [Zhou et al., 2025]의Object, Goal, Spatial에서OpenVLA [Kim et al., 2024], π0 [Black et al., 2025], π0.5 [Physical Intelligence et al., 2025], CaP-Agent0 [Fu et al., 2026], ASPIRE (Opus 4.6)의success를나타낸다. 값은suite당10개task에대해macro-average한것이다. Overall column은세suite에대해macro-average한값이다. 모든ASPIRE 수치는seed 50개의 held-out evaluation(seed 1–50) 결과다. Per-task breakdown은Appendix E.1와E.2를참고한다.",
+    "bbox": [
+     104.4,
+     247.6,
+     490.8,
+     348.9
+    ],
+    "capBox": [
+     61.9,
+     160.1,
+     535.0,
+     239.3
+    ],
+    "id": "p25-Table5"
+   },
+   {
+    "kind": "table",
+    "label": "Table 6",
+    "caption": "Table 6: Robosuite의main result. Robosuite [Zhu et al., 2020] manipulation task 7개에서 CaP-Agent0 [Fu et al., 2026]와ASPIRE (Opus 4.6)의success를나타낸다(held-out evaluation trial 100회). Mean은7개task 전체의unweighted mean이다.",
+    "bbox": [
+     169.0,
+     417.3,
+     426.3,
+     540.7
+    ],
+    "capBox": [
+     62.0,
+     370.4,
+     515.7,
+     408.9
+    ],
+    "id": "p25-Table6"
+   },
+   {
+    "kind": "table",
+    "label": "Table 7",
+    "caption": "Table 7: BEHAVIOR-1K의main result. BEHAVIOR-1K [Li et al., 2024]의대표household task 두개, Soda Can pick-up과Radio pick-up에서의navigation (Nav) success와task (Task) success를따로보고한다. 모든수치는Opus 4.6을사용한seed 25개의held-out evaluation(seed 1–25) 결과다. ASPIRE는seed 26–35에서쌓은skill library를사용해interactive block-by-block generation을실행한다.",
+    "bbox": [
+     159.3,
+     636.2,
+     436.0,
+     704.6
+    ],
+    "capBox": [
+     61.8,
+     562.2,
+     518.8,
+     627.8
+    ],
+    "id": "p25-Table7"
+   }
+  ],
+  "26": [
+   {
+    "kind": "table",
+    "label": "Table 8",
+    "caption": "Table 8: LIBERO-Pro Long으로의zero-shot transfer. LIBERO-90에서쌓은ASPIRE skill library를LIBERO-Pro Long [Zhou et al., 2025]에서Opus 4.6으로평가한macro-averaged success 다.N 은library의seed가되는repair skill을제공한LIBERO-90 task의수다. Test time에는추가 debugging을하지않는다. Pos와Task는각각position perturbation과task perturbation을뜻하며, 각각task가10개다.",
+    "bbox": [
+     151.7,
+     215.6,
+     443.6,
+     340.3
+    ],
+    "capBox": [
+     62.0,
+     141.6,
+     533.9,
+     207.2
+    ],
+    "id": "p26-Table8"
+   },
+   {
+    "kind": "table",
+    "label": "Table 9",
+    "caption": "Table 9: LIBERO-Pro Long으로의per-task zero-shot transfer. Table 8와같되, task별, snapshot size N 별결과다(seed 1–50, n=50). Pos: position perturbation. Task: task perturbation.",
+    "bbox": [
+     137.4,
+     435.0,
+     457.9,
+     588.1
+    ],
+    "capBox": [
+     62.0,
+     388.2,
+     504.4,
+     426.7
+    ],
+    "id": "p26-Table9"
+   }
+  ],
+  "28": [
+   {
+    "kind": "figure",
+    "label": "Figure 17",
+    "caption": "Figure 17: Agentic workflow의system design. Coding agent는observe–reason–act–verify loop 를실행한다. Observation tool을호출해four-view image나target object pose estimate를얻을수 있다. CaP tool은end-effector control 같은action primitive를제공한다.",
+    "bbox": [
+     105.4,
+     275.6,
+     489.6,
+     441.5
+    ],
+    "capBox": [
+     62.4,
+     447.7,
+     532.9,
+     486.2
+    ],
+    "id": "p28-Figure17"
+   }
+  ],
+  "29": [
+   {
+    "kind": "figure",
+    "label": "Figure 18",
+    "caption": "Figure 18: System-2의real robot 실험. Bi-manual YAM platform에서의real robot task 예시다. 이task들에는pick-and-place, handover, re-orientation, fine-grained adjustment를포함한atomic manipulation skill이필요하다.",
+    "bbox": [
+     105.4,
+     260.0,
+     489.9,
+     531.3
+    ],
+    "capBox": [
+     62.4,
+     537.5,
+     529.7,
+     576.0
+    ],
+    "id": "p29-Figure18"
+   }
+  ],
+  "30": [
+   {
+    "kind": "table",
+    "label": "Table 10",
+    "caption": "Table 10: Position perturbation을적용한LIBERO-Pro의per-task ablation, Opus 4.6. Seed 1–50에서의success다(n=50). w/o Engine & Evo: robot execution engine과evolutionary search가없는ASPIRE, 즉example program 15개를준zero-shot Claude Opus 4.6. w/o Evo: evolutionary search가없는ASPIRE, 즉robot execution engine과skill library로repair한 program. Evo. search: raw evolutionary search 결과(best validated candidate). 해당task에 evolutionary search를실행하지않았으면“–”다. ASPIRE: repair한program과evolutionary search 중task별winner. Held-out validation set(seed 66–80)에서선택한다.",
+    "bbox": [
+     133.8,
+     242.7,
+     461.4,
+     646.1
+    ],
+    "capBox": [
+     62.0,
+     141.6,
+     525.6,
+     234.3
+    ],
+    "id": "p30-Table10"
+   }
+  ],
+  "31": [
+   {
+    "kind": "table",
+    "label": "Table 11",
+    "caption": "Table 11: Task perturbation을적용한LIBERO-Pro의per-task ablation, Opus 4.6. Table 10와같되, task perturbation에대한결과다.",
+    "bbox": [
+     133.8,
+     148.5,
+     461.4,
+     551.9
+    ],
+    "capBox": [
+     62.0,
+     115.2,
+     489.5,
+     140.2
+    ],
+    "id": "p31-Table11"
+   },
+   {
+    "kind": "table",
+    "label": "Table 12",
+    "caption": "Table 12: Evolutionary search의progress. 선정한LIBERO-Pro task에서iteration별best candidate의held-out success(seed 1–50)다. Opus 4.6. 빈cell은search가일찍종료되었음을뜻한다.",
+    "bbox": [
+     126.1,
+     633.1,
+     469.2,
+     737.6
+    ],
+    "capBox": [
+     62.0,
+     599.8,
+     532.9,
+     624.8
+    ],
+    "id": "p31-Table12"
+   }
+  ],
+  "32": [
+   {
+    "kind": "table",
+    "label": "Table 13",
+    "caption": "Table 13: LIBERO-Pro Object의per-task model ablation. Evolutionary search(evo)를 사용한경우(w/)와사용하지않은경우(w/o)의held-out seed 50개에대한success다. Task label은 policy가받는instruction을줄인것이다(task perturbation에서는perturbed instruction). Object task는지정된item을집어basket에넣는다. Evolutionary search 대상으로선정하지않은task는 w/ evo column에w/o evo 값을그대로둔다. Bold는evolutionary search로held-out 결과가바뀐 task를표시한다.",
+    "bbox": [
+     121.4,
+     202.7,
+     473.8,
+     528.2
+    ],
+    "capBox": [
+     62.0,
+     115.2,
+     529.5,
+     194.4
+    ],
+    "id": "p32-Table13"
+   }
+  ],
+  "33": [
+   {
+    "kind": "table",
+    "label": "Table 14",
+    "caption": "Table 14: LIBERO-Pro Goal의per-task model ablation. Table 13와같되, LIBERO-Pro Goal에대한결과다.",
+    "bbox": [
+     105.6,
+     118.5,
+     489.6,
+     444.0
+    ],
+    "capBox": [
+     62.0,
+     85.2,
+     509.9,
+     110.2
+    ],
+    "id": "p33-Table14"
+   }
+  ],
+  "34": [
+   {
+    "kind": "table",
+    "label": "Table 15",
+    "caption": "Table 15: LIBERO-Pro Spatial에서의per-task model ablation. Table 13와같은형식이며, LIBERO-Pro Spatial에대한결과다. Spatial task는명시된location에있는black bowl을집어 plate 위에놓는다.",
+    "bbox": [
+     107.1,
+     132.1,
+     488.2,
+     457.6
+    ],
+    "capBox": [
+     62.0,
+     85.2,
+     519.1,
+     123.7
+    ],
+    "id": "p34-Table15"
+   }
+  ],
+  "35": [
+   {
+    "kind": "table",
+    "label": "Table 16",
+    "caption": "Table 16: LIBERO-Pro Long에서의per-task model ablation. Table 13와같은형식이며, LIBERO-Pro Long에대한결과다.",
+    "bbox": [
+     99.5,
+     118.5,
+     495.8,
+     444.0
+    ],
+    "capBox": [
+     62.0,
+     85.2,
+     508.2,
+     110.2
+    ],
+    "id": "p35-Table16"
+   },
+   {
+    "kind": "table",
+    "label": "Table 17",
+    "caption": "Table 17: Robosuite에서의model ablation. Robosuite task 7개전체의success이며, task당 held-out trial 100회기준이다. Table 4에는가장어려운task 3개를실었다.",
+    "bbox": [
+     76.5,
+     525.3,
+     518.8,
+     648.7
+    ],
+    "capBox": [
+     62.0,
+     492.0,
+     508.8,
+     516.9
+    ],
+    "id": "p35-Table17"
+   }
+  ],
+  "36": [
+   {
+    "kind": "table",
+    "label": "Table 18",
+    "caption": "Table 18: Figure 8에나온모든model의success와cost. Position perturbation을적용한 LIBERO-Pro Goal task 10개에서의held-out success다(각50개seed). ASPIRE의iterative debugging을evolutionary search 없이, 처음에는빈skill library로사용했다. Cost는list API price 로추정했고, agent time은task당평균시간이다.",
+    "bbox": [
+     66.4,
+     175.6,
+     528.9,
+     348.3
+    ],
+    "capBox": [
+     62.0,
+     115.2,
+     529.6,
+     167.3
+    ],
+    "id": "p36-Table18"
+   },
+   {
+    "kind": "table",
+    "label": "Table 19",
+    "caption": "Table 19: LIBERO-Pro Goal의position perturbation에서의per-task model ablation. Figure 8과같이, evolutionary search 없이iterative debugging한결과다. Stage 1 iterative debugging은seed 51–65에서수행했다. 아래에는seed 1–50에서의Stage 2 held-out evaluation을 보고한다. Claude Opus 4.6(max effort), Claude Opus 5, Claude Opus 5.5는1M-token context의 Claude Code로실행한다. GPT-6 Astra는258k-token context의Codex로실행한다. Skill library는 처음에비어있다.",
+    "bbox": [
+     105.3,
+     457.4,
+     490.0,
+     595.7
+    ],
+    "capBox": [
+     62.0,
+     369.9,
+     532.9,
+     449.0
+    ],
+    "id": "p36-Table19"
+   }
+  ],
+  "37": [
+   {
+    "kind": "table",
+    "label": "Table 20",
+    "caption": "Table 20: LIBERO-Pro Object, Goal, Spatial에서의token usage와cost. 60개task로 이루어진LIBERO-Pro run의token usage, 추정API cost, compute를나타낸다. Total token에는 모든input과output이포함된다. Evolutionary search는success가90% 미만인task에서실행했다. GPT-6 Astra(xhigh, Codex)는LIBERO-Pro Long으로이어지는run 가운데Object, Goal, Spatial phase에해당한다. 그coordinator는phase 경계에서나누었고, Codex의approval-reviewer call은 제외했다. Claude Opus 4.6(max effort)도마찬가지로LIBERO-Pro Long으로이어지는run의첫 번째phase다. 그coordinator는agent cost에따라배분했고, token count는Claude Code background call까지포함한정확한값이다. Claude Opus 4.6의cost는현재pipeline으로다시 실행한run에서가져왔다. Success rate는원래run의값을보고한다(Tables 10와11).",
+    "bbox": [
+     92.6,
+     243.3,
+     502.7,
+     468.4
+    ],
+    "capBox": [
+     62.0,
+     115.2,
+     531.1,
+     235.0
+    ],
+    "id": "p37-Table20"
+   },
+   {
+    "kind": "table",
+    "label": "Table 21",
+    "caption": "Table 21: LIBERO-Pro Object, Goal, Spatial에서의suite별success와cost. 60개task로 이루어진LIBERO-Pro run에서evolutionary search를쓰지않았을때의결과다. Suite와 perturbation별로held-out success(SR), list price 기준task당cost, task당actor time을나타낸다. Actor, verifier, rerun의usage는해당task에귀속한다. Coordinator의usage는각task의agent cost에비례해배분한다.",
+    "bbox": [
+     58.4,
+     563.9,
+     536.9,
+     734.6
+    ],
+    "capBox": [
+     62.0,
+     489.9,
+     527.4,
+     555.5
+    ],
+    "id": "p37-Table21"
+   }
+  ],
+  "38": [
+   {
+    "kind": "table",
+    "label": "Table 22",
+    "caption": "Table 22: LIBERO-Pro Long에서의token usage와cost. Table 20와같은형식이며, 20개task 로이루어진LIBERO-Pro Long run에대한결과다. Token usage는transcript에서도출했고, total token에는input과추정output이포함된다. Claude Opus 4.6의token count는정확한값이다. 네 run 모두각자의LIBERO-Pro phase에서만든skill library를사용했다.",
+    "bbox": [
+     82.8,
+     175.6,
+     512.5,
+     400.6
+    ],
+    "capBox": [
+     62.0,
+     115.2,
+     527.9,
+     167.3
+    ],
+    "id": "p38-Table22"
+   },
+   {
+    "kind": "table",
+    "label": "Table 23",
+    "caption": "Table 23: LIBERO-Pro Long에서의perturbation별success와cost. Table 21와같은형식이며, 20개task로이루어진LIBERO-Pro Long run에대한결과다. 네run 모두각자의LIBERO-Pro phase에서만든skill library를사용했다.",
+    "bbox": [
+     58.4,
+     469.1,
+     536.9,
+     551.2
+    ],
+    "capBox": [
+     62.0,
+     422.2,
+     532.2,
+     460.7
+    ],
+    "id": "p38-Table23"
+   }
+  ],
+  "39": [
+   {
+    "kind": "table",
+    "label": "Table 24",
+    "caption": "Table 24: LIBERO-Pro Long에서의iterative debugging. Claude Code에서Claude Opus 4.6 을사용하고evolutionary search 없이실행했을때의결과다. Position(Pos) perturbation과 task(Task) perturbation에서seed 1–50에대한Stage 2 held-out success를나타낸다. ZS: zero-shot 결과. ID: iterative debugging 이후의결과.",
+    "bbox": [
+     168.0,
+     175.6,
+     427.3,
+     328.7
+    ],
+    "capBox": [
+     62.0,
+     115.2,
+     533.2,
+     167.3
+    ],
+    "id": "p39-Table24"
+   },
+   {
+    "kind": "table",
+    "label": "Table 25",
+    "caption": "Table 25: LIBERO-Pro Goal의position perturbation에서의iterative debugging variance. Claude Code에서Claude Opus 4.6으로독립적인iterative debugging run을세번수행하고, seed 1–50에서의Stage 2 held-out success를나타낸다. 각run은이전에얻은knowledge를전혀넘겨받지 않고깨끗한skill library에서시작한다.",
+    "bbox": [
+     128.8,
+     450.5,
+     466.5,
+     603.6
+    ],
+    "capBox": [
+     61.8,
+     390.1,
+     532.9,
+     442.2
+    ],
+    "id": "p39-Table25"
+   }
+  ],
+  "40": [
+   {
+    "kind": "table",
+    "label": "Table 26",
+    "caption": "Table 26: Case study의success rate. Case study task에서model별로held-out seed 50개에대한 success이며, case study run에서얻은값이다(Appendix E의per-task table과는별개다). L90은 LIBERO-90을가리킨다. Goal, Spatial, Long은LIBERO-Pro suite를가리키며, Pos와Task는각각 position perturbation과task perturbation을뜻한다. Opus는Claude Opus, Astra는GPT-6 Astra 를가리킨다. Evo는evolutionary search를뜻하며, success rate가90% 미만인task에서실행했다.",
+    "bbox": [
+     103.1,
+     192.3,
+     492.2,
+     308.6
+    ],
+    "capBox": [
+     62.0,
+     118.3,
+     532.9,
+     183.9
+    ],
+    "id": "p40-Table26"
+   },
+   {
+    "kind": "figure",
+    "label": "Figure 19",
+    "caption": "Figure 19: Case study: task 두개추가. Layout은Figure 10와같다. Mug demonstration은 microwave가반대쪽에있는원본LIBERO-Long layout에서가져왔다.",
+    "bbox": [
+     58.4,
+     326.0,
+     537.0,
+     614.9
+    ],
+    "capBox": [
+     62.4,
+     621.1,
+     502.7,
+     646.0
+    ],
+    "id": "p40-Figure19"
+   }
+  ]
+ },
+ "sizes": {
+  "2": [
+   595.28,
+   841.89
+  ],
+  "4": [
+   595.28,
+   841.89
+  ],
+  "5": [
+   595.28,
+   841.89
+  ],
+  "10": [
+   595.28,
+   841.89
+  ],
+  "11": [
+   595.28,
+   841.89
+  ],
+  "12": [
+   595.28,
+   841.89
+  ],
+  "13": [
+   595.28,
+   841.89
+  ],
+  "14": [
+   595.28,
+   841.89
+  ],
+  "15": [
+   595.28,
+   841.89
+  ],
+  "22": [
+   595.28,
+   841.89
+  ],
+  "23": [
+   595.28,
+   841.89
+  ],
+  "24": [
+   595.28,
+   841.89
+  ],
+  "25": [
+   595.28,
+   841.89
+  ],
+  "26": [
+   595.28,
+   841.89
+  ],
+  "28": [
+   595.28,
+   841.89
+  ],
+  "29": [
+   595.28,
+   841.89
+  ],
+  "30": [
+   595.28,
+   841.89
+  ],
+  "31": [
+   595.28,
+   841.89
+  ],
+  "32": [
+   595.28,
+   841.89
+  ],
+  "33": [
+   595.28,
+   841.89
+  ],
+  "34": [
+   595.28,
+   841.89
+  ],
+  "35": [
+   595.28,
+   841.89
+  ],
+  "36": [
+   595.28,
+   841.89
+  ],
+  "37": [
+   595.28,
+   841.89
+  ],
+  "38": [
+   595.28,
+   841.89
+  ],
+  "39": [
+   595.28,
+   841.89
+  ],
+  "40": [
+   595.28,
+   841.89
+  ]
+ }
+}

@@ -1,0 +1,360 @@
+{
+ "pages": {
+  "1": [
+   {
+    "kind": "figure",
+    "label": "Figure 1",
+    "caption": "Figure 1. Show-Harness unlocks generalizable embodied manipulation with foundation VLMs across diverse tasks, scenes, and robot embodiments, enabling direct zero-shot deployment with frontier models and capable, efficient control via lightweight adaptation of compact open-source models.",
+    "bbox": [
+     69.5,
+     183.6,
+     541.5,
+     642.0
+    ],
+    "capBox": [
+     86.4,
+     646.2,
+     526.8,
+     681.3
+    ],
+    "id": "p1-Figure1"
+   }
+  ],
+  "2": [
+   {
+    "kind": "figure",
+    "label": "Figure 2",
+    "caption": "Figure 2. Show-Harness connects foundation VLMs to diverse robot embodiments through one semantic action interface, enabling zero-shot control with frontier models and lightweight adaptation of small open models.",
+    "bbox": [
+     82.4,
+     60.4,
+     529.6,
+     336.5
+    ],
+    "capBox": [
+     86.4,
+     332.3,
+     525.6,
+     354.9
+    ],
+    "id": "p2-Figure2"
+   }
+  ],
+  "5": [
+   {
+    "kind": "figure",
+    "label": "Figure 3",
+    "caption": "Figure 3. The Show-Harness architecture. A modular perceive–reason–act loop connects foundation VLMs to robot control through a shared semantic action interface.",
+    "bbox": [
+     82.4,
+     60.4,
+     529.6,
+     297.0
+    ],
+    "capBox": [
+     86.4,
+     302.0,
+     525.6,
+     324.5
+    ],
+    "id": "p5-Figure3"
+   }
+  ],
+  "7": [
+   {
+    "kind": "table",
+    "label": "Table 1",
+    "caption": "Table 1. Harness plugins organized along the perceive–reason–act loop.",
+    "bbox": [
+     82.4,
+     89.6,
+     529.6,
+     307.4
+    ],
+    "capBox": [
+     161.7,
+     76.8,
+     450.0,
+     86.8
+    ],
+    "id": "p7-Table1"
+   }
+  ],
+  "9": [
+   {
+    "kind": "figure",
+    "label": "Figure 4",
+    "caption": "Figure 4. The GUMI interface. GUMI is a GUI-based manipulation interface that enables humans and frontier agents to autonomously collect demonstrations through the same semantic controls.",
+    "bbox": [
+     64.1,
+     45.9,
+     529.6,
+     311.2
+    ],
+    "capBox": [
+     86.4,
+     315.4,
+     525.8,
+     337.9
+    ],
+    "id": "p9-Figure4"
+   },
+   {
+    "kind": "figure",
+    "label": "Figure 5",
+    "caption": "Figure 5. Real-robot rigs.",
+    "bbox": [
+     310.5,
+     420.8,
+     462.0,
+     532.5
+    ],
+    "capBox": [
+     337.4,
+     551.5,
+     441.5,
+     561.6
+    ],
+    "id": "p9-Figure5"
+   }
+  ],
+  "11": [
+   {
+    "kind": "table",
+    "label": "Table 2",
+    "caption": "Table 2. Performance across three levels of generalization on real robots. ZS and FT denote Show-Harness in zero-shot mode (Gemini-3.1 Pro with medium thinking effort) and fine-tuned mode (Qwen3.5-2B).",
+    "bbox": [
+     82.4,
+     102.1,
+     529.6,
+     149.9
+    ],
+    "capBox": [
+     86.1,
+     76.7,
+     525.6,
+     99.3
+    ],
+    "id": "p11-Table2"
+   }
+  ],
+  "12": [
+   {
+    "kind": "figure",
+    "label": "Figure 6",
+    "caption": "Figure 6. Capability analysis of Show-Harness across physical (§) and semantic ( ) adaptability.",
+    "bbox": [
+     82.4,
+     60.4,
+     529.6,
+     409.4
+    ],
+    "capBox": [
+     109.3,
+     413.5,
+     502.7,
+     423.5
+    ],
+    "id": "p12-Figure6"
+   }
+  ],
+  "13": [
+   {
+    "kind": "figure",
+    "label": "Figure 7",
+    "caption": "Figure 7. Effect of frontier VLM choice and thinking effort.",
+    "bbox": [
+     82.4,
+     461.1,
+     529.6,
+     610.2
+    ],
+    "capBox": [
+     185.6,
+     614.3,
+     426.4,
+     624.3
+    ],
+    "id": "p13-Figure7"
+   }
+  ],
+  "14": [
+   {
+    "kind": "figure",
+    "label": "Figure 8",
+    "caption": "Figure 8. (a) Effect of fine-tuned backbone scaling over the five Plate tasks; bubble area is proportional to parameter count. (b) Three Qwen3.5 capacities across fine-grained tasks.",
+    "bbox": [
+     46.4,
+     168.4,
+     558.4,
+     437.0
+    ],
+    "capBox": [
+     86.4,
+     441.1,
+     525.6,
+     463.7
+    ],
+    "id": "p14-Figure8"
+   }
+  ],
+  "15": [
+   {
+    "kind": "figure",
+    "label": "Figure 9",
+    "caption": "Figure 9. Plugin ablations on the real Franka arm using Gemini-3.1 Pro as a zero-shot agent.",
+    "bbox": [
+     82.4,
+     60.4,
+     529.6,
+     378.4
+    ],
+    "capBox": [
+     120.4,
+     382.5,
+     491.6,
+     392.6
+    ],
+    "id": "p15-Figure9"
+   }
+  ],
+  "16": [
+   {
+    "kind": "figure",
+    "label": "Figure 10",
+    "caption": "Figure 10. (a) Ablation on action-space representation. (b) Action mappings inferred under setting (D) over 20 episodes, where the model probes unknown symbols and infers their effects from observation changes.",
+    "bbox": [
+     82.4,
+     60.4,
+     529.6,
+     203.4
+    ],
+    "capBox": [
+     86.4,
+     207.6,
+     525.6,
+     230.2
+    ],
+    "id": "p16-Figure10"
+   }
+  ],
+  "17": [
+   {
+    "kind": "figure",
+    "label": "Figure 11",
+    "caption": "Figure 11. Qualitative real-world demonstrations of Show-Harness across diverse tasks and conditions.",
+    "bbox": [
+     82.4,
+     60.4,
+     529.6,
+     502.6
+    ],
+    "capBox": [
+     99.8,
+     512.0,
+     512.2,
+     522.1
+    ],
+    "id": "p17-Figure11"
+   }
+  ],
+  "25": [
+   {
+    "kind": "table",
+    "label": "Table 3",
+    "caption": "Table 3. Demonstration corpus collected through GUMI.",
+    "bbox": [
+     82.4,
+     209.1,
+     529.6,
+     345.4
+    ],
+    "capBox": [
+     191.3,
+     196.3,
+     420.4,
+     206.3
+    ],
+    "id": "p25-Table3"
+   }
+  ],
+  "26": [
+   {
+    "kind": "figure",
+    "label": "Figure 12",
+    "caption": "Figure 12. Qualitative comparison with 𝜋0.5. Show-Harness completes all three examples, while 𝜋0.5 exhibits manipulation failures (e.g., gripper–object collisions and unstable grasps) highlighted by the red boxes.",
+    "bbox": [
+     82.4,
+     60.4,
+     529.6,
+     284.2
+    ],
+    "capBox": [
+     86.4,
+     307.9,
+     525.6,
+     332.7
+    ],
+    "id": "p26-Figure12"
+   }
+  ]
+ },
+ "sizes": {
+  "1": [
+   612.0,
+   792.0
+  ],
+  "2": [
+   612.0,
+   792.0
+  ],
+  "5": [
+   612.0,
+   792.0
+  ],
+  "7": [
+   612.0,
+   792.0
+  ],
+  "9": [
+   612.0,
+   792.0
+  ],
+  "11": [
+   612.0,
+   792.0
+  ],
+  "12": [
+   612.0,
+   792.0
+  ],
+  "13": [
+   612.0,
+   792.0
+  ],
+  "14": [
+   612.0,
+   792.0
+  ],
+  "15": [
+   612.0,
+   792.0
+  ],
+  "16": [
+   612.0,
+   792.0
+  ],
+  "17": [
+   612.0,
+   792.0
+  ],
+  "25": [
+   612.0,
+   792.0
+  ],
+  "26": [
+   612.0,
+   792.0
+  ]
+ }
+}

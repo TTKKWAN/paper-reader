@@ -1,0 +1,480 @@
+{
+ "pages": {
+  "2": [
+   {
+    "kind": "figure",
+    "label": "Figure 1",
+    "caption": "Figure 1 EmbodiedSkills augments a frozen action policy through five stages: Observe, Propose, Predict, Select, and Execute. Three independently trained world action models predict consequences for the same candidate actions. Selection combines their scores, disagreement, and predicted-effect agreement before dispatching the selected action. Shared skill interfaces accommodate continuous action chunks and manipulation primitives. Robot images show a recorded MetaWorld basketball episode; latent features and candidate scores are schematic. The result panel summarizes complete-task success on MetaWorld MT50 and CLIPort; their intervention protocols are detailed in Section 5.1.",
+    "bbox": [
+     66.9,
+     59.8,
+     545.1,
+     332.3
+    ],
+    "capBox": [
+     70.9,
+     340.4,
+     543.0,
+     417.1
+    ],
+    "id": "p2-Figure1"
+   }
+  ],
+  "5": [
+   {
+    "kind": "figure",
+    "label": "Figure 2",
+    "caption": "Figure2 EmbodiedSkills architecture. (a) Five stages organize observation, encoding, candidate-generation, prediction, evaluation, comparison, and execution skills in a shared feedback loop. Table 1 defines their roles and outputs. (b) Each world action model predicts candidate-conditioned latent changes and evaluates the resulting consequences. (c) Selection combines ensemble scores with a learned comparison of predicted effects relative to the direct proposal. (d) Matched-state branches supervise the world action models, which are then frozen to train the comparison head. Future observations and branch outcomes provide training supervision only. Images show recorded MetaWorld observations and CLIPort candidate branches; the small ranking plot is schematic.",
+    "bbox": [
+     66.9,
+     59.8,
+     545.1,
+     347.7
+    ],
+    "capBox": [
+     70.9,
+     353.2,
+     542.4,
+     429.0
+    ],
+    "id": "p5-Figure2"
+   }
+  ],
+  "6": [
+   {
+    "kind": "table",
+    "label": "Table 1",
+    "caption": "Table1 Stage-specific skills in EmbodiedSkills. Stages define information flow; skills perform the constituent operations. The three WAMs instantiate the same prediction and evaluation skills with independent weights. Candidate identities are preserved through prediction, selection, and execution.",
+    "bbox": [
+     66.9,
+     60.2,
+     545.1,
+     232.8
+    ],
+    "capBox": [
+     70.5,
+     238.7,
+     542.9,
+     270.7
+    ],
+    "id": "p6-Table1"
+   }
+  ],
+  "10": [
+   {
+    "kind": "table",
+    "label": "Table 2",
+    "caption": "Table 2 Complete-task success with each frozen action backend. MT50 uses repeated selection; CLIPort uses one initial intervention; CALVIN makes one intervention within a five-task chain and reports completion of all five tasks. The CALVIN chain protocol and additional metrics appear in Section 5.4.",
+    "bbox": [
+     66.9,
+     435.2,
+     545.1,
+     501.7
+    ],
+    "capBox": [
+     70.5,
+     507.7,
+     542.9,
+     539.6
+    ],
+    "id": "p10-Table2"
+   }
+  ],
+  "11": [
+   {
+    "kind": "figure",
+    "label": "Figure 3",
+    "caption": "Figure 3 Performance and predictive-learning ablations on MT50 and CLIPort. (a) Full improves both frozen policy backends. (b) CLIPort success with different eligible candidate counts and training signals. NoPred removes conse- quence supervision; Frozen fixes the predictor during outcome learning; NoLang removes language conditioning. (c) Rescue (R) and harm (H), expressed as a percentage of all episodes. The dashed horizontal line in (b) is Direct; its vertical axis is expanded to show differences. Exact values appear in Tables 4 and 7.",
+    "bbox": [
+     66.9,
+     59.8,
+     545.1,
+     226.2
+    ],
+    "capBox": [
+     70.6,
+     231.8,
+     542.7,
+     285.6
+    ],
+    "id": "p11-Figure3"
+   }
+  ],
+  "12": [
+   {
+    "kind": "table",
+    "label": "Table 3",
+    "caption": "Table 3 Success rates (%) on all 50 MetaWorld V3 tasks, with 50 episodes per task. Direct and Full use the same frozen π0.5 policy; Full selects among five proposed chunks at each decision. ∆is in percentage points; one success corresponds to two points within a task. Best results in each task are bold.",
+    "bbox": [
+     66.9,
+     383.8,
+     545.1,
+     409.0
+    ],
+    "capBox": [
+     70.6,
+     414.9,
+     541.2,
+     446.9
+    ],
+    "id": "p12-Table3"
+   }
+  ],
+  "13": [
+   {
+    "kind": "table",
+    "label": "Table 4",
+    "caption": "Table 4 Complete-task success rates (%) on all 18 CLIPort settings, with 100 trials per setting. Direct is candidate 0; Core uses three WAMs with mean-minus-standard-deviation aggregation; Full adds consequence comparison. The K = 2, 3 columns restrict the eligible prefix of the Full candidate set. ∆compares Full with Direct. Seen/unseen follows the task setting name; seq. denotes sequential instructions. Best success values in each row are bold, including ties.",
+    "bbox": [
+     66.9,
+     412.1,
+     545.1,
+     619.5
+    ],
+    "capBox": [
+     70.6,
+     342.6,
+     541.2,
+     396.5
+    ],
+    "id": "p13-Table4"
+   },
+   {
+    "kind": "table",
+    "label": "Table 5",
+    "caption": "Table 5 Policy-augmentation comparisons on MetaWorld MT50 (50 tasks, 50 episodes per task) and CLIPort (18 settings, 100 instances per setting). External methods use author implementations or released components adapted to the local frozen policy. RTC uses its stated execution schedule; UF-OPS and SPIRAL denote verifier and MC-critic adaptations. Dashes indicate untested combinations. Best values within each benchmark are bold. Appendix B details the adaptations.",
+    "bbox": [
+     66.9,
+     412.1,
+     545.1,
+     619.5
+    ],
+    "capBox": [
+     70.6,
+     625.5,
+     541.4,
+     679.4
+    ],
+    "id": "p13-Table5"
+   }
+  ],
+  "14": [
+   {
+    "kind": "table",
+    "label": "Table 6",
+    "caption": "Table 6 CALVIN evaluation with the frozen FLOWER policy over 1,000 five-task chains. SRk is the percentage completing at least k consecutive tasks, and average completed length equals P5 k=1 SRk/100. Direct, UF-OPS, SPIRAL, and Full complete all five tasks in 771, 774, 766, and 779 chains, respectively. Best values in each column are bold.",
+    "bbox": [
+     66.9,
+     449.8,
+     545.1,
+     529.4
+    ],
+    "capBox": [
+     70.6,
+     535.4,
+     542.4,
+     578.3
+    ],
+    "id": "p14-Table6"
+   },
+   {
+    "kind": "figure",
+    "label": "Figure 4",
+    "caption": "Figure 4 Comparison with policy-augmentation methods on (a) MetaWorld MT50, (b) CLIPort, and (c) CALVIN. Panels (a,b) report complete-task success; panel (c) reports five-task-chain success (SR5). Expanded vertical scales show the differences. Blue denotes Direct, green denotes external methods, and brick red denotes EmbodiedSkills. Horizontal dashed lines mark Direct, and vertical dashed lines separate method groups. Numerical values and method adaptations appear in Tables 5 and 6.",
+    "bbox": [
+     66.9,
+     59.8,
+     545.1,
+     374.7
+    ],
+    "capBox": [
+     70.9,
+     380.3,
+     543.0,
+     434.1
+    ],
+    "id": "p14-Figure4"
+   }
+  ],
+  "15": [
+   {
+    "kind": "table",
+    "label": "Table 7",
+    "caption": "Table 7 Training-signal ablations on CLIPort (%). NoPred removes future-consequence prediction supervision; Frozen blocks updates to the predictive WAM during outcome learning; NoLang removes language conditioning. The matched reference is Core, without the extra comparison head. Each setting has 100 trials.",
+    "bbox": [
+     66.9,
+     321.6,
+     545.1,
+     598.0
+    ],
+    "capBox": [
+     70.6,
+     604.0,
+     541.2,
+     636.0
+    ],
+    "id": "p15-Table7"
+   }
+  ],
+  "16": [
+   {
+    "kind": "table",
+    "label": "Table 8",
+    "caption": "Table 8 Visual representations and fusion variants: task success (%), 100 trials per setting. DINO and SigLIP are individual consequence models. Fixed and learned fusion combine V-JEPA2 with DINOv2; spatial fusion combines V-JEPA2 and π0.5 SigLIP features. Core and Full use three V-JEPA2 WAMs.",
+    "bbox": [
+     66.9,
+     419.7,
+     545.1,
+     670.2
+    ],
+    "capBox": [
+     70.5,
+     676.1,
+     541.1,
+     709.1
+    ],
+    "id": "p16-Table8"
+   },
+   {
+    "kind": "figure",
+    "label": "Figure 5",
+    "caption": "Figure 5 Model comparisons on CLIPort. (a) All three single WAMs, all three two-member combinations, and the two three-member aggregation rules. Two-member rules and Core subtract score standard deviation; Mean uses only the arithmetic mean. (b) Individual visual representations and cross-encoder fusion systems. Fixed and Learned fuse V-JEPA 2 with DINOv2; Spatial fuses V-JEPA 2 and SigLIP. These systems differ in model multiplicity and fusion structure. Dashed horizontal lines indicate Direct; expanded vertical axes show the measured differences.",
+    "bbox": [
+     66.9,
+     59.8,
+     545.1,
+     228.7
+    ],
+    "capBox": [
+     70.5,
+     234.2,
+     541.5,
+     288.1
+    ],
+    "id": "p16-Figure5"
+   }
+  ],
+  "17": [
+   {
+    "kind": "figure",
+    "label": "Figure 6",
+    "caption": "Figure6 One-factor sensitivity studies on CLIPort. (a) Projected visual changes and predictor hidden width. (b) Joint- stage WAM learning rate and consequence-loss coefficient. The default settings are random orthogonal projection, width 128, learning rate 2 × 10−4, and consequence weight 1.0. Each default reuses the same Core result. Dashed horizontal lines mark Direct; the vertical axes are expanded.",
+    "bbox": [
+     66.9,
+     314.8,
+     545.1,
+     478.7
+    ],
+    "capBox": [
+     70.5,
+     484.3,
+     542.7,
+     527.2
+    ],
+    "id": "p17-Figure6"
+   }
+  ],
+  "18": [
+   {
+    "kind": "figure",
+    "label": "Figure 7",
+    "caption": "Figure 7 Five candidate actions from the same observation in two CLIPort examples. Images show the recorded immediate post-action state and a common target-region crop. Bars show relative selector scores on a shared scale. Terminal success labels refer to each branch after frozen-policy continuation, and are shown for analysis only.",
+    "bbox": [
+     66.9,
+     59.8,
+     545.1,
+     305.3
+    ],
+    "capBox": [
+     70.5,
+     310.8,
+     543.0,
+     342.8
+    ],
+    "id": "p18-Figure7"
+   }
+  ],
+  "19": [
+   {
+    "kind": "figure",
+    "label": "Figure 8",
+    "caption": "Figure8 Successful closed-loop MetaWorld executions. Keyframes show basketball and peg insertion, while the decision strip records every selected candidate. Each decision executes up to eight low-level actions before receiving a new observation. Insets magnify the corresponding frame. Intermediate images are obtained by replaying the recorded actions, with initial and final observations checked against the source trajectories.",
+    "bbox": [
+     66.9,
+     59.8,
+     545.1,
+     359.3
+    ],
+    "capBox": [
+     70.9,
+     364.9,
+     541.5,
+     407.8
+    ],
+    "id": "p19-Figure8"
+   },
+   {
+    "kind": "figure",
+    "label": "Figure 9",
+    "caption": "Figure 9 Predicted and observed latent consequences for candidate A3 in two held-out CLIPort transitions. Heatmaps show the L2 magnitude of each 32-dimensional projected change at 64 spatial tokens; error is the L2 difference between predicted and observed changes. Prediction averages the three WAM outputs. Each example uses one color scale, and cosine similarity is computed over the flattened latent changes. RGB panels show recorded task-region crops.",
+    "bbox": [
+     66.9,
+     423.1,
+     545.1,
+     666.2
+    ],
+    "capBox": [
+     70.9,
+     671.8,
+     541.2,
+     714.7
+    ],
+    "id": "p19-Figure9"
+   }
+  ],
+  "20": [
+   {
+    "kind": "figure",
+    "label": "Figure 10",
+    "caption": "Figure10 A consequence-comparison decision trace. The base ensemble favors A1, while the predicted-effect correction selects A4. Scores are rounded to five decimal places; the final A4–A1 margin is 0.00017. Center tiles summarize groups of A4’s standardized candidate-relative predicted effect. All five terminal outcomes appear below for retrospective comparison.",
+    "bbox": [
+     66.9,
+     59.8,
+     545.1,
+     364.0
+    ],
+    "capBox": [
+     70.9,
+     369.6,
+     541.2,
+     412.5
+    ],
+    "id": "p20-Figure10"
+   }
+  ],
+  "25": [
+   {
+    "kind": "table",
+    "label": "Table 9",
+    "caption": "Table 9 Complete ensemble ablation by task (%). M1, M2, M3 denote the three independently initialized WAMs. All three two-member pairs use mean-minus-standard-deviation scoring. Mean is the arithmetic mean of all three members; Core subtracts their population standard deviation. All members and pairs are reported.",
+    "bbox": [
+     66.9,
+     157.5,
+     545.1,
+     399.5
+    ],
+    "capBox": [
+     70.5,
+     405.5,
+     542.9,
+     437.4
+    ],
+    "id": "p25-Table9"
+   }
+  ],
+  "26": [
+   {
+    "kind": "table",
+    "label": "Table 10",
+    "caption": "Table 10 Projection and predictor-capacity sensitivity (%). Core uses a fixed random orthogonal 1024→32 projection and hidden width H = 128. PCA and whitened PCA are fitted only on training transitions. Each alternative changes one factor relative to Core; 100 trials per task.",
+    "bbox": [
+     66.9,
+     400.1,
+     545.1,
+     686.4
+    ],
+    "capBox": [
+     70.6,
+     352.5,
+     541.2,
+     384.4
+    ],
+    "id": "p26-Table10"
+   },
+   {
+    "kind": "table",
+    "label": "Table 11",
+    "caption": "Table 11 Optimization sensitivity (%). Core uses a joint-stage WAM learning rate of 2 × 10−4 and a consequence-loss weight λ = 1. The value-head learning rate stays fixed at 2 × 10−4. All entries use 100 trials per task.",
+    "bbox": [
+     66.9,
+     400.1,
+     545.1,
+     686.4
+    ],
+    "capBox": [
+     70.5,
+     689.6,
+     541.1,
+     713.3
+    ],
+    "id": "p26-Table11"
+   }
+  ]
+ },
+ "sizes": {
+  "2": [
+   612.0,
+   792.0
+  ],
+  "5": [
+   612.0,
+   792.0
+  ],
+  "6": [
+   612.0,
+   792.0
+  ],
+  "10": [
+   612.0,
+   792.0
+  ],
+  "11": [
+   612.0,
+   792.0
+  ],
+  "12": [
+   612.0,
+   792.0
+  ],
+  "13": [
+   612.0,
+   792.0
+  ],
+  "14": [
+   612.0,
+   792.0
+  ],
+  "15": [
+   612.0,
+   792.0
+  ],
+  "16": [
+   612.0,
+   792.0
+  ],
+  "17": [
+   612.0,
+   792.0
+  ],
+  "18": [
+   612.0,
+   792.0
+  ],
+  "19": [
+   612.0,
+   792.0
+  ],
+  "20": [
+   612.0,
+   792.0
+  ],
+  "25": [
+   612.0,
+   792.0
+  ],
+  "26": [
+   612.0,
+   792.0
+  ]
+ }
+}

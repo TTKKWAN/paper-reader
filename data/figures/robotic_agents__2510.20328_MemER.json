@@ -1,0 +1,312 @@
+{
+ "pages": {
+  "2": [
+   {
+    "kind": "figure",
+    "label": "Figure 1",
+    "caption": "Figure 1: MemER Overview. We present MemER, a framework for scaling up memory in robotic control. MemER is able to utilize task-relevant past information to effectively reason through three complex long-horizon tasks, using a single policy trained with only a small number of expert demon- strations.",
+    "bbox": [
+     104.0,
+     77.9,
+     508.0,
+     200.7
+    ],
+    "capBox": [
+     108.0,
+     206.7,
+     504.0,
+     249.6
+    ],
+    "id": "p2-Figure1"
+   }
+  ],
+  "4": [
+   {
+    "kind": "figure",
+    "label": "Figure 2",
+    "caption": "Figure 2: Architecture of MemER. The high-level policy processes task instructions, selected keyframes (if any), and recent images from base and wrist-mounted cameras to generate low-level language subtasks and candidate keyframes (if any). The low-level policy uses the subtask, current image, and robot joint states to produce actions. The candidate keyframe(s) are processed by the keyframe filter to obtain the selected keyframes for input during the next step of inference.",
+    "bbox": [
+     142.4,
+     77.9,
+     467.2,
+     235.7
+    ],
+    "capBox": [
+     108.0,
+     231.7,
+     504.0,
+     285.6
+    ],
+    "id": "p4-Figure2"
+   }
+  ],
+  "5": [
+   {
+    "kind": "figure",
+    "label": "Figure 3",
+    "caption": "Figure 3: 1D single-linkage over nominated frames. At each timestep, the high-level policy nom- inates candidate keyframe(s), as highlighted in orange. All candidate keyframes are aggregated across time with 1D single-linkage using a merge distance of d = 5 frames, yielding disjoint clus- ters. For each cluster, the colored bars indicate nominations for the observation at that timestamp, with bar height proportional to the number of nominations received. We select one representative frame per cluster by taking the median keyframe of all the candidates, and add that frame to memory.",
+    "bbox": [
+     104.0,
+     77.9,
+     508.0,
+     246.4
+    ],
+    "capBox": [
+     108.0,
+     252.4,
+     504.0,
+     317.3
+    ],
+    "id": "p5-Figure3"
+   }
+  ],
+  "7": [
+   {
+    "kind": "figure",
+    "label": "Figure 4",
+    "caption": "Figure 4: Tasks used in our evaluations. Across three domains, we evaluate complex instructions, intermediate subtasks, and keyframe predictions. We report performance across 20 trials per task per method.",
+    "bbox": [
+     104.0,
+     77.9,
+     508.0,
+     407.0
+    ],
+    "capBox": [
+     108.0,
+     413.0,
+     504.0,
+     445.0
+    ],
+    "id": "p7-Figure4"
+   },
+   {
+    "kind": "figure",
+    "label": "Figure 5",
+    "caption": "Figure 5: Main Results. Our method clearly outperforms the no history, short history (8 frames of context), and long history (32 frames of context) baselines on the three long-horizon memory-based tasks. It is on par with the human high level policy.",
+    "bbox": [
+     103.8,
+     453.5,
+     508.0,
+     583.6
+    ],
+    "capBox": [
+     108.0,
+     589.6,
+     504.0,
+     621.6
+    ],
+    "id": "p7-Figure5"
+   }
+  ],
+  "8": [
+   {
+    "kind": "figure",
+    "label": "Figure 6",
+    "caption": "Figure 6: (Left) Modality Results. Using only images to represent the memory performs better than the baselines that use only text or text and images. We hypothesize that the high-level policy over-indexes on the text tokens in the memory, causing it to miss important details in the visual input. (Right) Model Merging Results. Merging the weights of our finetuned high-level policy with the pretrained Qwen2.5-VL-7B-Instruct weights helps or maintains performance with all tasks.",
+    "bbox": [
+     103.8,
+     77.2,
+     508.0,
+     185.3
+    ],
+    "capBox": [
+     108.0,
+     191.3,
+     504.0,
+     245.2
+    ],
+    "id": "p8-Figure6"
+   }
+  ],
+  "9": [
+   {
+    "kind": "table",
+    "label": "Table 1",
+    "caption": "Table 1: Detailed Main Results. Online evaluation of our method and the baselines for Q1. We provide task-specific evaluation metrics and the raw counts across 20 trials for each component of the task. Bold marks the best non-oracle method in each row. ↑and ↓indicate higher and lower is better, respectively.",
+    "bbox": [
+     104.0,
+     78.3,
+     508.0,
+     203.2
+    ],
+    "capBox": [
+     108.0,
+     209.6,
+     504.0,
+     252.6
+    ],
+    "id": "p9-Table1"
+   }
+  ],
+  "10": [
+   {
+    "kind": "table",
+    "label": "Table 2",
+    "caption": "Table 2: Comparison with API-Based VLMs. Offline evaluations of the per-task trajectory and boundary accuracy of subtask predictions between MemER, GPT-5, and Gemini Robotics-ER 1.5, to compare our finetuned high-level policy from an open-source VLM against proprietary VLMs.",
+    "bbox": [
+     104.0,
+     206.7,
+     508.0,
+     273.2
+    ],
+    "capBox": [
+     108.0,
+     165.7,
+     504.0,
+     197.6
+    ],
+    "id": "p10-Table2"
+   },
+   {
+    "kind": "table",
+    "label": "Table 3",
+    "caption": "Table 3: Detailed Modality Results. Online evaluation across methods ablating the textual modal- ity. Bold marks the best method. ↑and ↓indicate higher and lower is better, respectively.",
+    "bbox": [
+     104.0,
+     206.7,
+     508.0,
+     273.2
+    ],
+    "capBox": [
+     108.0,
+     279.4,
+     504.0,
+     300.4
+    ],
+    "id": "p10-Table3"
+   }
+  ],
+  "15": [
+   {
+    "kind": "table",
+    "label": "Table 4",
+    "caption": "Table 4: Hyperparameters for High-Level Policy (Qwen2.5-VL-7B-Instruct) fine-tuning.",
+    "bbox": [
+     183.5,
+     157.4,
+     428.5,
+     318.2
+    ],
+    "capBox": [
+     129.4,
+     140.2,
+     482.6,
+     150.1
+    ],
+    "id": "p15-Table4"
+   },
+   {
+    "kind": "table",
+    "label": "Table 5",
+    "caption": "Table 5: Hyperparameters for Low-Level Policy (π0.5) fine-tuning.",
+    "bbox": [
+     209.1,
+     388.0,
+     402.9,
+     526.8
+    ],
+    "capBox": [
+     172.9,
+     370.6,
+     439.1,
+     381.4
+    ],
+    "id": "p15-Table5"
+   }
+  ],
+  "16": [
+   {
+    "kind": "figure",
+    "label": "Figure 7",
+    "caption": "Figure 7: Images of the three tasks. Videos can be viewed at https://jen-pan.github.io/ memer/.",
+    "bbox": [
+     152.3,
+     77.9,
+     457.2,
+     230.4
+    ],
+    "capBox": [
+     108.0,
+     236.1,
+     504.0,
+     257.4
+    ],
+    "id": "p16-Figure7"
+   },
+   {
+    "kind": "figure",
+    "label": "Figure 8",
+    "caption": "Figure 8: (Left) Single- vs Multi-Task Results. The performance of the single- and multi-task versions of MemER on the Object Search and Dust & Replace task are similar. (Right) Cross-Task Object Generalization Results. We swap objects between the Object Search and Dust & Replace (see Figure 9) tasks during evaluation. The multi-task policy can generalize to the new object-task combinations during evaluation despite never seeing them in training.",
+    "bbox": [
+     104.0,
+     265.6,
+     508.0,
+     403.5
+    ],
+    "capBox": [
+     108.0,
+     409.5,
+     504.0,
+     463.4
+    ],
+    "id": "p16-Figure8"
+   },
+   {
+    "kind": "figure",
+    "label": "Figure 9",
+    "caption": "Figure 9: (Left) Objects for the Object Search task. (Center) Objects for the Counting task. (Right) Objects for the Dust & Replace task.",
+    "bbox": [
+     137.1,
+     578.0,
+     501.8,
+     673.1
+    ],
+    "capBox": [
+     108.0,
+     679.1,
+     504.0,
+     700.1
+    ],
+    "id": "p16-Figure9"
+   }
+  ]
+ },
+ "sizes": {
+  "2": [
+   612.0,
+   792.0
+  ],
+  "4": [
+   612.0,
+   792.0
+  ],
+  "5": [
+   612.0,
+   792.0
+  ],
+  "7": [
+   612.0,
+   792.0
+  ],
+  "8": [
+   612.0,
+   792.0
+  ],
+  "9": [
+   612.0,
+   792.0
+  ],
+  "10": [
+   612.0,
+   792.0
+  ],
+  "15": [
+   612.0,
+   792.0
+  ],
+  "16": [
+   612.0,
+   792.0
+  ]
+ }
+}

@@ -1,0 +1,1044 @@
+{
+ "pages": {
+  "1": [
+   {
+    "kind": "figure",
+    "label": "Figure 1",
+    "caption": "Figure 1. Assumed vs. measured. Five phases of one LIBERO-Long episode (OpenVLA-OFT). Upper bars: success lost when the hand is pushed by about 4 cm at each phase (4 VLAs and 2 WAMs × 10 tasks; –: no pushes were made while carrying). Lower bars: failures rescued by a residual trained with RL to act only in one 0.8 s window, beyond those an untrained residual rescues (first object, 5 policies × 3 tasks).",
+    "bbox": [
+     54.5,
+     260.7,
+     557.5,
+     401.9
+    ],
+    "capBox": [
+     58.5,
+     408.7,
+     553.5,
+     439.6
+    ],
+    "id": "p1-Figure1"
+   }
+  ],
+  "3": [
+   {
+    "kind": "figure",
+    "label": "Figure 2",
+    "caption": "Figure 2. Breaking and fixing on one OpenVLA-OFT run (LIBERO-Long task 0, initial state 0). (a) Phase starts (dots) at query steps (ticks); hand-to-object distance and gripper bar are schematic; tints: free motion (gray) and the chunk executed from each start. (b) Branches from one saved state (left); dashed box: the unpushed hand. (c) A residual acts in one window (here GRASP1) or at every step (ALL).",
+    "bbox": [
+     54.5,
+     68.0,
+     557.5,
+     216.4
+    ],
+    "capBox": [
+     58.2,
+     223.1,
+     553.5,
+     254.1
+    ],
+    "id": "p3-Figure2"
+   }
+  ],
+  "4": [
+   {
+    "kind": "table",
+    "label": "Table 1",
+    "caption": "Table 1. Breaking across benchmarks: success lost (pp) to a push of about 4 cm during the approach (A), at the grasp (G) and at the release (R; –: too few starts). Base: success without a push; A−G, A−F: approach minus grasp and minus free motion, each pooled on its own; p is for A−G.",
+    "bbox": [
+     319.6,
+     271.0,
+     551.1,
+     384.2
+    ],
+    "capBox": [
+     316.9,
+     207.5,
+     554.6,
+     260.3
+    ],
+    "id": "p4-Table1"
+   },
+   {
+    "kind": "table",
+    "label": "Table 2",
+    "caption": "Table 2. Breaking on LIBERO-Long, per policy: success lost (pp) to a push of size 1.0 (about 4 cm) or 0.5 (about 2 cm) in free motion (F), during the approach (A), at the grasp (G) and at the release (R; nine of the ten tasks). A−G and p as in Tab. 1.",
+    "bbox": [
+     319.6,
+     271.0,
+     551.1,
+     384.2
+    ],
+    "capBox": [
+     317.0,
+     391.3,
+     553.5,
+     433.3
+    ],
+    "id": "p4-Table2"
+   }
+  ],
+  "5": [
+   {
+    "kind": "table",
+    "label": "Table 3",
+    "caption": "Table 3. Fixing, per window: base failures rescued (%) by a trained and by an untrained residual in one 0.8 s window (RANDOM: at a random step) or at every step (ALL), over the 15 cells that pass the positive control. Learned: trained minus untrained, pooled on its own (pp).",
+    "bbox": [
+     348.5,
+     68.4,
+     522.2,
+     173.9
+    ],
+    "capBox": [
+     317.0,
+     181.1,
+     553.5,
+     233.9
+    ],
+    "id": "p5-Table3"
+   }
+  ],
+  "6": [
+   {
+    "kind": "figure",
+    "label": "Figure 3",
+    "caption": "Figure 3. Why the approach is fragile (LIBERO-Long, four VLAs). (a) The model. (b) Share of the push offset left at the closure, by time from the first re-observation to the closure: measured mean and median, the model, and the model without the contact term. (c) Failure of pushed branches whose unpushed branch succeeds, same bins; right: approach starts per VLA. (d) Shift of the hand at the closure caused by a residual of u action units per step in one window, through the model; band: misalignment of second-object failures at their closure.",
+    "bbox": [
+     54.5,
+     68.0,
+     557.5,
+     227.2
+    ],
+    "capBox": [
+     58.5,
+     234.0,
+     553.8,
+     275.9
+    ],
+    "id": "p6-Figure3"
+   }
+  ],
+  "8": [
+   {
+    "kind": "figure",
+    "label": "Figure 4",
+    "caption": "Figure 4. Tests of the closed-loop account. (a) Failure change of OpenVLA-OFT and π0.5 for pushes 1.2 or 0.6 s before the closure; band: ±5 pp. (b) OpenVLA-OFT retrained with recovery segments, against training without them; wait: the gripper waits for alignment.",
+    "bbox": [
+     54.5,
+     68.0,
+     298.7,
+     200.6
+    ],
+    "capBox": [
+     58.5,
+     206.3,
+     295.9,
+     248.2
+    ],
+    "id": "p8-Figure4"
+   }
+  ],
+  "13": [
+   {
+    "kind": "table",
+    "label": "Table S1",
+    "caption": "Table S1. Policies. e: actions executed per query; success: our unperturbed runs, 10 tasks × 50 initial states (%); B: breaking, F: fixing, F+: finer fixing windows, all on LIBERO-Long; †fails the fixing positive control, reported in Sec. S4.4.",
+    "bbox": [
+     313.3,
+     120.8,
+     557.4,
+     216.1
+    ],
+    "capBox": [
+     317.0,
+     223.2,
+     554.7,
+     265.2
+    ],
+    "id": "p13-TableS1"
+   }
+  ],
+  "17": [
+   {
+    "kind": "table",
+    "label": "Table S2",
+    "caption": "Table S2. Residual and training settings of the fixing measure.",
+    "bbox": [
+     321.8,
+     68.4,
+     549.0,
+     420.5
+    ],
+    "capBox": [
+     317.7,
+     427.6,
+     552.8,
+     436.7
+    ],
+    "id": "p17-TableS2"
+   }
+  ],
+  "18": [
+   {
+    "kind": "figure",
+    "label": "Figure S1",
+    "caption": "Figure S1. Breaking. Perturbation loss; filled: push 1.0, open: push 0.5. (a) Six policies, by phase (F free motion, A approach, G grasp, R release): pooled, per policy and per task. (b) Four VLAs, by the hand’s displacement from the unpushed branch at the first re-observation. (c) Four VLAs, by when the push starts relative to the first closure g; below: share of pushes that touch something new, and displacement of the hand and of the most-moved object.",
+    "bbox": [
+     54.5,
+     68.0,
+     558.8,
+     227.2
+    ],
+    "capBox": [
+     58.2,
+     234.0,
+     555.1,
+     275.9
+    ],
+    "id": "p18-FigureS1"
+   }
+  ],
+  "20": [
+   {
+    "kind": "table",
+    "label": "Table S4",
+    "caption": "Table S4. Perturbation loss per phase under the three sensitivity analyses (pp, DerSimonian–Laird over the policy–task cells of the four VLAs, with intervals; normal feedback). Starts: starts kept over all phases; cells: policy–task cells.",
+    "bbox": [
+     125.8,
+     98.6,
+     486.2,
+     265.3
+    ],
+    "capBox": [
+     58.2,
+     272.5,
+     553.7,
+     292.5
+    ],
+    "id": "p20-TableS4"
+   },
+   {
+    "kind": "table",
+    "label": "Table S5",
+    "caption": "Table S5. Perturbation loss per policy (pp, DerSimonian–Laird over the policy’s tasks, with intervals; normal feedback). The top block gives the per-policy values of Table 2 of the main paper; the bottom block covers the VLAs, whose rendering is bit-exact across branches on these tasks (Sec. S3.3). Approach −grasp: the paired difference at push 1.0, pooled on its own over the policy’s tasks, with the p of its two-sided z-test.",
+    "bbox": [
+     59.4,
+     358.3,
+     552.6,
+     630.6
+    ],
+    "capBox": [
+     58.2,
+     637.8,
+     553.7,
+     679.7
+    ],
+    "id": "p20-TableS5"
+   }
+  ],
+  "21": [
+   {
+    "kind": "table",
+    "label": "Table S6",
+    "caption": "Table S6. Differences between branches without a push (% of starts; 126–200 starts per policy and task; OFT: OpenVLA-OFT, GR00T: GR00T N1.7). D0 vs. N: the unpushed delayed branch (policies with e=8); per task: actions differ at some step / outcome differs. S vs. N: outcome differs with a new noise salt (stochastic policies). Z: zero-size pushes that do not repeat N / zero-size pushes run. Last two columns: share of starts whose outcome differs (Z: counts), over the tasks with bit-exact rendering (0, 1, 4–7) and over the others.",
+    "bbox": [
+     78.5,
+     301.2,
+     533.5,
+     439.9
+    ],
+    "capBox": [
+     58.2,
+     212.8,
+     554.7,
+     254.7
+    ],
+    "id": "p21-TableS6"
+   },
+   {
+    "kind": "table",
+    "label": "Table S7",
+    "caption": "Table S7. What the push does (all pushed pairs). Hand offset: horizontal distance of the pushed hand from N (median) after the push (step 4), at step e and at e+8 in the pushed delayed branch PD. Offset shrinks: the PD offset at e+8 is below 0.8 of that after the push. New contact: the pushed branch touches something during the push that N does not. Object moved: largest displacement of any object relative to N at step e+8 (median). Push removed by the bound: mean amount of the push removed per pushed step by the action bound [−1, 1] (normalized action units, x and y summed).",
+    "bbox": [
+     108.6,
+     546.4,
+     503.4,
+     651.3
+    ],
+    "capBox": [
+     58.2,
+     447.1,
+     553.8,
+     499.9
+    ],
+    "id": "p21-TableS7"
+   },
+   {
+    "kind": "table",
+    "label": "Table S8",
+    "caption": "Table S8. Free-motion starts by the time left until the first closure g (perturbation loss, pp; pairs pooled within each policy, intervals from 2,000 resamples of (policy, task, initial state); Fig. S1c). Starts: free-motion starts more than 1.5 s before g / within 1.5 s of it; the 46 free-motion starts of base runs without a closure are not included.",
+    "bbox": [
+     108.6,
+     546.4,
+     503.4,
+     651.3
+    ],
+    "capBox": [
+     58.2,
+     658.3,
+     553.5,
+     689.4
+    ],
+    "id": "p21-TableS8"
+   }
+  ],
+  "22": [
+   {
+    "kind": "table",
+    "label": "Table S9",
+    "caption": "Table S9. Perturbation loss by how far the push moves the target in the wrist image (pp; push sizes pooled; intervals from 2,000 resamples of (policy, task, initial state); pairs: pushed branches in the cell). The target (the object of the first closure, or the placement target at the release) is projected into the 256×256 wrist render at step e, when the policy first looks again, in the pushed branch and in N. Last row: all pairs with a shift below 15% of the width (share of all pairs in brackets).",
+    "bbox": [
+     82.1,
+     292.7,
+     529.9,
+     474.5
+    ],
+    "capBox": [
+     58.2,
+     241.3,
+     553.5,
+     283.2
+    ],
+    "id": "p22-TableS9"
+   },
+   {
+    "kind": "table",
+    "label": "Table S10",
+    "caption": "Table S10. What a push leaves for the grasp (push 1.0; perturbation loss in pp with intervals from 2,000 resamples of (policy, task, initial state); pairs in brackets). Misalignment: horizontal shift of the target relative to the hand, pushed minus unpushed branch. First closure: onset near an object after the start (grasp starts close at the start). Misalignment at the closure: the hand’s position relative to the target, pushed minus unpushed, each at its first closure. Holds: the object rises 3 cm within 60 steps and is not dropped before the next opening.",
+    "bbox": [
+     82.1,
+     292.7,
+     529.9,
+     474.5
+    ],
+    "capBox": [
+     58.2,
+     481.6,
+     554.7,
+     523.5
+    ],
+    "id": "p22-TableS10"
+   }
+  ],
+  "23": [
+   {
+    "kind": "table",
+    "label": "Table S11",
+    "caption": "Table S11. Outcomes of all branches by failure type. N: unpushed, normal feedback; D0: unpushed, delayed; P: pushed, normal; PD: pushed, delayed. Subtasks done: mean number of task goals that hold at the end of the episode. Failure type (from the closures after the last completed subtask): no closure near an object; closures, but no object rose 3 cm within 60 steps (not lifted); an object rose, then fell 5 cm relative to the hand before the next opening command (dropped); an object was held until an opening command without finishing the subtask (not placed).",
+    "bbox": [
+     92.0,
+     470.7,
+     520.0,
+     653.2
+    ],
+    "capBox": [
+     58.2,
+     397.1,
+     554.7,
+     450.0
+    ],
+    "id": "p23-TableS11"
+   },
+   {
+    "kind": "table",
+    "label": "Table S12",
+    "caption": "Table S12. Loss by push direction relative to the target (pp; pairs pooled, intervals from 2,000 resamples of (policy, task, initial state) clusters). Target: the object grasped at g for free-motion, approach and grasp starts, the placement target for release starts. Toward/away: the push direction is within 60◦of the direction from the hand to the target, or of its opposite; sideways otherwise. Normal/delayed: perturbation loss with normal or delayed feedback; delay cost: delayed minus normal.",
+    "bbox": [
+     92.0,
+     470.7,
+     520.0,
+     653.2
+    ],
+    "capBox": [
+     58.2,
+     660.3,
+     554.1,
+     702.3
+    ],
+    "id": "p23-TableS12"
+   }
+  ],
+  "27": [
+   {
+    "kind": "table",
+    "label": "Table S14",
+    "caption": "Table S14. Breaking on RoboCasa, RoboCasa365, SimplerEnv and VLABench (normal feedback; pp; DerSimonian–Laird over policy– task cells; interval below each value). Push 1.0, or a 4 cm push on SimplerEnv and VLABench; RoboCasa365 rows use the benchmark authors’ checkpoints. A cell without starts in a phase is left out of that phase. Free motion late −early: free-motion starts within 1.5 s of the first closure minus earlier ones (–: no such starts, except two on VLABench). Base success: unpushed base runs from 50 initial states, seeds or configurations per task.",
+    "bbox": [
+     57.0,
+     443.0,
+     296.2,
+     546.4
+    ],
+    "capBox": [
+     58.2,
+     372.7,
+     554.8,
+     425.5
+    ],
+    "id": "p27-TableS14"
+   },
+   {
+    "kind": "table",
+    "label": "Table S15",
+    "caption": "Table S15. How far a push moves the hand. Horizontal distance of the hand from N when the pushed branch next queries the policy, both at that step (cm; median with quartiles). Each cell uses the branches of push 1.0 (the 4 cm push on VLABench and SimplerEnv) that reach this query, for the policies of Table 1 of the main paper. Cells with fewer than 20 such branches are left out (–).",
+    "bbox": [
+     57.0,
+     443.0,
+     296.2,
+     546.4
+    ],
+    "capBox": [
+     58.2,
+     553.6,
+     296.3,
+     617.4
+    ],
+    "id": "p27-TableS15"
+   }
+  ],
+  "39": [
+   {
+    "kind": "table",
+    "label": "Table S17",
+    "caption": "Table S17. Other push types (pp; 24 policy–task cells: OpenVLA-OFT, π0, π0.5 and GR00T N1.7 on tasks 0, 1, 4, 5, 6 and 7, the first 25 official initial states each; 2,259 starts; interval below each value). (a) Pooled over the cells by DerSimonian–Laird and as plain means; (b) the same over each policy’s cells. Horizontal: the pushes of the breaking measure along ±x and ±y (size 1.0) at the same starts. Hand offset: median offset from the unpushed branch at the first re-observation (vertical distance or angle; horizontal: the medians per phase of Tab. S7).",
+    "bbox": [
+     136.8,
+     377.9,
+     475.2,
+     595.3
+    ],
+    "capBox": [
+     58.2,
+     602.4,
+     554.2,
+     655.4
+    ],
+    "id": "p39-TableS17"
+   }
+  ],
+  "42": [
+   {
+    "kind": "figure",
+    "label": "Figure S2",
+    "caption": "Figure S2. Loss by the start of the push (LIBERO-Long, 50 official initial states per task, push 1.0 in the four horizontal directions; g: first closure of the base run). Line and band: loss pooled over the starts of the sweep and its 95% interval. In (a–c), open markers: the starts of the breaking measure at their mean start time, with 95% intervals; dotted line: its free-motion starts more than 1.5 s before g; tints: the range of its approach and grasp starts.",
+    "bbox": [
+     54.5,
+     68.0,
+     557.5,
+     358.2
+    ],
+    "capBox": [
+     58.5,
+     364.9,
+     553.5,
+     406.9
+    ],
+    "id": "p42-FigureS2"
+   }
+  ],
+  "43": [
+   {
+    "kind": "figure",
+    "label": "Figure S3",
+    "caption": "Figure S3. Fixing. Base failures rescued by a residual acting in one 0.8 s window or at every step (ALL: positive control); filled: trained, open: untrained, squares: learned part. (a) By window, pooled over the 15 passing cells. (b) Grasp minus free motion per policy; right: the 2×2 contrast. (c) Finer windows: learned rescue minus that of free motion of the same object, over the cells of Tab. S20. (d) Windows anchored on each object’s first closure, and closure windows split by attempt; nine cells of OpenVLA-OFT, π0.5 and RynnVLA-002.",
+    "bbox": [
+     54.5,
+     68.0,
+     557.5,
+     227.2
+    ],
+    "capBox": [
+     58.3,
+     233.9,
+     554.6,
+     276.9
+    ],
+    "id": "p43-FigureS3"
+   }
+  ],
+  "48": [
+   {
+    "kind": "table",
+    "label": "Table S22",
+    "caption": "Table S22. Per-policy contrasts of the fixing measure (pp of base failures, 3 tasks per policy, DerSimonian–Laird; interval below each value; bold: significantly different from zero). GRASP−FREE: trained rescue at the grasp minus that in free motion of the same object, on all base failures that have both windows. Learned (noise-only) 2×2: learned (untrained) rescue of the two grasp windows minus that of the two free-motion windows, on the base failures that have all four windows. All steps: positive control. †Not pooled (no cell passes).",
+    "bbox": [
+     113.4,
+     68.4,
+     498.6,
+     463.0
+    ],
+    "capBox": [
+     58.2,
+     470.1,
+     553.5,
+     512.0
+    ],
+    "id": "p48-TableS22"
+   }
+  ],
+  "50": [
+   {
+    "kind": "table",
+    "label": "Table S23",
+    "caption": "Table S23. Fixing cells on RoboCasa (Cosmos Policy, GR00T N1.6). Failures: base failures in the pool, after or before the base run grasped or touched the target; Succ.: base successes. Same: frozen-policy re-runs from the start of every window, with fresh noise, that end as the base run. ALL: the positive control, with its interval and sign-flip p; ∗the cell does not pass and is not pooled. Learned rescue: trained minus untrained, on the base failures that have the window (GRASP−FREE: both windows); bold: significantly different from zero.",
+    "bbox": [
+     61.2,
+     259.6,
+     550.8,
+     397.3
+    ],
+    "capBox": [
+     58.2,
+     208.3,
+     553.5,
+     250.2
+    ],
+    "id": "p50-TableS23"
+   },
+   {
+    "kind": "table",
+    "label": "Table S24",
+    "caption": "Table S24. Fixing on RoboCasa, per policy and pooled (pp of base failures rescued; cells that pass the positive control, pooled with DerSimonian–Laird; interval below each value; bold: significantly different from zero). Cells: passing cells of those measured (Tab. S23); closure tasks: PnPCounterToCab and OpenDrawer. GRASP−FREE: trained, learned and untrained (noise-only) rescue at GRASP minus that in FREE, on the base failures that have both windows. Learned rescue: trained minus untrained; –: no passing cell has the window.",
+    "bbox": [
+     61.2,
+     259.6,
+     550.8,
+     397.3
+    ],
+    "capBox": [
+     58.2,
+     404.4,
+     554.2,
+     446.4
+    ],
+    "id": "p50-TableS24"
+   }
+  ],
+  "51": [
+   {
+    "kind": "figure",
+    "label": "Figure S4",
+    "caption": "Figure S4. How the policies correct a push (four VLAs, LIBERO-Long). (a) Commanded gain by time to the unpushed closure: per VLA (markers) and pooled (line, 95% band); dashed: the demonstrators’ convergence onto their grasp point; tint: where approach pushes are first re-observed. (b) Pooled gain with the wrist image live (filled) or held at the push start (open), 95% intervals. (c) Realized correction divided by the commanded gain, with the hand free or touching the target; dotted: the controller’s share of a commanded step.",
+    "bbox": [
+     54.5,
+     68.0,
+     557.5,
+     216.4
+    ],
+    "capBox": [
+     58.2,
+     223.2,
+     553.8,
+     265.1
+    ],
+    "id": "p51-FigureS4"
+   }
+  ],
+  "52": [
+   {
+    "kind": "table",
+    "label": "Table S25",
+    "caption": "Table S25. The closed-loop model against the runs (four VLAs, LIBERO-Long, push 1.0 unless stated; n: branches; intervals from 2,000 resamples). Time: from the first re-observation to the unpushed closure. Share left: misalignment at the closure divided by the offset at the first re-observation; model: Sec. S5.4; no contact: the model without the contact term. Failure: share of pushed branches that fail among those whose unpushed branch succeeds; model: the failure curve L at the model’s offset; L(measured): at the measured misalignment.",
+    "bbox": [
+     90.1,
+     68.4,
+     521.9,
+     353.6
+    ],
+    "capBox": [
+     58.2,
+     360.6,
+     553.5,
+     402.6
+    ],
+    "id": "p52-TableS25"
+   }
+  ],
+  "53": [
+   {
+    "kind": "table",
+    "label": "Table S26",
+    "caption": "Table S26. Share of the offset left at the closure, by when the pushed branch closes (four VLAs, LIBERO-Long, push 1.0; first closure on the same object; n: branches). Delay: steps from the unpushed to the pushed closure (earlier: before the unpushed closure). Model: closing at the unpushed time; +Delay: the variant with the measured delay (Sec. S5.4).",
+    "bbox": [
+     74.2,
+     336.6,
+     279.1,
+     458.5
+    ],
+    "capBox": [
+     58.2,
+     263.2,
+     294.8,
+     327.1
+    ],
+    "id": "p53-TableS26"
+   },
+   {
+    "kind": "table",
+    "label": "Table S27",
+    "caption": "Table S27. The closed-loop model for Cosmos Policy on Robo- Casa (push 1.0; starts whose first interaction is a closure; n: branches). Time: from the first re-observation to the unpushed closure; no branch lies between 0.5 and 1.25 s. Share left, failure and no contact as in Tab. S25.",
+    "bbox": [
+     74.2,
+     336.6,
+     279.1,
+     458.5
+    ],
+    "capBox": [
+     58.2,
+     465.6,
+     296.2,
+     518.5
+    ],
+    "id": "p53-TableS27"
+   }
+  ],
+  "54": [
+   {
+    "kind": "table",
+    "label": "Table S28",
+    "caption": "Table S28. Changing one part of the loop (Sec. S5.6). 1.2, 0.6 s: start of the push before the first closure of the base run. Model: the closed-loop model of Sec. S5.4; +Delay: its variant with the measured delay of the closure (Tab. S26); Meas.: mean over the starts. Correction ×c: the horizontal command that the policy adds because of the push, times c; (a), (b): two readings of +Delay without finger contact. Failure rows below the unchanged push: change from it at the same starts, with the 95% interval of Meas. below it.",
+    "bbox": [
+     57.6,
+     68.4,
+     554.4,
+     329.4
+    ],
+    "capBox": [
+     58.2,
+     336.5,
+     555.1,
+     378.5
+    ],
+    "id": "p54-TableS28"
+   }
+  ],
+  "60": [
+   {
+    "kind": "table",
+    "label": "Table S29",
+    "caption": "Table S29. Execution length (Sec. S5.5; LIBERO-Long tasks 0, 1, 4, 6 and 7, push 1.0; first row of each policy: its official execution length). Actions: actions executed per query; N: success of the unpushed branches; loss: perturbation loss of Sec. 3.2 of the main paper, in free motion and at the approach (Appr.). Failure where N succeeds: share of pushed branches that fail; start: mean steps from an approach start to the closure of the unpushed branch. 95% intervals for the differences.",
+    "bbox": [
+     90.7,
+     68.4,
+     521.3,
+     216.0
+    ],
+    "capBox": [
+     58.2,
+     223.1,
+     553.5,
+     265.1
+    ],
+    "id": "p60-TableS29"
+   }
+  ],
+  "67": [
+   {
+    "kind": "table",
+    "label": "Table S31",
+    "caption": "Table S31. What can be learned in each window: the second-object windows (pp; OpenVLA-OFT and RynnVLA-002 on tasks 0 and 8; columns as in Tab. S30). APP2: the 16 steps before a closure on the second object, the finer window centered 0.4 s before it (Sec. 4.3 of the main paper). Learned in FREE2 and GRASP2: with the exploration noise drawn at every step / held in one direction during training (two seeds). Pooled: the four cells.",
+    "bbox": [
+     75.8,
+     406.8,
+     536.2,
+     638.3
+    ],
+    "capBox": [
+     58.2,
+     314.4,
+     554.2,
+     356.3
+    ],
+    "id": "p67-TableS31"
+   },
+   {
+    "kind": "table",
+    "label": "Table S32",
+    "caption": "Table S32. Single-query probes (Sec. S5.8). Top: commanded gain by time to the unpushed closure; bottom: share of the states whose unpushed chunk closes the gripper that still close after one input is changed. New noise draw: the same state with a new draw of the policy’s own noise instead of that of the base run. Pooled: every policy probed with the change; –: not probed, or no noise to draw (OpenVLA-OFT and RynnVLA-002).",
+    "bbox": [
+     75.8,
+     406.8,
+     536.2,
+     638.3
+    ],
+    "capBox": [
+     58.2,
+     645.4,
+     553.8,
+     687.4
+    ],
+    "id": "p67-TableS32"
+   }
+  ],
+  "71": [
+   {
+    "kind": "table",
+    "label": "Table S34",
+    "caption": "Table S34. Three intuitive explanations. H1 result: success of B and C and their difference in grasp fragility, for training seeds 42 and 43 (Tabs. S36 and S38). H2 result: delay cost and cost of the held wrist image at grasp and release minus free motion (push 1.0; Tabs. S39 and S41). H3 result (Sec. S6.3): learned rescue of the finer windows on each object’s base failures, pooled over OpenVLA-OFT, π0.5 and RynnVLA-002; success change from early XY correction (Fig. S5e); pushed branches that succeed where the unpushed branch fails.",
+    "bbox": [
+     60.9,
+     93.9,
+     551.1,
+     337.3
+    ],
+    "capBox": [
+     58.2,
+     344.5,
+     553.5,
+     386.4
+    ],
+    "id": "p71-TableS34"
+   },
+   {
+    "kind": "table",
+    "label": "Table S35",
+    "caption": "Table S35. H1: LIBERO-Long demonstrations the fine-tunes A–D were trained on, per task (main-text task numbers). Share of actions: supervised actions labeled free motion and grasp/release; the rest is “other”. Actions per cm: supervised actions per cm of end-effector travel; density ratio: grasp over free. Spread ratio: free, the first 10 steps of the episode; pre-grasp, the 10 steps before the first grasp command on each object, aligned on the command; grasp, the five steps centered on it (per object, weighted by the number of demonstrations).",
+    "bbox": [
+     60.7,
+     442.8,
+     551.3,
+     635.3
+    ],
+    "capBox": [
+     58.2,
+     642.5,
+     554.7,
+     684.4
+    ],
+    "id": "p71-TableS35"
+   }
+  ],
+  "72": [
+   {
+    "kind": "table",
+    "label": "Table S36",
+    "caption": "Table S36. H1: success of the fine-tunes A–D after 10,000 training steps, for training seeds 42 and 43 (task numbers of the main text, named in Tab. S35). Last column: success over all 500 initial states.",
+    "bbox": [
+     148.2,
+     278.2,
+     463.8,
+     413.8
+    ],
+    "capBox": [
+     58.2,
+     420.9,
+     554.6,
+     441.0
+    ],
+    "id": "p72-TableS36"
+   },
+   {
+    "kind": "figure",
+    "label": "Figure S5",
+    "caption": "Figure S5. Three explanations, each tested against its own prediction. Hatched or dashed (“if H#”): the prediction; italic after a title: the outcome; push 1.0 in (b)–(d). (a) Right: B −C, initial states solved only by B vs. only by C, McNemar p. (b) Pushed branches that fail when the unpushed branch succeeds (%). (c) Dotted: the value in free motion; pulled back: offset 8 steps after the re-observation below 0.8 of its value there. (d) Median offset from N. (e) Dots: equal-weight mean of the four cells (gray); bars: interval of the difference to no correction.",
+    "bbox": [
+     54.5,
+     32.0,
+     602.5,
+     220.0
+    ],
+    "capBox": [
+     58.3,
+     226.8,
+     553.5,
+     268.7
+    ],
+    "id": "p72-FigureS5"
+   }
+  ],
+  "73": [
+   {
+    "kind": "table",
+    "label": "Table S37",
+    "caption": "Table S37. H1: per-phase fragility of the fine-tunes A–D for training seeds 42 and 43 (push 1.0, normal feedback; the 50 official initial states of tasks 0–7 and 9, task 8 not included; 6,633 and 6,543 starts). In parentheses: starts. Intervals resample (task, initial state) clusters, the same clusters for every group of a seed.",
+    "bbox": [
+     89.2,
+     390.1,
+     522.8,
+     657.2
+    ],
+    "capBox": [
+     58.2,
+     324.5,
+     554.6,
+     355.5
+    ],
+    "id": "p73-TableS37"
+   },
+   {
+    "kind": "table",
+    "label": "Table S38",
+    "caption": "Table S38. H1: contrasts of the per-phase fragility (Tab. S37; interval below each value, paired by initial state). H1 predicts positive values for the eight contrasts of B; the last two rows test whether halving the free-motion weight (D) makes free motion more fragile. Mean of the two seeds: the two seeds’ contrasts averaged, with intervals from resampling the (task, initial state) clusters of both seeds together.",
+    "bbox": [
+     89.2,
+     390.1,
+     522.8,
+     657.2
+    ],
+    "capBox": [
+     58.2,
+     664.3,
+     553.5,
+     695.4
+    ],
+    "id": "p73-TableS38"
+   }
+  ],
+  "74": [
+   {
+    "kind": "table",
+    "label": "Table S39",
+    "caption": "Table S39. H2: cost of delaying visual feedback by 8 steps after the push (pp, DerSimonian–Laird over policy–task cells, interval below each value). Delay cost: perturbation loss with delayed feedback minus that with normal feedback. H2 contrast: mean delay cost at the grasp and the release minus that in free motion; H2 predicts a positive value. Equal-weight mean: unweighted mean of the per-cell contrasts, with an interval that treats the cells as a random sample.",
+    "bbox": [
+     117.3,
+     435.7,
+     494.7,
+     574.4
+    ],
+    "capBox": [
+     58.2,
+     361.3,
+     553.8,
+     403.2
+    ],
+    "id": "p74-TableS39"
+   },
+   {
+    "kind": "table",
+    "label": "Table S40",
+    "caption": "Table S40. Does the policy pull the hand back after it looks again? (all pushed pairs, medians). At step e the normal and the delayed pushed branches are still identical; the normal branch then queries the policy and acts for 8 steps, the delayed branch replays N’s actions for 8 steps. Bottom: per policy at push 1.0, share of pairs whose normal-feedback offset at e+8 is below 0.8 of its value at step e, with the median offsets at e+8 (normal / delayed, cm).",
+    "bbox": [
+     158.5,
+     574.2,
+     453.5,
+     647.3
+    ],
+    "capBox": [
+     58.2,
+     654.3,
+     553.7,
+     696.3
+    ],
+    "id": "p74-TableS40"
+   }
+  ],
+  "75": [
+   {
+    "kind": "table",
+    "label": "Table S41",
+    "caption": "Table S41. H2: holding the wrist image for 0.4 s after the chunk (push 1.0; pp; DerSimonian–Laird over policy–task cells; interval below each value; 7,467 starts in 40 cells, of which 4,517 starts in 24 cells on the six bit-exact tasks). W: no push, held image; PW: the four pushes of Fig. S1, held image. Held image alone: success of N minus that of W. Cost of the held image: perturbation loss with the held image minus that with live images, per start. (b) all tasks, 10 cells per policy.",
+    "bbox": [
+     107.9,
+     495.6,
+     504.1,
+     641.3
+    ],
+    "capBox": [
+     58.2,
+     409.1,
+     553.8,
+     451.0
+    ],
+    "id": "p75-TableS41"
+   },
+   {
+    "kind": "table",
+    "label": "Table S42",
+    "caption": "Table S42. Correcting the hand during the approach (H3, Fig. S5e). Successes over evaluations in each policy–task cell (66 of 80 policy–initial-state units, 2,673 evaluations; GR00T N1.7 is evaluated with 8 noise seeds per initial state, OpenVLA-OFT with one); equal-weight success: mean of the four cells; difference: equal-weight mean minus that of no correction, with an interval for early XY and its combinations. Early: 8 steps 1.0 to 0.65 s before the closure; late: from the closure on.",
+    "bbox": [
+     107.9,
+     495.6,
+     504.1,
+     641.3
+    ],
+    "capBox": [
+     58.2,
+     648.3,
+     554.2,
+     690.3
+    ],
+    "id": "p75-TableS42"
+   }
+  ],
+  "76": [
+   {
+    "kind": "table",
+    "label": "Table S43",
+    "caption": "Table S43. Real-robot perturbations (π0.5 on the left arm of a bimanual Franka; 4 tasks × 3 repeats per perturbation and phase). p01–p06 are executed as one cycle of 10 actions (0.5 s at 20 Hz) before the policy acts again. The sizes of p01–p04 are the nominal value times a factor drawn uniformly from [0.8, 1.2] per rollout; “Commanded size”: the logged range over the 36 rollouts; the measured displacement of the hand is smaller (Sec. S7). A, G, C: approach, grasp and carry.",
+    "bbox": [
+     56.5,
+     68.4,
+     555.5,
+     271.8
+    ],
+    "capBox": [
+     58.2,
+     278.8,
+     553.5,
+     320.9
+    ],
+    "id": "p76-TableS43"
+   }
+  ],
+  "78": [
+   {
+    "kind": "figure",
+    "label": "Figure S6",
+    "caption": "Figure S6. Real-robot perturbations: the approach led to the most failures. (a) Failures by perturbation and phase, pooled over tasks (of 12); hue: phase; shade: failure rate (one scale for all cells). (b) Failures per task (of 24). (c) Failure rate with Wilson intervals; filled: all types (n = 96), open: without the inverted gripper (n = 84).",
+    "bbox": [
+     313.2,
+     68.0,
+     557.5,
+     232.7
+    ],
+    "capBox": [
+     317.2,
+     239.4,
+     553.7,
+     303.3
+    ],
+    "id": "p78-FigureS6"
+   }
+  ]
+ },
+ "sizes": {
+  "1": [
+   612.0,
+   792.0
+  ],
+  "3": [
+   612.0,
+   792.0
+  ],
+  "4": [
+   612.0,
+   792.0
+  ],
+  "5": [
+   612.0,
+   792.0
+  ],
+  "6": [
+   612.0,
+   792.0
+  ],
+  "8": [
+   612.0,
+   792.0
+  ],
+  "13": [
+   612.0,
+   792.0
+  ],
+  "17": [
+   612.0,
+   792.0
+  ],
+  "18": [
+   612.0,
+   792.0
+  ],
+  "20": [
+   612.0,
+   792.0
+  ],
+  "21": [
+   612.0,
+   792.0
+  ],
+  "22": [
+   612.0,
+   792.0
+  ],
+  "23": [
+   612.0,
+   792.0
+  ],
+  "27": [
+   612.0,
+   792.0
+  ],
+  "39": [
+   612.0,
+   792.0
+  ],
+  "42": [
+   612.0,
+   792.0
+  ],
+  "43": [
+   612.0,
+   792.0
+  ],
+  "48": [
+   612.0,
+   792.0
+  ],
+  "50": [
+   612.0,
+   792.0
+  ],
+  "51": [
+   612.0,
+   792.0
+  ],
+  "52": [
+   612.0,
+   792.0
+  ],
+  "53": [
+   612.0,
+   792.0
+  ],
+  "54": [
+   612.0,
+   792.0
+  ],
+  "60": [
+   612.0,
+   792.0
+  ],
+  "67": [
+   612.0,
+   792.0
+  ],
+  "71": [
+   612.0,
+   792.0
+  ],
+  "72": [
+   612.0,
+   792.0
+  ],
+  "73": [
+   612.0,
+   792.0
+  ],
+  "74": [
+   612.0,
+   792.0
+  ],
+  "75": [
+   612.0,
+   792.0
+  ],
+  "76": [
+   612.0,
+   792.0
+  ],
+  "78": [
+   612.0,
+   792.0
+  ]
+ }
+}

@@ -1,0 +1,414 @@
+{
+ "pages": {
+  "2": [
+   {
+    "kind": "figure",
+    "label": "Figure 1",
+    "caption": "Figure 1: Overview. We freeze a VLA with a flow matching action expert. Our method (red) steers the VLA by injecting user inputs into its action expert.",
+    "bbox": [
+     302.0,
+     152.3,
+     508.0,
+     252.5
+    ],
+    "capBox": [
+     306.0,
+     255.5,
+     504.0,
+     284.5
+    ],
+    "id": "p2-Figure1"
+   }
+  ],
+  "4": [
+   {
+    "kind": "figure",
+    "label": "Figure 2",
+    "caption": "Figure 2: a, A stochastic sampler, such as the diffu- sion SDE, injects noise at each time step, and therefore information in the initial condition (IC) is lost over suc- cessive iterations. b, A deterministic sampler, such as the flow matching ODE, defines a diffeomorphism and is therefore invertible, preserving information about the IC in x1. c, The deterministic trajectory integrates an ODE directly to the left mode; the stochastic trajectory integrates a noisy SDE that can arrive at the right mode.",
+    "bbox": [
+     302.0,
+     182.8,
+     508.0,
+     253.9
+    ],
+    "capBox": [
+     306.0,
+     257.1,
+     504.0,
+     345.8
+    ],
+    "id": "p4-Figure2"
+   }
+  ],
+  "6": [
+   {
+    "kind": "figure",
+    "label": "Figure 3",
+    "caption": "Figure 3: a, Task, “put the block in the hole.” The 2 cm blocks are each 10 cm from the hole. b, Joint 1 controls left-right movement. c, We perturb joint 1’s initial condition between τ = 0 and τ = 8 time steps over the horizon of 16 time steps in the π0.5 action chunk. d, As τ increases, the proportion of left trials increases. e, Perturbing the IC does not adversely affect pick or place performance on the task.",
+    "bbox": [
+     104.0,
+     67.5,
+     508.0,
+     153.9
+    ],
+    "capBox": [
+     108.0,
+     156.9,
+     504.0,
+     195.9
+    ],
+    "id": "p6-Figure3"
+   }
+  ],
+  "7": [
+   {
+    "kind": "figure",
+    "label": "Figure 4",
+    "caption": "Figure 4: a, In a multimodal setting, flow control steers the policy toward the left block. b, c, In a unimodal set- ting, the flow IC is transformed into an action that still completes the task. d, In experiments, the IC perturba- tion only affects the trajectory early (red) and not when the task is unambiguous (black and blue).",
+    "bbox": [
+     302.0,
+     280.3,
+     508.0,
+     421.5
+    ],
+    "capBox": [
+     306.0,
+     424.5,
+     504.0,
+     483.4
+    ],
+    "id": "p7-Figure4"
+   }
+  ],
+  "8": [
+   {
+    "kind": "table",
+    "label": "Table 1",
+    "caption": "Table 1: Performance of autonomous vs flow control (FC) steering.",
+    "bbox": [
+     364.6,
+     465.5,
+     504.8,
+     558.6
+    ],
+    "capBox": [
+     365.4,
+     562.0,
+     504.0,
+     581.1
+    ],
+    "id": "p8-Table1"
+   },
+   {
+    "kind": "figure",
+    "label": "Figure 5",
+    "caption": "Figure 5: a, Marker-in-Bowl task. b, Cup-Stacking task. c, Example failure of π0.5-DROID, not lifting a cup high enough and knocking over another. d, The user gives a flow control input “up” to avoid this failure. e, Trial time distribution for Cup-Stacking for the autonomous, flow control, and flow control fine-tuned VLA.",
+    "bbox": [
+     104.0,
+     68.2,
+     503.7,
+     153.9
+    ],
+    "capBox": [
+     108.0,
+     158.8,
+     504.0,
+     187.9
+    ],
+    "id": "p8-Figure5"
+   }
+  ],
+  "17": [
+   {
+    "kind": "table",
+    "label": "Table 2",
+    "caption": "Table 2: On-axis (On) and off-axis (Off) response with the same number of steps for every sampler. Values are in units of 10−3 of the raw LIBERO action (τ = 5, σ = 1.5, 64 observations). Each entry is the mean over the three translation axes and five pairs of noise seeds. DDPM sampling is defined on all 100 diffusion steps. With 10 steps, DDIM generated actions about four times larger than normal. Its entries in those columns therefore do not measure steering. η sets the injected noise; a sampler with η = 0 is deterministic.",
+    "bbox": [
+     154.8,
+     457.5,
+     457.2,
+     575.3
+    ],
+    "capBox": [
+     108.0,
+     575.8,
+     504.0,
+     624.7
+    ],
+    "id": "p17-Table2"
+   },
+   {
+    "kind": "figure",
+    "label": "Figure 6",
+    "caption": "Figure 6: The entries of Table 2 as a function of the number of sampler steps. a, On-axis response. b, Off-axis response. c, Their ratio. Green denotes samplers of the flow matching policy, and orange denotes samplers of the diffusion policy. Points are means over the three translation axes and five pairs of noise seeds. Bars span the five seed pairs, and are smaller than the markers where not visible. Arrows mark DDIM with 10 steps, which is off the scale (values next to them).",
+    "bbox": [
+     104.0,
+     68.0,
+     508.0,
+     215.4
+    ],
+    "capBox": [
+     108.0,
+     218.5,
+     504.0,
+     267.4
+    ],
+    "id": "p17-Figure6"
+   }
+  ],
+  "19": [
+   {
+    "kind": "figure",
+    "label": "Figure 7",
+    "caption": "Figure 7: Five-Block task. a, Task where blocks are separated by 0 cm, 2 cm, or 4 cm. A correct block is randomly specified on each trial. b, Success rate of picking up the correct block.",
+    "bbox": [
+     308.4,
+     163.9,
+     508.0,
+     257.2
+    ],
+    "capBox": [
+     306.0,
+     260.3,
+     504.0,
+     299.2
+    ],
+    "id": "p19-Figure7"
+   },
+   {
+    "kind": "figure",
+    "label": "Figure 8",
+    "caption": "Figure 8: Perturbing the flow ODE integration. a, We perturb the flow process 1 s, 2 s, or 3 s into the trajectory by modifying the flow. b, As more of the flow steps are perturbed, the policy more easily “changes its mind” to reach toward the left block.",
+    "bbox": [
+     307.7,
+     469.5,
+     495.8,
+     550.8
+    ],
+    "capBox": [
+     306.0,
+     561.8,
+     504.0,
+     610.7
+    ],
+    "id": "p19-Figure8"
+   }
+  ],
+  "21": [
+   {
+    "kind": "table",
+    "label": "Table 3",
+    "caption": "Table 3: Trial time for flow control (all users), and for na¨ıve and expert teleop- erators (median split, n=8 each).",
+    "bbox": [
+     361.4,
+     96.2,
+     508.6,
+     158.2
+    ],
+    "capBox": [
+     365.4,
+     161.6,
+     504.0,
+     190.6
+    ],
+    "id": "p21-Table3"
+   }
+  ],
+  "22": [
+   {
+    "kind": "table",
+    "label": "Table 4",
+    "caption": "Table 4: Constants of the flow control implementation on π0.5-DROID.",
+    "bbox": [
+     119.7,
+     489.2,
+     492.3,
+     562.3
+    ],
+    "capBox": [
+     177.0,
+     562.7,
+     435.0,
+     572.0
+    ],
+    "id": "p22-Table4"
+   }
+  ],
+  "24": [
+   {
+    "kind": "figure",
+    "label": "Figure 9",
+    "caption": "Figure 9: Autonomous success of π0.5-LIBERO on held-out initial states after fine-tuning on 60 flow control successes (blue) or on 60 of the policy’s own successes (gray). a, Task 60. b, Task 12. The black point is the policy before fine-tuning. Error bars are 95% binomial confidence intervals (45 episodes per point). A blue star marks a significant difference from the policy before fine-tuning. A bracket with a star marks a significant difference between the two fine-tuned policies at that checkpoint (p < 0.05, exact McNemar tests on paired episodes). The final checkpoint was saved at step 4,999.",
+    "bbox": [
+     163.4,
+     68.0,
+     448.6,
+     233.8
+    ],
+    "capBox": [
+     108.0,
+     236.8,
+     504.0,
+     295.8
+    ],
+    "id": "p24-Figure9"
+   }
+  ],
+  "26": [
+   {
+    "kind": "table",
+    "label": "Table 5",
+    "caption": "Table 5: BC loss of the four chunk populations of Figure 10 (n = 400 chunks per population per task, scored in one run per task). Ratio: median relative to the unsteered median, computed from unrounded medians. In band: fraction of chunks between the 5th and 95th percentiles of the unsteered losses.",
+    "bbox": [
+     159.0,
+     599.9,
+     453.0,
+     682.8
+    ],
+    "capBox": [
+     108.0,
+     683.1,
+     504.0,
+     712.2
+    ],
+    "id": "p26-Table5"
+   },
+   {
+    "kind": "figure",
+    "label": "Figure 10",
+    "caption": "Figure 10: Distribution of the BC loss of Equation (10) under the frozen π0.5-LIBERO on LIBERO-90 task 60 (left) and task 12 (right), for 400 action chunks per population (logarithmic horizontal axis; triangles mark medians). Gray: unsteered (“autonomous”) chunks; blue: flow control chunks; orange: chunks executed by action blending; purple: the user command executed directly.",
+    "bbox": [
+     122.3,
+     21.6,
+     468.2,
+     156.7
+    ],
+    "capBox": [
+     108.0,
+     176.0,
+     504.0,
+     215.1
+    ],
+    "id": "p26-Figure10"
+   }
+  ],
+  "27": [
+   {
+    "kind": "table",
+    "label": "Table 6",
+    "caption": "Table 6: Task success of π0.5-LIBERO steered with flow control by different command sources (50 paired episodes per cell, all cells run together). Task 60 is “pick up the black bowl on the left and put it in the tray” and task 12 is “put the black bowl at the back on the plate.”",
+    "bbox": [
+     195.4,
+     614.6,
+     416.6,
+     682.8
+    ],
+    "capBox": [
+     108.0,
+     683.1,
+     504.0,
+     712.2
+    ],
+    "id": "p27-Table6"
+   }
+  ],
+  "28": [
+   {
+    "kind": "figure",
+    "label": "Figure 11",
+    "caption": "Figure 11: BC loss of the frozen π0.5-LIBERO on executed action chunks, on LIBERO-90 task 60 (a) and task 12 (b), for the replans at which the scripted controller issued a command (20 episodes per method and task; logarithmic horizontal axis; triangles mark medians). Gray: unsteered chunks. Blue: flow control. Red, from light to dark: FRS (our implementation) with N = 10, 20, and 50. Purple: the reference chunk that FRS inverts (from the N = 10 runs).",
+    "bbox": [
+     123.8,
+     68.0,
+     488.2,
+     228.1
+    ],
+    "capBox": [
+     108.0,
+     231.1,
+     504.0,
+     280.1
+    ],
+    "id": "p28-Figure11"
+   }
+  ],
+  "29": [
+   {
+    "kind": "table",
+    "label": "Table 7",
+    "caption": "Table 7: BC loss of the chunk populations of Figure 11 (20 episodes per method and task). n: number of chunks. Ratio: median relative to the unsteered median, computed from unrounded medians. In band: fraction of chunks between the 5th and 95th percentiles of the unsteered losses. FRS reference: the reference chunk that FRS inverts (from the N = 10 runs).",
+    "bbox": [
+     136.5,
+     200.1,
+     475.5,
+     302.9
+    ],
+    "capBox": [
+     108.0,
+     303.2,
+     504.0,
+     342.3
+    ],
+    "id": "p29-Table7"
+   }
+  ]
+ },
+ "sizes": {
+  "2": [
+   612.0,
+   792.0
+  ],
+  "4": [
+   612.0,
+   792.0
+  ],
+  "6": [
+   612.0,
+   792.0
+  ],
+  "7": [
+   612.0,
+   792.0
+  ],
+  "8": [
+   612.0,
+   792.0
+  ],
+  "17": [
+   612.0,
+   792.0
+  ],
+  "19": [
+   612.0,
+   792.0
+  ],
+  "21": [
+   612.0,
+   792.0
+  ],
+  "22": [
+   612.0,
+   792.0
+  ],
+  "24": [
+   612.0,
+   792.0
+  ],
+  "26": [
+   612.0,
+   792.0
+  ],
+  "27": [
+   612.0,
+   792.0
+  ],
+  "28": [
+   612.0,
+   792.0
+  ],
+  "29": [
+   612.0,
+   792.0
+  ]
+ }
+}

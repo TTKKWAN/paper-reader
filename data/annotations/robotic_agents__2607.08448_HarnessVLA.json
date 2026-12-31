@@ -1,0 +1,166 @@
+{
+ "paper": "2607.08448_HarnessVLA",
+ "path": "robotic_agents/2607.08448_HarnessVLA.pdf",
+ "generated": "2026-11-23",
+ "summary": "**읽기 전 프레임:** 이 논문의 질문은 \"VLA를 더 학습시키지 않고, *언제·어디서* 부르게 할지만 바꿔서 OOD 성능을 얼마나 올릴 수 있나?\"입니다. 읽으면서 (1) 어떤 책임이 VLA → planner로 옮겨졌는지, (2) 그 이득이 memory(few-shot bootstrapping) 덕인지 planner reasoning 덕인지, (3) 비교 baseline이 공정한지를 계속 체크하세요.",
+ "items": [
+  {
+   "id": 1,
+   "page": 2,
+   "section": "Abstract",
+   "role": "claim",
+   "text": "Rather than expanding the skill library, the harness learns the operating range of these fixed primitives from task-specific execution traces, global success rules, and failure models.",
+   "questions": [
+    {
+     "q": "\"skill library를 늘리는 것\"과 \"고정된 primitive의 operating range를 배우는 것\"은 구체적으로 무엇이 다른가? 각각을 택했을 때 새 task에서 필요한 작업량은 어떻게 달라질까?",
+     "hint": "Library 확장(ASPIRE 같은 방향)은 새 능력 자체를 추가하는 것이고, operating range 학습은 *같은 7개 primitive를 어떤 조건·순서·자세에서 부를지*를 memory로 축적하는 것입니다. 후자는 vocabulary가 고정이라 검증·감사가 쉽지만, primitive 조합으로 표현 불가능한 행동은 원천적으로 못 합니다 (Sec 6 future work와 연결)."
+    },
+    {
+     "q": "여기서 \"learns\"는 gradient 학습인가? 그렇지 않다면 무엇이 어디에 저장되는가?",
+     "hint": "파라미터 학습이 아니라 JSONL trace(Task Specific Memory)와 success rule/failure model 텍스트(Global Memory)를 planner의 context로 넣는 in-context 방식입니다 (Sec 2.2)."
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "page": 2,
+   "section": "1 Introduction",
+   "role": "problem",
+   "text": "Each paradigm is powerful, but each assigns the wrong component too much responsibility: monolithic VLAs must absorb language grounding, long-horizon composition, and low-level control inside a single policy, whereas coding agents must realize physically delicate interactions through hand-designed or agent-generated APIs.",
+   "questions": [
+    {
+     "q": "저자가 말하는 \"wrong component\"는 각 paradigm에서 무엇이고, 그 책임을 누구에게 넘기는 것이 이 논문의 해법인가? 표로 정리해 보자.",
+     "hint": "VLA: language grounding / long-horizon composition → planner로. Coding agent: contact-rich 상호작용 → frozen VLA(VLA ACT)로. 즉 '각자 잘하는 것만 시키는' 분업이 논문 전체의 thesis입니다."
+    },
+    {
+     "q": "이 분업이 깨지는 경우는 언제일까? (예: contact와 semantic 판단이 동시에 필요한 순간)",
+     "hint": "예를 들어 잡는 도중 물체 정체를 다시 판단해야 하는 경우 — planner는 VLA 실행 중에는 개입하지 못합니다. Sec 6의 'open feedback loop' 한계와 연결됩니다."
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "page": 3,
+   "section": "1 Introduction",
+   "role": "insight",
+   "text": "This converts the VLA from a monolithic trajectory policy into a reusable contact specialist, extending it to the tasks outside its original trajectory distribution without fine-tuning or deployment-time primitive expansion.",
+   "questions": [
+    {
+     "q": "VLA가 \"trajectory policy\"에서 \"contact specialist\"가 되면, VLA에게 주어지는 입력 분포(관측·자세·prompt)는 어떻게 달라지는가? 왜 그게 OOD 문제를 줄이는가?",
+     "hint": "Planner가 analytic primitive로 로봇을 VLA가 익숙한 pre-contact 상태로 staging해 주므로, VLA는 전체 task 대신 *학습 분포와 비슷한 local 구간*만 봅니다 (Figure 2, Key Finding 2의 'staging restores a VLA-compatible local state')."
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "page": 3,
+   "section": "1 Introduction",
+   "role": "method",
+   "text": "Harness VLA treats VLA execution as a retryable local attempt: the planner can stage the robot into a favorable local observation, invoke the VLA, inspect the contact outcome, and re-stage if needed.",
+   "questions": [
+    {
+     "q": "stage → invoke → inspect → re-stage 루프에서 \"inspect\"는 무엇으로 판단하는가? 이 판단이 틀리면(false success) 어떤 일이 생기나?",
+     "hint": "RGB-D 관측과 proprioception(gripper 상태 등)을 planner가 보고 판단합니다. Global Memory에 'empty-grasp', 'false success detection' failure model이 들어가는 이유가 바로 이 inspect 단계의 오류 때문입니다 (Sec 2.2, Figure 7 상단 예시)."
+    },
+    {
+     "q": "End-to-end VLA rollout에서는 왜 이런 retry가 자연스럽게 안 되는가?",
+     "hint": "Monolithic rollout에선 한 번의 contact 실패가 이후 trajectory 전체를 분포 밖으로 밀어내고, 정책이 '다시 준비 자세로 돌아가기'를 학습하지 않았을 가능성이 큽니다 (Key Finding 2, 'retry localizes contact failures')."
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "page": 5,
+   "section": "2.2 Architecture",
+   "role": "method",
+   "text": "This file explicitly records the successful step-by-step primitive calls, parameterizing them by replacing concrete spatial coordinates with symbolic perception queries to make the sequence reusable across different spatial layouts.",
+   "questions": [
+    {
+     "q": "\"concrete coordinate → symbolic perception query\" 치환이 없다면 Task Specific Memory는 position-swap(S) perturbation에서 어떻게 실패할까?",
+     "hint": "좌표를 그대로 replay하면 물체가 바뀐 위치에서 엉뚱한 곳으로 이동합니다. Query(예: '빨간 그릇의 위치')로 바꿔두면 배포 시 현재 RGB-D로 다시 grounding됩니다. Flash Mode(Sec 4.1)도 같은 원리로 waypoint를 object-relative로 저장합니다."
+    },
+    {
+     "q": "이 trace는 몇 개의 reference seed에서 만들어지는가? 그게 few-shot 비교의 공정성에 어떤 의미가 있나?",
+     "hint": "Task당 reference seed 하나에서 bootstrapping합니다. 평가 seed와 분리되어 있는지(예: RoboCasa는 held-out s1–s5) 확인해 보세요. Baseline VLA들은 이런 task-level 탐색 기회가 없다는 점도 비교 해석 시 고려할 부분입니다."
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "page": 9,
+   "section": "3.2 LIBERO-Pro",
+   "role": "evidence",
+   "text": "The direct πRLinf baseline reaches 50.0% overall under our protocol, showing that the gain does not simply come from the frozen VLA backbone.",
+   "questions": [
+    {
+     "q": "왜 이 baseline이 다른 VLA 행(OpenVLA, π0 등 ~0%)보다 이 논문의 주장에 더 중요한가? Harness VLA(CC) 82.4%와의 차이는 무엇의 효과로 봐야 하나?",
+     "hint": "πRLinf는 VLA ACT 안에 들어가는 *바로 그 checkpoint*라서 backbone을 통제한 ablation 역할을 합니다. 50.0 → 82.4의 차이가 harness(planner + memory + analytic primitive)의 순수 기여에 가깝습니다. 반면 38.6pp headline은 RATS 대비라는 점도 구분해서 읽으세요."
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "page": 9,
+   "section": "3.2 Zero-shot",
+   "role": "result",
+   "text": "Without this memory, the planner retains much of its semantic re-binding ability under instruction redirection (79.0% zero-shot versus 87.0% few-shot on Goal-T), but drops substantially under position swaps (31.0% zero-shot versus 87.0% few-shot on Goal-S).",
+   "questions": [
+    {
+     "q": "왜 memory를 빼면 T(instruction redirection)는 거의 유지되는데 S(position swap)는 크게 떨어질까? 각각 어떤 능력에 의존하는지 생각해 보자.",
+     "hint": "T는 '무엇을 집을지' 언어 재해석 문제라 LLM planner의 일반 reasoning으로 해결됩니다. S는 '어디서 어떤 자세로 VLA를 부를지'라는 공간·staging 노하우 문제라, bootstrapping으로 얻은 primitive 조합(Task Specific Memory)이 결정적입니다."
+    },
+    {
+     "q": "이 결과는 논문의 핵심 기여 중 어느 쪽(planner reasoning vs. memory)이 더 크다는 증거인가? 다른 benchmark에서도 일반화된다고 볼 수 있나?",
+     "hint": "Zero-shot 분석은 LIBERO-Pro Goal 하나에서만 수행됐습니다. 일반화 주장의 범위를 스스로 판단해 보세요."
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "page": 12,
+   "section": "3.3 Key Finding 2",
+   "role": "insight",
+   "text": "This mechanism explains why the harness can improve a frozen VLA without changing its parameters: it learns where the VLA should begin acting, rather than asking the policy to absorb the full distribution shift by itself.",
+   "questions": [
+    {
+     "q": "\"where the VLA should begin acting\"을 학습한다는 건 결국 무엇을 최적화하는 것인가? 이것을 VLA fine-tuning과 비교하면 장단점은?",
+     "hint": "VLA의 *초기 상태 분포*를 planner가 조정하는 것 — 즉 정책을 바꾸는 대신 정책이 보는 입력 분포를 학습 분포 쪽으로 옮기는 것입니다. 장점: 파라미터 불변, 모델 교체 용이. 단점: VLA가 애초에 못 하는 contact skill은 해결 불가, staging 가능한 상태가 존재해야 함."
+    },
+    {
+     "q": "Figure 4(VLA 호출 횟수 cap별 성공률)는 이 주장을 어떻게 뒷받침하는가? 그래프가 '빠르게 포화'한다는 건 무엇을 의미하나?",
+     "hint": "몇 번의 planner-staged 호출만으로 frozen baseline을 넘고 이후 포화 → retry는 유용하지만 sparse하다는 것. 무한 retry로 성공률을 '사는' 것이 아님을 보여주려는 그림입니다."
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "page": 13,
+   "section": "3.3 Key Finding 3",
+   "role": "insight",
+   "text": "Thus, the analytic vocabulary does not solve contact-rich manipulation by itself; it expands the conditions under which the same frozen VLA can be reused.",
+   "questions": [
+    {
+     "q": "Figure 6에서 LIBERO-Pro는 대부분 analytic primitive 이후에 완료되는데 RoboCasa/RoboTwin은 VLA primitive에서 완료되는 비율이 높다. 이 차이는 task 구조에 대해 무엇을 말해주나?",
+     "hint": "LIBERO류는 '잡고 → 옮기고 → 놓기'라 마지막 단계가 non-contact(transport/release). RoboCasa/RoboTwin은 fixture 조작, constrained placement 등 마지막이 contact-rich. 즉 analytic primitive의 기여 비중은 task에 따라 다르고, 'VLA가 할 일'의 양도 달라집니다."
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "page": 18,
+   "section": "6 Limitations",
+   "role": "limitation",
+   "text": "Our current framework is limited by an open feedback loop between the high-level planner and low-level VLA.",
+   "questions": [
+    {
+     "q": "\"open feedback loop\"란 구체적으로 무엇이 열려 있다는 뜻인가? VLA ACT 실행 중에 planner가 알 수 없는 정보는?",
+     "hint": "Planner는 VLA ACT가 끝난 뒤(early-return predicate τ 충족 또는 chunk budget 소진)에만 결과를 봅니다. 실행 중 미끄러짐, 잘못된 물체 접촉 등을 실시간으로 교정하지 못하고, VLA의 실패 원인 정보도 planner→VLA로 전달되지 않습니다."
+    },
+    {
+     "q": "내 연구(예: action chunk / compression, VLA 배포)라면 이 한계를 어떻게 메울 수 있을까? planner와 VLA 사이에 어떤 신호를 추가하겠는가?",
+     "hint": "예: chunk 단위 progress/uncertainty 신호를 planner에 노출, τ를 학습된 success detector로 대체, chunk 길이를 planner가 adaptive하게 지정 등. 정답은 없으니 자유롭게 적고 Claude 피드백을 받아보세요."
+    }
+   ]
+  }
+ ]
+}

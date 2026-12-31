@@ -1,0 +1,492 @@
+{
+ "pages": {
+  "1": [
+   {
+    "kind": "figure",
+    "label": "Figure 1",
+    "caption": "Figure 1: Overview. (a) VLAs often suffer from counterfactual failures due to vision shortcuts, defaulting to well-learned scene-specific behaviors instead of faithfully following instructions. (b) We study this issue and introduce LIBERO-CF, the first counterfactual benchmark for evaluating language following in VLAs. (c) We propose Counterfactual Action Guidance (CAG), a dual-branch inference scheme that mitigates counterfactual failures in VLAs. (d) Experimental comparison.",
+    "bbox": [
+     106.4,
+     198.4,
+     505.3,
+     371.6
+    ],
+    "capBox": [
+     108.0,
+     375.0,
+     504.0,
+     428.8
+    ],
+    "id": "p1-Figure1"
+   }
+  ],
+  "4": [
+   {
+    "kind": "table",
+    "label": "Table 1",
+    "caption": "Table 1: Evidence of vision shortcuts on LIBERO. Results are success rates (%).",
+    "bbox": [
+     326.6,
+     598.9,
+     501.4,
+     674.8
+    ],
+    "capBox": [
+     325.8,
+     573.7,
+     504.0,
+     594.7
+    ],
+    "id": "p4-Table1"
+   },
+   {
+    "kind": "figure",
+    "label": "Figure 2",
+    "caption": "Figure 2: Evidence for Vision Shortcuts in VLAs. (a) We visualize the distribution of grasp positions from 50 trials as heatmaps under different instructions. Even when given counterfactual or empty instructions, VLAs execute the well-learned training task in the scene. (b) Removing the training-task object in the scene improves the success rates of VLAs on counterfactual instructions.",
+    "bbox": [
+     111.1,
+     68.9,
+     503.5,
+     207.6
+    ],
+    "capBox": [
+     108.0,
+     215.6,
+     504.0,
+     258.4
+    ],
+    "id": "p4-Figure2"
+   }
+  ],
+  "5": [
+   {
+    "kind": "table",
+    "label": "Table 2",
+    "caption": "Table 2: Impact of training-task objects on vision shortcuts. Results are percentages (%).",
+    "bbox": [
+     316.7,
+     192.0,
+     499.4,
+     293.3
+    ],
+    "capBox": [
+     313.9,
+     166.8,
+     504.0,
+     187.8
+    ],
+    "id": "p5-Table2"
+   },
+   {
+    "kind": "figure",
+    "label": "Figure 3",
+    "caption": "Figure 3: CAG Overview.",
+    "bbox": [
+     290.0,
+     416.1,
+     516.7,
+     519.8
+    ],
+    "capBox": [
+     348.1,
+     519.9,
+     454.0,
+     529.9
+    ],
+    "id": "p5-Figure3"
+   }
+  ],
+  "6": [
+   {
+    "kind": "table",
+    "label": "Table 3",
+    "caption": "Table 3: Quantitative evaluation of VLAs on the LIBERO-CF benchmark. Results are language grounding and task success rates (%). F. denotes Faithful and B. denotes Biased.",
+    "bbox": [
+     108.8,
+     97.2,
+     501.4,
+     281.2
+    ],
+    "capBox": [
+     108.0,
+     72.0,
+     504.0,
+     93.0
+    ],
+    "id": "p6-Table3"
+   }
+  ],
+  "7": [
+   {
+    "kind": "table",
+    "label": "Table 4",
+    "caption": "Table 4: Training strategies for Counterfactual Action Guidance with π0.5.",
+    "bbox": [
+     304.1,
+     249.9,
+     505.9,
+     378.3
+    ],
+    "capBox": [
+     306.0,
+     224.6,
+     504.0,
+     246.2
+    ],
+    "id": "p7-Table4"
+   },
+   {
+    "kind": "figure",
+    "label": "Figure 4",
+    "caption": "Figure 4: Investigation of guidance scale.",
+    "bbox": [
+     313.9,
+     478.6,
+     508.0,
+     558.4
+    ],
+    "capBox": [
+     325.4,
+     556.3,
+     496.5,
+     566.4
+    ],
+    "id": "p7-Figure4"
+   }
+  ],
+  "9": [
+   {
+    "kind": "table",
+    "label": "Table 5",
+    "caption": "Table 5: CAG with additional counterfactual data.",
+    "bbox": [
+     107.5,
+     89.3,
+     326.3,
+     149.4
+    ],
+    "capBox": [
+     110.9,
+     79.0,
+     322.9,
+     89.0
+    ],
+    "id": "p9-Table5"
+   },
+   {
+    "kind": "table",
+    "label": "Table 6",
+    "caption": "Table 6: Computational overhead.",
+    "bbox": [
+     331.0,
+     94.3,
+     502.8,
+     146.0
+    ],
+    "capBox": [
+     345.1,
+     79.0,
+     488.6,
+     89.0
+    ],
+    "id": "p9-Table6"
+   }
+  ],
+  "16": [
+   {
+    "kind": "table",
+    "label": "Table 7",
+    "caption": "Table 7: Quantitative evaluation of X-VLA on LIBERO-CF. Results are percentages (%). F. denotes Faithful and B. denotes Biased.",
+    "bbox": [
+     104.3,
+     97.2,
+     505.5,
+     208.8
+    ],
+    "capBox": [
+     108.0,
+     72.0,
+     504.0,
+     93.0
+    ],
+    "id": "p16-Table7"
+   }
+  ],
+  "17": [
+   {
+    "kind": "figure",
+    "label": "Figure 6",
+    "caption": "Figure 6: Our real-world setup. We conduct all real-world experiments using a Franka Research 3 robot arm with a Robotiq 2F-85 gripper, with a ZED 2i and a ZED mini.",
+    "bbox": [
+     203.8,
+     68.6,
+     408.4,
+     224.0
+    ],
+    "capBox": [
+     108.0,
+     227.7,
+     504.0,
+     248.7
+    ],
+    "id": "p17-Figure6"
+   },
+   {
+    "kind": "figure",
+    "label": "Figure 7",
+    "caption": "Figure 7: Additional real-world experiments for long-horizon reasoning. CAG improves the performance of π0.5 across both scenes, consistent with the discussed dimensions in the main paper.",
+    "bbox": [
+     113.9,
+     264.2,
+     498.1,
+     437.0
+    ],
+    "capBox": [
+     108.0,
+     439.9,
+     504.0,
+     462.4
+    ],
+    "id": "p17-Figure7"
+   }
+  ],
+  "18": [
+   {
+    "kind": "table",
+    "label": "Table 8",
+    "caption": "Table 8: Real-world task descriptions across scenes. Each scene contains one in-domain instruc- tion and two under-observed instructions.",
+    "bbox": [
+     104.0,
+     97.2,
+     508.0,
+     257.8
+    ],
+    "capBox": [
+     108.0,
+     79.0,
+     504.0,
+     99.9
+    ],
+    "id": "p18-Table8"
+   }
+  ],
+  "19": [
+   {
+    "kind": "figure",
+    "label": "Figure 8",
+    "caption": "Figure 8: Qualitative comparisons with and without Counterfactual Action Guidance.",
+    "bbox": [
+     136.0,
+     69.3,
+     486.9,
+     529.4
+    ],
+    "capBox": [
+     125.1,
+     533.4,
+     486.9,
+     543.4
+    ],
+    "id": "p19-Figure8"
+   }
+  ],
+  "20": [
+   {
+    "kind": "figure",
+    "label": "Figure 9",
+    "caption": "Figure 9: Real-world rollouts using Counterfactual Action Guidance for object recognition.",
+    "bbox": [
+     105.1,
+     98.3,
+     507.4,
+     330.9
+    ],
+    "capBox": [
+     113.6,
+     351.3,
+     498.4,
+     361.3
+    ],
+    "id": "p20-Figure9"
+   },
+   {
+    "kind": "figure",
+    "label": "Figure 10",
+    "caption": "Figure 10: Real-world rollouts using Counterfactual Action Guidance for spatial reasoning.",
+    "bbox": [
+     104.8,
+     426.1,
+     507.5,
+     659.0
+    ],
+    "capBox": [
+     113.4,
+     679.7,
+     498.6,
+     689.7
+    ],
+    "id": "p20-Figure10"
+   }
+  ],
+  "21": [
+   {
+    "kind": "figure",
+    "label": "Figure 11",
+    "caption": "Figure 11: Real-world rollouts using Counterfactual Action Guidance for goal targeting.",
+    "bbox": [
+     104.7,
+     70.8,
+     507.2,
+     402.9
+    ],
+    "capBox": [
+     120.0,
+     424.2,
+     492.0,
+     434.3
+    ],
+    "id": "p21-Figure11"
+   },
+   {
+    "kind": "figure",
+    "label": "Figure 12",
+    "caption": "Figure 12: Real-world rollouts using Counterfactual Action Guidance for out-of-distribution generalization.",
+    "bbox": [
+     104.7,
+     443.0,
+     507.2,
+     675.7
+    ],
+    "capBox": [
+     108.0,
+     696.6,
+     504.0,
+     717.5
+    ],
+    "id": "p21-Figure12"
+   }
+  ],
+  "22": [
+   {
+    "kind": "figure",
+    "label": "Figure 13",
+    "caption": "Figure 13: Real-world rollouts using Counterfactual Action Guidance for long-horizon reason- ing.",
+    "bbox": [
+     105.2,
+     441.7,
+     506.7,
+     642.8
+    ],
+    "capBox": [
+     108.0,
+     664.1,
+     504.0,
+     685.0
+    ],
+    "id": "p22-Figure13"
+   }
+  ],
+  "23": [
+   {
+    "kind": "table",
+    "label": "Table 9",
+    "caption": "Table 9: Breakdown results in real-world experiments (Part 1). Each entry is reported as suc- cessful executions / total attempts. Rows denote the instructed target; columns denote the executed outcome.",
+    "bbox": [
+     155.9,
+     189.6,
+     453.9,
+     642.1
+    ],
+    "capBox": [
+     108.0,
+     153.5,
+     504.0,
+     185.3
+    ],
+    "id": "p23-Table9"
+   }
+  ],
+  "24": [
+   {
+    "kind": "table",
+    "label": "Table 10",
+    "caption": "Table 10: Breakdown results in real-world experiments (Part 2). Each entry is reported as suc- cessful executions / total attempts. Rows denote the instructed target; columns denote the executed outcome.",
+    "bbox": [
+     150.2,
+     189.6,
+     459.5,
+     642.1
+    ],
+    "capBox": [
+     108.0,
+     153.5,
+     504.0,
+     185.3
+    ],
+    "id": "p24-Table10"
+   }
+  ]
+ },
+ "sizes": {
+  "1": [
+   612.0,
+   792.0
+  ],
+  "4": [
+   612.0,
+   792.0
+  ],
+  "5": [
+   612.0,
+   792.0
+  ],
+  "6": [
+   612.0,
+   792.0
+  ],
+  "7": [
+   612.0,
+   792.0
+  ],
+  "9": [
+   612.0,
+   792.0
+  ],
+  "16": [
+   612.0,
+   792.0
+  ],
+  "17": [
+   612.0,
+   792.0
+  ],
+  "18": [
+   612.0,
+   792.0
+  ],
+  "19": [
+   612.0,
+   792.0
+  ],
+  "20": [
+   612.0,
+   792.0
+  ],
+  "21": [
+   612.0,
+   792.0
+  ],
+  "22": [
+   612.0,
+   792.0
+  ],
+  "23": [
+   612.0,
+   792.0
+  ],
+  "24": [
+   612.0,
+   792.0
+  ]
+ }
+}

@@ -1,0 +1,5 @@
+.web-foot { padding: 10px 12px; font-size: 11px; line-height: 1.5; opacity: .8; border-top: 1px solid rgba(128,128,128,.3); }
+.web-foot button { font: inherit; margin-right: 6px; cursor: pointer; }
+.web-foot p { margin: 6px 0 0; }
+/* features that need the local server */
+#mvAdd, #genBtn, #model { display: none !important; }

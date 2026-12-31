@@ -1,0 +1,468 @@
+{
+ "pages": {
+  "1": [
+   {
+    "kind": "figure",
+    "label": "Figure 1",
+    "caption": "Figure 1 | Zetta closes the loop for embodied self-evolution. Frequent runtime critics trigger recoveries during execution, while verified failures are distilled into reusable critic and recovery skills across rollouts. A hardware-decoupled rollout layer scales this process across heterogeneous environments, models, CPUs, and GPUs. Zetta enables sustained same-task improvement, zero-shot skill transfer, robotic \"Aha moment\", and accelerated agent execution.",
+    "bbox": [
+     107.1,
+     209.8,
+     504.9,
+     546.1
+    ],
+    "capBox": [
+     62.0,
+     550.8,
+     550.9,
+     594.6
+    ],
+    "id": "p1-Figure1"
+   }
+  ],
+  "6": [
+   {
+    "kind": "figure",
+    "label": "Figure 2",
+    "caption": "Figure 2 | Overview of the Zetta evolutionary framework. The system operates in a continuous loop between online execution and offline evolution. (Left) Parallel Rollouts: Action policy executes tasks, monitored by an Evolvable Harness (H) composed of Critics (𝐶), Recovery (𝑅), and Tools (𝑇), all under the high-level adjudication of an Orchestrator Agent. Rollouts are categorized into success and failure trajectories. (Right) Reflection & Evolve: Failed trajectories trigger a three-phase offline evolution cycle. Phase I profiles failures by clustering them against successful reference baselines. Phase II performs causal diagnosis to locate the root failure layer (𝐿∗), followed by minimal harness repair to update 𝐶, 𝑅, and 𝑇. Phase III generalizes seed-specific repairs into a unified, versioned Harness Package (H𝑚𝑒𝑟𝑔𝑒𝑑), which is then fed back into the execution loop.",
+    "bbox": [
+     56.5,
+     55.6,
+     554.9,
+     303.1
+    ],
+    "capBox": [
+     62.4,
+     306.1,
+     551.5,
+     425.4
+    ],
+    "id": "p6-Figure2"
+   }
+  ],
+  "14": [
+   {
+    "kind": "figure",
+    "label": "Figure 3",
+    "caption": "Figure 3 | Three-layer architecture of the rollout infrastructure. The Control Plane routes agent requests to specialized Env Workers and Rollout Workers, which manage environment simulation and model inference respectively.",
+    "bbox": [
+     58.4,
+     55.6,
+     553.6,
+     338.6
+    ],
+    "capBox": [
+     62.4,
+     353.5,
+     549.6,
+     391.4
+    ],
+    "id": "p14-Figure3"
+   }
+  ],
+  "19": [
+   {
+    "kind": "table",
+    "label": "Table 1",
+    "caption": "Table 1 | Core API primitives exposed to agents. All primitives support batching across sessions.",
+    "bbox": [
+     62.1,
+     71.5,
+     549.9,
+     328.9
+    ],
+    "capBox": [
+     62.0,
+     333.8,
+     513.4,
+     346.7
+    ],
+    "id": "p19-Table1"
+   }
+  ],
+  "21": [
+   {
+    "kind": "figure",
+    "label": "Figure 4",
+    "caption": "Figure 4 | Physical-intelligence “Aha” moments on LIBERO-Pro. Similar to RoboCasa, v0 denotes the Pure-VLA baseline and v1 represents early symptomatic repairs (e.g., staging or local gates) that yield stagnant performance. The “Aha” at v2 occurs when the agent identifies and resolves the decisive physical bottleneck (e.g., grasp retention or semantic approach), triggering a sharp increase in execution reliability.",
+    "bbox": [
+     58.4,
+     55.6,
+     553.6,
+     212.7
+    ],
+    "capBox": [
+     62.4,
+     233.3,
+     549.8,
+     298.5
+    ],
+    "id": "p21-Figure4"
+   }
+  ],
+  "22": [
+   {
+    "kind": "figure",
+    "label": "Figure 5",
+    "caption": "Figure 5 | Physical-intelligence “Aha” moments on RoboCasa. L2-v0 is the original Pure-VLA baseline, while L2-v1 is an intermediate internal version. The flat L2-v0–L2-v1 segments summarize a period where early candidate fixes overfit individual failures. Once the agent identifies the key physical bottleneck (e.g., EEF alignment or centered contact), L2-v2 produces a sharp success-rate increase.",
+    "bbox": [
+     103.7,
+     118.1,
+     533.0,
+     209.6
+    ],
+    "capBox": [
+     61.5,
+     237.9,
+     551.2,
+     289.4
+    ],
+    "id": "p22-Figure5"
+   }
+  ],
+  "23": [
+   {
+    "kind": "figure",
+    "label": "Figure 6",
+    "caption": "Figure 6 | Cumulative physical-intelligence scaling on LIBERO-Pro Goal. Average performance across ten tasks under Goal-T and Goal-S perturbations. Each point denotes a selected cumulative harness version. The base VLA is frozen throughout evolution.",
+    "bbox": [
+     58.4,
+     55.6,
+     553.6,
+     215.5
+    ],
+    "capBox": [
+     62.1,
+     238.1,
+     549.6,
+     276.0
+    ],
+    "id": "p23-Figure6"
+   },
+   {
+    "kind": "figure",
+    "label": "Figure 7",
+    "caption": "Figure 7 | Cross-task scaling from the Goal-T8 source task. Three cumulative Critic–Recovery capabilities discovered on Goal-T8 are transferred to Goal-T2, Goal-T6, and Goal-S3. Curves report complete fixed- seed evaluations of each cumulative stack. Shaded regions denote Wilson 95% confidence intervals. The right-hand frames illustrate the corresponding failure and recovery mechanisms rather than additional transfer measurements.",
+    "bbox": [
+     122.6,
+     291.3,
+     491.1,
+     515.4
+    ],
+    "capBox": [
+     62.4,
+     523.3,
+     551.4,
+     588.3
+    ],
+    "id": "p23-Figure7"
+   }
+  ],
+  "24": [
+   {
+    "kind": "figure",
+    "label": "Figure 8",
+    "caption": "Figure 8 | Cross-task scaling from the Goal-S5 source task. Cumulative Critic–Recovery capabilities discovered on Goal-S5 are transferred to Goal-S3, Goal-S4, and Goal-S9. Within each task, all four arms use the same fixed seeds, policy RNGs, checkpoint, and execution budget. Shaded regions denote Wilson 95% confidence intervals.",
+    "bbox": [
+     58.4,
+     55.6,
+     553.6,
+     332.2
+    ],
+    "capBox": [
+     62.1,
+     331.5,
+     549.6,
+     383.1
+    ],
+    "id": "p24-Figure8"
+   },
+   {
+    "kind": "figure",
+    "label": "Figure 9",
+    "caption": "Figure 9 | Cumulative reflection scaling across 18 RoboCasa tasks. The macro-average suc- cess rate increases from 73.56% for the frozen parent harness to 78.71%, 84.85%, 90.54%, and 93.56% after four cumulative global repair rounds. Each checkpoint retains the previously validated critic, recovery, and tool capabilities.",
+    "bbox": [
+     326.4,
+     412.0,
+     553.6,
+     572.5
+    ],
+    "capBox": [
+     329.4,
+     577.2,
+     551.4,
+     669.3
+    ],
+    "id": "p24-Figure9"
+   }
+  ],
+  "25": [
+   {
+    "kind": "figure",
+    "label": "Figure 10",
+    "caption": "Figure 10 | Reflection-driven scaling and transfer on PnP tasks. On PnP-Stove, successive rounds add object-relative pregrasp alignment, bounded regrasp after grasp loss, and stable placement. The lower panels apply the cumulative checkpoints to PnP-Sink, PnP-Cabinet, and PnP-Toaster without an additional training or evolution loop. The right-hand panels show the failure signatures identified by the critic and the corresponding recoveries.",
+    "bbox": [
+     70.5,
+     234.8,
+     541.4,
+     525.7
+    ],
+    "capBox": [
+     62.4,
+     530.3,
+     549.9,
+     595.4
+    ],
+    "id": "p25-Figure10"
+   }
+  ],
+  "26": [
+   {
+    "kind": "figure",
+    "label": "Figure 11",
+    "caption": "Figure 11 | Reflection-driven scaling and transfer on articulated interaction tasks. On TurnOffStove, successive rounds add target localization, collision-aware pre-contact approach, and stable EEF–target contact. The lower panels apply the cumulative checkpoints to TurnOnSinkFaucet, OpenCabinet, and TurnOnMicrowave without an additional training or evolution loop. The right-hand panels show the diagnosed target, approach, and contact failures together with the recovered states.",
+    "bbox": [
+     58.4,
+     55.6,
+     553.6,
+     360.1
+    ],
+    "capBox": [
+     62.0,
+     364.8,
+     551.2,
+     429.8
+    ],
+    "id": "p26-Figure11"
+   }
+  ],
+  "27": [
+   {
+    "kind": "table",
+    "label": "Table 2",
+    "caption": "Table 2 | Success rates (%) on 18 RoboCasa Atomic-Seen tasks. Task identifiers follow Appendix A. The best result for each task is shown in bold. “Avg.” is the macro-average over all 18 tasks.",
+    "bbox": [
+     131.5,
+     108.6,
+     480.5,
+     217.8
+    ],
+    "capBox": [
+     62.0,
+     73.6,
+     551.5,
+     98.1
+    ],
+    "id": "p27-Table2"
+   },
+   {
+    "kind": "table",
+    "label": "Table 3",
+    "caption": "Table 3 | Success rates (%) on LIBERO-Pro. The best result for each task is shown in bold. “Average” is the macro-average over 10 tasks.",
+    "bbox": [
+     60.8,
+     306.5,
+     551.2,
+     442.3
+    ],
+    "capBox": [
+     62.0,
+     271.7,
+     549.6,
+     296.1
+    ],
+    "id": "p27-Table3"
+   }
+  ],
+  "28": [
+   {
+    "kind": "figure",
+    "label": "Figure 12",
+    "caption": "Figure 12 | A sequence of critic–recovery interventions during aPnP episode. The VLA first picks and transports the object. A critic detects a lost grasp and triggers a re-approach recovery; an invalid re-grasp pose then triggers GraspGen to synthesize a feasible grasp pose; near the goal, a final critic invokes stable CAP placement. After each local repair, control returns to the nominal VLA only after the recovery state is verified.",
+    "bbox": [
+     58.4,
+     55.6,
+     553.6,
+     378.7
+    ],
+    "capBox": [
+     62.4,
+     383.4,
+     549.9,
+     448.4
+    ],
+    "id": "p28-Figure12"
+   }
+  ],
+  "29": [
+   {
+    "kind": "figure",
+    "label": "Figure 13",
+    "caption": "Figure 13 | Critic–recovery promotion progressively moves the failure frontier in LIBERO-Pro Goal-S5. The parent VLA exhausts its execution budget without a timely recovery handoff. Successive promotion rounds introduce a retention-gated handoff, a contact-gated grasp recovery, and a bounded re-grasp retry. Each addition resolves the previously exposed failure and reveals a later-stage bottleneck, until retained transport resumes and the official stove-front relation is satisfied.",
+    "bbox": [
+     107.1,
+     198.0,
+     504.9,
+     505.7
+    ],
+    "capBox": [
+     62.0,
+     510.3,
+     551.5,
+     575.3
+    ],
+    "id": "p29-Figure13"
+   }
+  ],
+  "30": [
+   {
+    "kind": "figure",
+    "label": "Figure 14",
+    "caption": "Figure 14 | Per-episode latency versus concurrency. Z-Infra maintains controlled growth while baselines exhibit explosive degradation or inherently high overhead. Both baselines encounter OOM beyond concurrency 16.",
+    "bbox": [
+     58.4,
+     55.6,
+     553.6,
+     259.7
+    ],
+    "capBox": [
+     62.4,
+     264.3,
+     549.6,
+     302.2
+    ],
+    "id": "p30-Figure14"
+   }
+  ],
+  "31": [
+   {
+    "kind": "figure",
+    "label": "Figure 15",
+    "caption": "Figure 15 | Rollout throughput versus concurrency. Z-Infra scales to 35.1 ep/min at concurrency 64, achieving 7.7× and 12.8× higher throughput than baselines at concurrency 16. Baselines fail beyond concurrency 16 due to OOM.",
+    "bbox": [
+     58.4,
+     55.6,
+     553.6,
+     259.9
+    ],
+    "capBox": [
+     62.4,
+     264.3,
+     551.2,
+     302.4
+    ],
+    "id": "p31-Figure15"
+   }
+  ],
+  "34": [
+   {
+    "kind": "table",
+    "label": "Table 4",
+    "caption": "Table 4 | Mapping from compact identifiers to official RoboCasa task names.",
+    "bbox": [
+     94.1,
+     95.0,
+     269.4,
+     243.4
+    ],
+    "capBox": [
+     62.0,
+     73.7,
+     421.3,
+     86.5
+    ],
+    "id": "p34-Table4"
+   }
+  ],
+  "35": [
+   {
+    "kind": "table",
+    "label": "Table 5",
+    "caption": "Table 5 | Mapping of LIBERO-Pro task identifiers used in the main text to the underlying LIBERO tasks. “Goal” corresponds to LIBERO-Goal and “Long” corresponds to LIBERO-10. The same task indices are used for both T and S perturbation settings.",
+    "bbox": [
+     58.9,
+     122.1,
+     553.1,
+     379.1
+    ],
+    "capBox": [
+     62.0,
+     73.6,
+     550.1,
+     111.7
+    ],
+    "id": "p35-Table5"
+   }
+  ]
+ },
+ "sizes": {
+  "1": [
+   612.0,
+   792.0
+  ],
+  "6": [
+   612.0,
+   792.0
+  ],
+  "14": [
+   612.0,
+   792.0
+  ],
+  "19": [
+   612.0,
+   792.0
+  ],
+  "21": [
+   612.0,
+   792.0
+  ],
+  "22": [
+   612.0,
+   792.0
+  ],
+  "23": [
+   612.0,
+   792.0
+  ],
+  "24": [
+   612.0,
+   792.0
+  ],
+  "25": [
+   612.0,
+   792.0
+  ],
+  "26": [
+   612.0,
+   792.0
+  ],
+  "27": [
+   612.0,
+   792.0
+  ],
+  "28": [
+   612.0,
+   792.0
+  ],
+  "29": [
+   612.0,
+   792.0
+  ],
+  "30": [
+   612.0,
+   792.0
+  ],
+  "31": [
+   612.0,
+   792.0
+  ],
+  "34": [
+   612.0,
+   792.0
+  ],
+  "35": [
+   612.0,
+   792.0
+  ]
+ }
+}

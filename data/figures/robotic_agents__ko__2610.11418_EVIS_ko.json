@@ -1,0 +1,120 @@
+{
+ "pages": {
+  "1": [
+   {
+    "kind": "figure",
+    "label": "Figure 1",
+    "caption": "Fig. 1. Frozen learned skill을위한experience-guided 및behavior- validated initiation search. 이전context의historical execution experience 를사용하여, 처음보는target context에대한유망한initiation configuration 을제안한다. 이어서EVIS는소수의target environment rollout으로이러한 proposal을검증하고, 원하는execution objective에대해신뢰할수있는 initiation configuration을식별한다.",
+    "bbox": [
+     309.2,
+     145.6,
+     562.0,
+     347.7
+    ],
+    "capBox": [
+     313.0,
+     354.9,
+     559.3,
+     408.2
+    ],
+    "id": "p1-Figure1"
+   }
+  ],
+  "3": [
+   {
+    "kind": "figure",
+    "label": "Figure 2",
+    "caption": "Fig. 2. EVIS의개요. 이전context의historical execution experience를사용하여initiation configuration에대한여러scoring hypothesis를구성하며, 이들은새로운처음보는target context에대해상호보완적인proposal을제공한다. 이어서target environment rollout은objective G 하에서제안된 configuration을behavior로검증하고, candidate를받아들일지search를계속할지결정한다. 기반이되는learned skill policy는전체과정에서frozen 상태로유지된다.",
+    "bbox": [
+     50.0,
+     50.0,
+     562.0,
+     315.7
+    ],
+    "capBox": [
+     54.0,
+     323.0,
+     559.0,
+     358.2
+    ],
+    "id": "p3-Figure2"
+   }
+  ],
+  "6": [
+   {
+    "kind": "figure",
+    "label": "Figure 3",
+    "caption": "Fig. 3. 대표적인historical context와RoboCasa365의unseen target context. Visual appearance와kitchen layout의다양성을보여준다.",
+    "bbox": [
+     50.5,
+     50.0,
+     302.3,
+     218.9
+    ],
+    "capBox": [
+     53.7,
+     226.2,
+     300.2,
+     243.6
+    ],
+    "id": "p6-Figure3"
+   },
+   {
+    "kind": "figure",
+    "label": "Figure 4",
+    "caption": "Fig. 4. Unseen target context에서의대표적인single-skill initiation search. Historical guidance가유망한configuration을우선시하여, EVIS는Scratch- Sobol보다일찍성공하는candidate를관측한다.",
+    "bbox": [
+     309.2,
+     50.0,
+     562.0,
+     261.3
+    ],
+    "capBox": [
+     313.2,
+     268.6,
+     559.4,
+     294.9
+    ],
+    "id": "p6-Figure4"
+   }
+  ],
+  "7": [
+   {
+    "kind": "figure",
+    "label": "Figure 5",
+    "caption": "Fig. 5. Experience-guided proposal의효과. (a) Single-skill drawer opening 의cross-context candidate ranking. (b) Target-interaction budget 증가에따 른, historical initialization 유무별multi-stage initiation search.",
+    "bbox": [
+     52.8,
+     163.8,
+     562.0,
+     404.9
+    ],
+    "capBox": [
+     313.2,
+     412.2,
+     558.0,
+     438.5
+    ],
+    "id": "p7-Figure5"
+   }
+  ]
+ },
+ "sizes": {
+  "1": [
+   612.0,
+   792.0
+  ],
+  "3": [
+   612.0,
+   792.0
+  ],
+  "6": [
+   612.0,
+   792.0
+  ],
+  "7": [
+   612.0,
+   792.0
+  ]
+ }
+}

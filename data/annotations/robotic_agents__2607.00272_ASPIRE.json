@@ -1,0 +1,167 @@
+{
+ "paper": "2607.00272_ASPIRE",
+ "path": "robotic_agents/2607.00272_ASPIRE.pdf",
+ "generated": "2026-11-23",
+ "model": "opus",
+ "summary": "**읽기 전 프레임:** 이 논문의 핵심 질문은 이것이다. coding agent가 robot program을 디버깅하며 얻은 경험을 per-primitive multimodal trace와 검증된 skill library로 축적하면, task를 거듭할수록 더 잘하게 되는가? 읽는 동안 세 가지를 계속 확인하자. (1) 성능 향상이 engine, skill library, evolutionary search, 더 강한 LLM 중 어디서 오는지 ablation으로 정말 분리되는가. (2) CaP-Agent0·VLA와의 비교 조건(debug seed 학습, per-task 선택, retry 유무)이 공정한가. (3) skill의 '전이'가 정량적으로 얼마나 견고한가.",
+ "items": [
+  {
+   "id": 1,
+   "page": 1,
+   "section": "Abstract",
+   "role": "result",
+   "text": "Consequently, ASPIRE surpasses prior methods by up to 77% on manipulation tasks under perturbation, 72% on Robosuite’s bimanual handover task, and up to 32% on long-horizon household tasks.",
+   "questions": [
+    {
+     "q": "이 세 수치(77%, 72%, 32%)는 각각 어떤 표의 어떤 셀 차이에서 나온 값인가? 모두 'up to'로 표현된 최대치라는 점은 주장의 강도를 어떻게 바꾸는가?",
+     "hint": "Table 5: LIBERO-Pro Object의 Pos/Task 평균이 ASPIRE (98+95)/2 대 CaP-Agent0 (22+18)/2로 약 +76.5pp. Table 6: two_arm_handover 92% vs 20%. Table 7: Radio Task 88% vs 56%. 반면 two_arm_lift(71% vs 74%)처럼 ASPIRE가 뒤지는 task도 있다. 평균 대신 최대 gain을 headline으로 쓴 선택이라는 점을 짚을 것."
+    },
+    {
+     "q": "ASPIRE는 debug seed에서 task별로 학습한 뒤 program 하나로 평가하고, CaP-Agent0는 seed마다 test-time retry를 한다. 이 두 설정을 '같은 축'에서 비교하는 것이 공정한가?",
+     "hint": "§3.3과 Figure 4 caption을 볼 것. ASPIRE는 task당 debug seed 15~25개에 대한 사전 탐색 비용(Table 20의 토큰·rollout 수)을 쓴다. CaP-Agent0는 사전 학습 없이 per-episode로 비용을 쓴다. 비용이 어느 시점에 지불되는지, 그리고 그 비용이 amortize되는지를 함께 논해야 한다."
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "page": 2,
+   "section": "1 Introduction",
+   "role": "problem",
+   "text": "A failed rollout may indicate that the task did not succeed, but not whether the root cause is incorrect perception, an unstable grasp, a planning error, or a downstream recovery failure.",
+   "questions": [
+    {
+     "q": "이 문제는 RL의 sparse reward / credit assignment 문제와 어떻게 대응되는가? ASPIRE는 이를 weight update 없이 어떤 방식으로 해결하는가?",
+     "hint": "§2.1의 per-primitive trace(API, input/output, return status, keyframe overlay)가 사실상 dense한 '중간 신호' 역할을 한다. Figure 2의 radio 예시처럼 실패가 perception이 아니라 navigation PLANNING_ERROR로 localize되는 흐름과 연결할 것. VLA의 end-to-end policy는 이런 분해가 불가능하다는 점도 대비해볼 것."
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "page": 4,
+   "section": "2.1 Robot Execution Engine",
+   "role": "method",
+   "text": "The actor does not receive full video frames; the engine keeps frames immediately before and after each primitive call together with the corresponding overlays and return values, so the actor can focus on evidence around calls implicated by the failure.",
+   "questions": [
+    {
+     "q": "primitive 경계의 전·후 frame만 남기는 설계는 어떤 failure mode를 놓칠 수 있는가? 예를 들어 primitive 실행 '도중'에 일어나는 slip이나 contact 이벤트는 어떻게 되는가?",
+     "hint": "§2.1의 trade-off 문장('too little evidence ... too much raw visual context')을 참고할 것. contact-rich task인 nut_assembly는 Opus 4.6에서 9%(Table 6)에 그치고, push plate는 0%(Table 10)다. primitive 내부 dynamics가 관찰되지 않는 것과 관련이 있을 수 있지만, 논문은 이를 직접 검증하지 않았다는 점을 명시할 것."
+    },
+    {
+     "q": "VLA의 action chunk처럼 primitive가 짧고 연속적이라면 이 '경계 frame' 압축 전략은 여전히 유효할까?",
+     "hint": "ASPIRE의 primitive는 move_to, grasp_object, navigate_to_pose처럼 의미 단위가 큰 API다(§3.1, Appendix D). 경계가 의미적으로 정렬되어 있어야 failure attribution이 쉬워진다. BEHAVIOR-1K에서는 incremental block execution(§3.3)도 함께 쓰인다."
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "page": 6,
+   "section": "2.2 Skill Library",
+   "role": "method",
+   "text": "A fresh verifier actor then receives the proposed skill and attempts the source task independently on a subset of seeds, recording which entries are sound, defective, or untested.",
+   "questions": [
+    {
+     "q": "verifier는 같은 source task에서 재현 가능한지만 확인한다. 이것으로 skill의 '전이 가능성'까지 보장된다고 볼 수 있는가?",
+     "hint": "재현성(reproducibility)과 일반화(transferability)는 다른 성질이다. §5 Limitations의 'Skill library management'에서 저자들도 admission이 1회뿐이고 re-validation이 없다고 인정한다. Table 9에서 N이 커질 때 일부 task 성능이 하락하는 현상과 연결할 것."
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "page": 6,
+   "section": "2.3 Evolutionary Search",
+   "role": "insight",
+   "text": "Iterative debugging alone can collapse into local repair loops, where the actor repeatedly patches the same failed strategy instead of exploring fundamentally different ways to solve the task.",
+   "questions": [
+    {
+     "q": "이 'local repair loop' 가설을 직접 뒷받침하는 증거가 논문에 있는가? 아니면 evolutionary search가 단지 더 많은 compute를 쓴 효과일 가능성은 없는가?",
+     "hint": "Figure 7(c)와 Table 12를 볼 것. iteration별 성능이 비단조적이다(예: Bowl→plate 62→60→60→18→86). Table 20에 따르면 Opus 4.6의 evo 추가 비용은 $2,761로, evo 없는 비용 $1,376의 약 2배다. 같은 compute로 iterative debugging만 더 돌린 matched-compute 대조군은 없다."
+    },
+    {
+     "q": "Case study(§3.9)에서 강한 모델이 grasp에서 push나 knock-flat으로 전략을 바꾸는 현상은, evolutionary search 없이도 모델 능력만으로 '전략 다양성'이 생긴다는 뜻인가?",
+     "hint": "Table 26을 볼 것. Opus 5.5는 evo 없이도 book 68%, plate 84%를 달성하고, evo 추가 시 각각 100%, 94%가 된다. 강한 모델일수록 evo가 suite 평균에 주는 이득이 줄어든다(§3.8, 최대 2% vs 34%)는 점과 함께 해석할 것."
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "page": 8,
+   "section": "3.3 Evaluation Protocol",
+   "role": "definition",
+   "text": "We use disjoint debug and evaluation seeds: ASPIRE learns on a small debug split, then reports success on larger held-out evaluation seeds with one generated program per LIBERO-Pro/Robosuite task, while CaP-Agent0 regenerates a separate program for each seed with test-time reasoning and retries.",
+   "questions": [
+    {
+     "q": "seed가 분리되어 있다는 것만으로 held-out 평가의 엄밀성이 충분히 확보되는가? 최종 program이나 per-task winner를 고를 때 어떤 데이터가 쓰였는지 확인해보자.",
+     "hint": "Table 10 caption에 따르면 ASPIRE 열은 repaired program과 evo 결과 중 per-task winner를 별도 validation seed(66–80)로 선택한다. 또 Table 12는 iteration별 held-out(seed 1–50) 성능을 보고한다. held-out 정보가 선택 과정에 새지 않았는지 따져볼 것."
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "page": 10,
+   "section": "3.5 Zero-Shot Transfer to Unseen Tasks",
+   "role": "evidence",
+   "text": "Figure 5(b) shows that success increases consistently as the size of the skill library grows, indicating that validated repairs from short-horizon tasks provide reusable robotic knowledge for longer-horizon compositions.",
+   "questions": [
+    {
+     "q": "macro-average로는 단조 증가하지만, per-task로 보면 'consistently'라는 표현이 성립하는가?",
+     "hint": "Table 9(p.26)를 볼 것. Task 축에서 Stove+moka는 68%→26%(N=50→90), Soup+tomato는 78%(N=0)→2%(N=50)→70%, Mug on two plates는 28%→8%→0%로 움직인다. 이 비단조성은 §5의 stale/misleading skill 한계와 맞닿아 있다. 각 N에서 run이 1회뿐이라 variance(Table 25 참고)도 고려해야 한다."
+    },
+    {
+     "q": "N=90에서도 Pos 22.6%, Task 38.3%에 그친다. 이는 skill library의 전이 한계를 보여주는가, 아니면 long-horizon에서의 composition 한계를 보여주는가?",
+     "hint": "Table 24에서 iterative debugging을 추가하면 43.2%/52.0%로 오르고, 강한 모델(Opus 5.5)은 97.9%(Table 16)를 기록한다. 따라서 zero-shot 수치를 볼 때는 '무엇이 부족한가'(skill coverage, task-specific quirk, 모델 능력)를 구분해야 한다."
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "page": 10,
+   "section": "3.6 Real-Robot Skill Transfer Across Embodiments",
+   "role": "result",
+   "text": "Table 1 shows that transferred skills consistently reduce debugging cost, while their effect on final success is task-dependent.",
+   "questions": [
+    {
+     "q": "task 3개, 조건별 1회 run이라는 실험 규모로 'consistently reduce'라는 주장이 통계적으로 얼마나 견고한가?",
+     "hint": "Table 1(p.11)은 각 셀이 단일 debugging session이다. Table 25(p.39)는 시뮬레이션에서조차 같은 설정의 run 간 task 성능이 0%↔100%로 흔들릴 수 있음을 보여준다. token 수 차이(예: drawer 334.92M vs 81.67M)가 run 간 variance보다 큰지 판단할 근거가 없다는 점을 지적할 것."
+    },
+    {
+     "q": "embodiment와 API가 다른데도 skill이 도움이 된다면, 실제로 전이되는 것은 code인가 '전략적 지식'인가? 이것은 VLA의 cross-embodiment transfer와 어떻게 다른가?",
+     "hint": "§3.6은 'not a direct policy deployment'라고 밝히며, skill은 in-context guidance(failure signature, when-to-apply, repair strategy; §2.2)로 쓰인다. Figure 3 하단의 sim→real 예시와 비교할 것. 이는 weight 수준이 아니라 텍스트 수준의 transfer다."
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "page": 12,
+   "section": "3.8 Ablation Studies",
+   "role": "evidence",
+   "text": "The robot execution engine provides the largest average improvement, raising macro-average success from 14% to 62%; evolutionary search further improves the remaining hard tasks, reaching 72% with both components.",
+   "questions": [
+    {
+     "q": "'No Engine/Evo' → '+Engine' 단계에서는 engine만 추가된 것인가, skill library와 iterative debugging loop도 함께 추가된 것인가? engine 자체의 기여를 분리할 수 있는가?",
+     "hint": "Table 10 caption을 볼 것. w/o Engine & Evo는 'zero-shot Opus 4.6 with 15 example programs'이고, w/o Evo는 'repaired with the robot execution engine and skill library'다. 즉 trace의 풍부함, 반복 실행 피드백, skill 축적이 한 단계에 묶여 있다. coarse feedback만으로 iterative debugging을 하는 대조군이 있어야 engine의 순수 효과를 볼 수 있다."
+    },
+    {
+     "q": "72%(ASPIRE)는 repaired program과 evo 결과 중 task별로 더 나은 쪽을 고른 값이다. 이 선택 절차가 'evo의 기여'를 과대평가하게 만들지는 않는가?",
+     "hint": "Table 10과 11에서 evo가 오히려 낮은 task(예: Spatial 'From table center' Pos는 evo 82% vs 최종 32%, Goal 'Cream cheese in bowl'은 92% vs 74%)를 보면, 선택이 validation seed 66–80 기준이라 held-out과 엇갈리는 경우가 있다. max 연산이 주는 낙관적 편향도 함께 생각할 것."
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "page": 16,
+   "section": "5 Limitations",
+   "role": "limitation",
+   "text": "Entries are not re-validated as the library grows, so some may later become stale, redundant, or misleading for a new task, which can hurt individual tasks in zero-shot transfer.",
+   "questions": [
+    {
+     "q": "library가 커질수록 retrieval 정밀도와 context 오염 문제가 커질 것이다. 지금 구조(markdown 파일 몇 개를 in-context로 제공)는 몇 개 task 규모까지 버틸 수 있을까?",
+     "hint": "Appendix G.1을 보면 skill은 grasp.md, localize.md 등 소수 파일에 저장되고 README로 indexing된다. task-aware ranking은 없다(§5). Table 20의 cache-read token 비중(전체 token의 약 98%)은 context가 이미 매우 크다는 신호다. Voyager식 embedding retrieval과 비교해볼 것."
+    },
+    {
+     "q": "이 한계와 §2.4의 backward transfer(Table 2)는 어떤 긴장 관계에 있는가? 같은 '최종 library'가 어떤 task는 돕고 어떤 task는 해칠 수 있다는 점에서 생각해보자.",
+     "hint": "Table 2에서 rerun한 5개 중 4개는 개선되었지만 pos/9는 0%에 머문다. rerun 대상은 low-scoring task로 선택되었으므로, 이미 높은 task에 대해 최종 library가 해가 되는지는 측정되지 않았다. Table 9의 비단조성과 함께 해석할 것."
+    }
+   ]
+  }
+ ]
+}

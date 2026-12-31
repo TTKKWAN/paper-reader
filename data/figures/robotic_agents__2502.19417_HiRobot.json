@@ -1,0 +1,192 @@
+{
+ "pages": {
+  "2": [
+   {
+    "kind": "figure",
+    "label": "Figure 1",
+    "caption": "Figure 1: Open-ended instruction following. Hi Robot enables robots to follow multi-stage instructions, adapt to real-time corrections and constraints, complete unseen long-horizon tasks, and respond verbally when needed.",
+    "bbox": [
+     51.4,
+     53.6,
+     545.4,
+     249.1
+    ],
+    "capBox": [
+     55.4,
+     250.1,
+     541.4,
+     269.1
+    ],
+    "id": "p2-Figure1"
+   }
+  ],
+  "4": [
+   {
+    "kind": "figure",
+    "label": "Figure 2",
+    "caption": "Figure 2: Overview of hierarchical VLA. The policy consists of a high-level and a low-level policy. The high-level policy pro- cesses open-ended instructions and images from base and wrist- mounted cameras to generate low-level language commands. The low-level policy uses these commands, images, and robot states to produce actions and optionally verbal responses.",
+    "bbox": [
+     51.4,
+     53.6,
+     545.4,
+     274.7
+    ],
+    "capBox": [
+     55.4,
+     243.7,
+     289.4,
+     302.5
+    ],
+    "id": "p4-Figure2"
+   }
+  ],
+  "5": [
+   {
+    "kind": "figure",
+    "label": "Figure 3",
+    "caption": "Figure 3: Data collection and generation for training the high- level policy. We first collect teleoperated robot demonstrations and segment them into short skills (e.g., pick up KitKat). Using this labeled data, we prompt a vision-language model (VLM) to generate synthetic user instructions (e.g., “Can you get me some- thing sweet?”) and robot responses. The resulting dataset is used to train the high-level policy, which maps image observations and user commands to verbal responses and skill labels.",
+    "bbox": [
+     51.4,
+     53.6,
+     545.4,
+     314.0
+    ],
+    "capBox": [
+     55.4,
+     292.0,
+     289.4,
+     370.8
+    ],
+    "id": "p5-Figure3"
+   }
+  ],
+  "6": [
+   {
+    "kind": "figure",
+    "label": "Figure 4",
+    "caption": "Figure 4: Task domains used in our evaluation. Across three domains, we evaluate complex instructions, intermediate feedback, and user interruptions. For example, in Table Bussing, when the user says, “that’s not trash,” the robot correctly puts the bowl back down instead of putting it away. All images are from policy rollouts.",
+    "bbox": [
+     51.4,
+     53.6,
+     545.4,
+     578.2
+    ],
+    "capBox": [
+     55.4,
+     587.7,
+     541.4,
+     616.7
+    ],
+    "id": "p6-Figure4"
+   }
+  ],
+  "7": [
+   {
+    "kind": "figure",
+    "label": "Figure 5",
+    "caption": "Figure 5: Comparisons to Prior Methods. Hi Robot outperforms GPT-4o and flat VLA on Table Bussing, Sandwich Making, and Grocery Shopping. Hi Robot averages over 40% higher instruction accuracy than GPT-4o, showing stronger alignment with user prompts and real-time observations, and approaches expert human guidance by leveraging its high-level policy.",
+    "bbox": [
+     51.4,
+     53.6,
+     545.4,
+     203.2
+    ],
+    "capBox": [
+     55.4,
+     204.2,
+     541.4,
+     233.2
+    ],
+    "id": "p7-Figure5"
+   }
+  ],
+  "8": [
+   {
+    "kind": "figure",
+    "label": "Figure 6",
+    "caption": "Figure 6: Qualitative Command Comparisons. GPT-4o often (a) misidentifies objects, (b) skips subtasks, or (c) ignores user intent. Hi Robot consistently produces commands aligned with the robot’s ongoing actions and user requests. Without synthetic data, the high- level policy aligns well with image observations but ignores user constraints.",
+    "bbox": [
+     51.4,
+     53.6,
+     545.4,
+     240.2
+    ],
+    "capBox": [
+     55.4,
+     241.2,
+     541.4,
+     270.2
+    ],
+    "id": "p8-Figure6"
+   }
+  ],
+  "9": [
+   {
+    "kind": "figure",
+    "label": "Figure 7",
+    "caption": "Figure 7: Ablation on synthetic data. Synthetic data is essential for handling open-ended instructions, as the model trained with- out it struggle with user-driven deviations, failing to integrate clar- ifications and constraints, whereas Hi Robot adapts seamlessly by leveraging diverse, compositional language prompts. (IA = In- struction Accuracy, TP = Task Progress)",
+    "bbox": [
+     51.4,
+     53.6,
+     545.4,
+     270.2
+    ],
+    "capBox": [
+     55.4,
+     233.7,
+     289.4,
+     292.6
+    ],
+    "id": "p9-Figure7"
+   },
+   {
+    "kind": "figure",
+    "label": "Figure 8",
+    "caption": "Figure 8: Hierarchical policy vs. flat policy. The hierarchical approach outperforms the flat variant trained on the same data, as it effectively integrates user feedback and partial instructions, whereas the flat model struggles with mid-task clarifications and nuanced task variations. (IA = Instruction Accuracy, TP = Task Progress)",
+    "bbox": [
+     51.4,
+     304.8,
+     293.4,
+     476.6
+    ],
+    "capBox": [
+     55.4,
+     472.0,
+     289.4,
+     530.8
+    ],
+    "id": "p9-Figure8"
+   }
+  ]
+ },
+ "sizes": {
+  "2": [
+   612.0,
+   792.0
+  ],
+  "4": [
+   612.0,
+   792.0
+  ],
+  "5": [
+   612.0,
+   792.0
+  ],
+  "6": [
+   612.0,
+   792.0
+  ],
+  "7": [
+   612.0,
+   792.0
+  ],
+  "8": [
+   612.0,
+   792.0
+  ],
+  "9": [
+   612.0,
+   792.0
+  ]
+ }
+}

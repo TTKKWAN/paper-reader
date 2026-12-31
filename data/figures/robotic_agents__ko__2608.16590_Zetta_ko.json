@@ -1,0 +1,468 @@
+{
+ "pages": {
+  "1": [
+   {
+    "kind": "figure",
+    "label": "Figure 1",
+    "caption": "Figure 1 | Zetta는embodied self-evolution의loop를닫는다. Execution 중에는frequent runtime critic이recovery를발동한다. 검증된failure는여러rollout에걸쳐재사용가능한critic skill과recovery skill로distill된다. Hardware-decoupled rollout layer는 이과정을heterogeneous environment, model, CPU, GPU에걸쳐확장한다. Zetta는지속적인same-task improvement, zero-shot skill transfer, robotic ”Aha moment”, accelerated agent execution을가능하게한다.",
+    "bbox": [
+     107.1,
+     210.3,
+     504.9,
+     546.5
+    ],
+    "capBox": [
+     62.4,
+     552.5,
+     549.6,
+     595.6
+    ],
+    "id": "p1-Figure1"
+   }
+  ],
+  "6": [
+   {
+    "kind": "figure",
+    "label": "Figure 2",
+    "caption": "Figure 2 | Zetta evolutionary framework의overview. 이system은online execution과offline evolution 사이의continuous loop로동작한다. (왼쪽) Parallel Rollouts: Action policy가task를실행하고, Critic (𝐶), Recovery (𝑅), Tools (𝑇)로구성된Evolvable Harness (H)가이를감시한다. 이모든것은Orchestrator Agent의high-level adjudication 아래에있다. Rollout은success trajectory와failure trajectory로분류 된다. (오른쪽) Reflection & Evolve: Failed trajectory는three-phase offline evolution cycle을발동한다. Phase I은failure를successful reference baseline과대조해clustering하는방식으로profiling한다. Phase II는causal diagnosis로root failure layer (𝐿∗)를찾고, 이어서minimal harness repair로𝐶, 𝑅, 𝑇를update 한다. Phase III는seed-specific repair를unified, versioned Harness Package (H𝑚𝑒𝑟𝑔𝑒𝑑)로일반화한다. 이 package는다시execution loop에투입된다.",
+    "bbox": [
+     56.9,
+     55.6,
+     555.3,
+     302.5
+    ],
+    "capBox": [
+     62.4,
+     307.8,
+     549.6,
+     427.6
+    ],
+    "id": "p6-Figure2"
+   }
+  ],
+  "14": [
+   {
+    "kind": "figure",
+    "label": "Figure 3",
+    "caption": "Figure 3 | Rollout infrastructure의three-layer architecture. Control Plane은agent request를specialized Env Worker와Rollout Worker로routing하며, 이들은각각environment simulation과model inference 를관리한다.",
+    "bbox": [
+     58.4,
+     55.6,
+     553.6,
+     338.3
+    ],
+    "capBox": [
+     62.4,
+     355.3,
+     549.6,
+     393.6
+    ],
+    "id": "p14-Figure3"
+   }
+  ],
+  "19": [
+   {
+    "kind": "table",
+    "label": "Table 1",
+    "caption": "Table 1 | Agent에제공하는core API primitive. 모든primitive는여러session에걸친batching을지원한 다.",
+    "bbox": [
+     62.1,
+     71.5,
+     549.9,
+     328.9
+    ],
+    "capBox": [
+     62.4,
+     335.7,
+     549.6,
+     360.5
+    ],
+    "id": "p19-Table1"
+   }
+  ],
+  "21": [
+   {
+    "kind": "figure",
+    "label": "Figure 4",
+    "caption": "Figure 4 | LIBERO-Pro의physical-intelligence “Aha” moments. RoboCasa와마찬가지로v0은Pure- VLA baseline을, v1은performance가정체되는초기symptomatic repair(예: staging, local gate)를나 타낸다. v2의“Aha”는agent가결정적인physical bottleneck(예: grasp retention, semantic approach)을 식별하고해결할때나타나며, execution reliability의급격한증가를일으킨다.",
+    "bbox": [
+     58.4,
+     55.6,
+     553.6,
+     212.2
+    ],
+    "capBox": [
+     62.4,
+     235.0,
+     549.6,
+     287.1
+    ],
+    "id": "p21-Figure4"
+   }
+  ],
+  "22": [
+   {
+    "kind": "figure",
+    "label": "Figure 5",
+    "caption": "Figure 5 | RoboCasa의physical-intelligence “Aha” moments. L2-v0은original Pure-VLA baseline이 고, L2-v1은intermediate internal version이다. 평평한L2-v0–L2-v1 구간은초기candidate fix가개 별failure에overfitting되던시기를요약한다. Agent가핵심physical bottleneck(예: EEF alignment, centered contact)을식별하고나면, L2-v2에서success rate가급격히증가한다.",
+    "bbox": [
+     103.7,
+     118.1,
+     533.0,
+     209.6
+    ],
+    "capBox": [
+     62.4,
+     239.5,
+     549.6,
+     291.6
+    ],
+    "id": "p22-Figure5"
+   }
+  ],
+  "23": [
+   {
+    "kind": "figure",
+    "label": "Figure 6",
+    "caption": "Figure 6 | LIBERO-Pro Goal의cumulative physical-intelligence scaling. Goal-T와Goal-S perturbation 아래10개task의average performance이다. 각point는선택한cumulative harness version이다. Base VLA는evolution 전과정에서frozen이다.",
+    "bbox": [
+     58.4,
+     55.6,
+     553.6,
+     215.5
+    ],
+    "capBox": [
+     62.4,
+     239.6,
+     549.6,
+     278.2
+    ],
+    "id": "p23-Figure6"
+   },
+   {
+    "kind": "figure",
+    "label": "Figure 7",
+    "caption": "Figure 7 | Goal-T8 source task로부터의cross-task scaling. Goal-T8에서발견한세개의cumulative Critic–Recovery capability를Goal-T2, Goal-T6, Goal-S3로옮긴다. Curve는각cumulative stack의com- plete fixed-seed evaluation 결과이다. Shaded region은Wilson 95% confidence interval을나타낸다. 오른 쪽frame들은추가transfer measurement가아니라, 대응하는failure mechanism과recovery mechanism 을예시한것이다.",
+    "bbox": [
+     122.8,
+     291.0,
+     491.3,
+     515.1
+    ],
+    "capBox": [
+     62.4,
+     524.8,
+     549.6,
+     590.5
+    ],
+    "id": "p23-Figure7"
+   }
+  ],
+  "24": [
+   {
+    "kind": "figure",
+    "label": "Figure 8",
+    "caption": "Figure 8 | Goal-S5 source task로부터의cross-task scaling. Goal-S5에서발견한cumulative Critic– Recovery capability를Goal-S3, Goal-S4, Goal-S9로옮긴다. 각task 안에서네arm 모두동일한fixed seed, policy RNG, checkpoint, execution budget을사용한다. Shaded region은Wilson 95% confidence interval을나타낸다.",
+    "bbox": [
+     58.4,
+     49.8,
+     553.6,
+     306.5
+    ],
+    "capBox": [
+     62.4,
+     307.9,
+     549.6,
+     360.0
+    ],
+    "id": "p24-Figure8"
+   },
+   {
+    "kind": "figure",
+    "label": "Figure 9",
+    "caption": "Figure 9 | 18개RoboCasa task에걸친cumula- tive reflection scaling. Macro-average success rate는frozen parent harness의73.56%에서네 번의cumulative global repair round를거치며 78.71%, 84.85%, 90.54%, 93.56%로증가한 다. 각checkpoint는앞서검증한critic, recov- ery, tool capability를유지한다.",
+    "bbox": [
+     326.4,
+     367.2,
+     553.6,
+     527.8
+    ],
+    "capBox": [
+     330.4,
+     533.9,
+     549.6,
+     626.7
+    ],
+    "id": "p24-Figure9"
+   }
+  ],
+  "25": [
+   {
+    "kind": "figure",
+    "label": "Figure 10",
+    "caption": "Figure 10 | PnP task에서의reflection-driven scaling과transfer. PnP-Stove에서는round를거듭하며 object-relative pregrasp alignment, grasp loss 후의bounded regrasp, stable placement가추가된다. 아 래쪽panel은추가training이나evolution loop 없이cumulative checkpoint를PnP-Sink, PnP-Cabinet, PnP-Toaster에적용한것이다. 오른쪽panel은critic이식별한failure signature와그에대응하는recovery 를보여준다.",
+    "bbox": [
+     70.5,
+     170.8,
+     541.4,
+     461.6
+    ],
+    "capBox": [
+     62.4,
+     467.9,
+     549.6,
+     533.5
+    ],
+    "id": "p25-Figure10"
+   }
+  ],
+  "26": [
+   {
+    "kind": "figure",
+    "label": "Figure 11",
+    "caption": "Figure 11 | Articulated interaction task에서의reflection-driven scaling과transfer. TurnOffStove에 서는round를거듭하며target localization, collision-aware pre-contact approach, stable EEF–target contact가추가된다. 아래쪽panel은추가training이나evolution loop 없이cumulative checkpoint를 TurnOnSinkFaucet, OpenCabinet, TurnOnMicrowave에적용한것이다. 오른쪽panel은진단한target, approach, contact failure를recovered state와함께보여준다.",
+    "bbox": [
+     58.4,
+     55.6,
+     553.6,
+     360.1
+    ],
+    "capBox": [
+     62.4,
+     366.3,
+     549.6,
+     432.0
+    ],
+    "id": "p26-Figure11"
+   }
+  ],
+  "27": [
+   {
+    "kind": "table",
+    "label": "Table 2",
+    "caption": "Table 2 | 18개RoboCasa Atomic-Seen task의success rate (%). Task identifier는Appendix A를따른다. Task별best result는bold로표시했다. “Avg.”는18개task 전체의macro-average이다.",
+    "bbox": [
+     131.5,
+     108.6,
+     480.5,
+     217.9
+    ],
+    "capBox": [
+     62.4,
+     75.3,
+     549.6,
+     100.3
+    ],
+    "id": "p27-Table2"
+   },
+   {
+    "kind": "table",
+    "label": "Table 3",
+    "caption": "Table 3 | LIBERO-Pro의success rate (%). Task별best result는bold로표시했다. “Average”는10개 task의macro-average이다.",
+    "bbox": [
+     60.8,
+     259.7,
+     551.2,
+     395.6
+    ],
+    "capBox": [
+     62.4,
+     226.5,
+     549.6,
+     251.5
+    ],
+    "id": "p27-Table3"
+   }
+  ],
+  "28": [
+   {
+    "kind": "figure",
+    "label": "Figure 12",
+    "caption": "Figure 12 | aPnP episode 동안의일련의critic–recovery intervention. VLA가먼저object를집어옮긴 다. Critic이lost grasp를감지해re-approach recovery를trigger한다. 이어invalid한re-grasp pose가 GRASPGEN을trigger해feasible grasp pose를synthesis한다. Goal 근처에서는마지막critic이stable CAP placement를호출한다. 각local repair 후에는recovery state가검증된뒤에만control이nominal VLA로 돌아간다.",
+    "bbox": [
+     58.4,
+     55.6,
+     553.6,
+     378.7
+    ],
+    "capBox": [
+     62.4,
+     384.9,
+     549.6,
+     450.6
+    ],
+    "id": "p28-Figure12"
+   }
+  ],
+  "29": [
+   {
+    "kind": "figure",
+    "label": "Figure 13",
+    "caption": "Figure 13 | LIBERO-Pro Goal-S5에서critic–recovery promotion은failure frontier를점진적으로이동시킨 다. Parent VLA는timely recovery handoff 없이execution budget을소진한다. 연속된promotion round 에서retention-gated handoff, contact-gated grasp recovery, bounded re-grasp retry를도입한다. 각추가 사항은앞서드러난failure를해결하고더뒤stage의bottleneck을드러내며, 이는retained transport가 재개되고official stove-front relation이충족될때까지이어진다.",
+    "bbox": [
+     58.4,
+     55.6,
+     553.6,
+     378.8
+    ],
+    "capBox": [
+     62.4,
+     384.9,
+     549.6,
+     450.6
+    ],
+    "id": "p29-Figure13"
+   }
+  ],
+  "30": [
+   {
+    "kind": "figure",
+    "label": "Figure 14",
+    "caption": "Figure 14 | Concurrency에따른per-episode latency. Z-Infra는증가가제어된상태를유지하는반면, baseline은폭발적인degradation을보이거나본질적으로overhead가높다. 두baseline 모두concurrency 16을넘으면OOM이발생한다.",
+    "bbox": [
+     58.4,
+     55.6,
+     553.6,
+     259.7
+    ],
+    "capBox": [
+     62.4,
+     266.0,
+     549.6,
+     304.4
+    ],
+    "id": "p30-Figure14"
+   }
+  ],
+  "31": [
+   {
+    "kind": "figure",
+    "label": "Figure 15",
+    "caption": "Figure 15 | Concurrency에따른rollout throughput. Z-Infra는concurrency 64에서35.1 ep/min까지 늘어나며, concurrency 16에서baseline보다7.7× 및12.8× 높은throughput을달성한다. Baseline은 OOM 때문에concurrency 16을넘으면실패한다.",
+    "bbox": [
+     58.4,
+     55.6,
+     553.6,
+     259.9
+    ],
+    "capBox": [
+     62.4,
+     266.2,
+     549.6,
+     304.6
+    ],
+    "id": "p31-Figure15"
+   }
+  ],
+  "34": [
+   {
+    "kind": "table",
+    "label": "Table 4",
+    "caption": "Table 4 | Compact identifier와official RoboCasa task name의mapping.",
+    "bbox": [
+     93.1,
+     95.0,
+     270.4,
+     243.4
+    ],
+    "capBox": [
+     62.4,
+     75.5,
+     400.9,
+     86.7
+    ],
+    "id": "p34-Table4"
+   }
+  ],
+  "35": [
+   {
+    "kind": "table",
+    "label": "Table 5",
+    "caption": "Table 5 | 본문에서사용한LIBERO-Pro task identifier와underlying LIBERO task의mapping. “Goal”은 LIBERO-Goal에, “Long”은LIBERO-10에해당한다. T와S 두perturbation setting에같은task index를 사용한다.",
+    "bbox": [
+     58.9,
+     122.1,
+     553.1,
+     379.1
+    ],
+    "capBox": [
+     62.4,
+     75.3,
+     549.6,
+     113.8
+    ],
+    "id": "p35-Table5"
+   }
+  ]
+ },
+ "sizes": {
+  "1": [
+   612.0,
+   792.0
+  ],
+  "6": [
+   612.0,
+   792.0
+  ],
+  "14": [
+   612.0,
+   792.0
+  ],
+  "19": [
+   612.0,
+   792.0
+  ],
+  "21": [
+   612.0,
+   792.0
+  ],
+  "22": [
+   612.0,
+   792.0
+  ],
+  "23": [
+   612.0,
+   792.0
+  ],
+  "24": [
+   612.0,
+   792.0
+  ],
+  "25": [
+   612.0,
+   792.0
+  ],
+  "26": [
+   612.0,
+   792.0
+  ],
+  "27": [
+   612.0,
+   792.0
+  ],
+  "28": [
+   612.0,
+   792.0
+  ],
+  "29": [
+   612.0,
+   792.0
+  ],
+  "30": [
+   612.0,
+   792.0
+  ],
+  "31": [
+   612.0,
+   792.0
+  ],
+  "34": [
+   612.0,
+   792.0
+  ],
+  "35": [
+   612.0,
+   792.0
+  ]
+ }
+}

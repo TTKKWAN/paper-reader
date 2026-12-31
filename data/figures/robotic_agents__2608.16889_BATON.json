@@ -1,0 +1,138 @@
+{
+ "pages": {
+  "2": [
+   {
+    "kind": "figure",
+    "label": "Figure 1",
+    "caption": "Figure 1: BATON treats transitions as first-class objects. Bottom: overall workflow (Sec. 3.1). Left: subtask exploration makes the cost linear in the number of stages and localizes each failure (Sec. 3.2). Right: the three proposed transition memories (Sec. 3.3).",
+    "bbox": [
+     93.3,
+     78.9,
+     508.1,
+     325.2
+    ],
+    "capBox": [
+     107.7,
+     325.0,
+     505.7,
+     357.0
+    ],
+    "id": "p2-Figure1"
+   }
+  ],
+  "7": [
+   {
+    "kind": "table",
+    "label": "Table 1",
+    "caption": "Table 1: RoboMemArena [18]: per-category and average TSR and CSR, in %. We compare with previous methods and with Harness VLA, which shares all components with BATON. The ground- truth oracle executes with perfect memory of the past and bounds what retrospection alone can achieve; it is excluded from bolding. Best per column in bold.",
+    "bbox": [
+     122.1,
+     124.9,
+     487.7,
+     263.0
+    ],
+    "capBox": [
+     107.7,
+     81.9,
+     505.7,
+     124.8
+    ],
+    "id": "p7-Table1"
+   }
+  ],
+  "8": [
+   {
+    "kind": "table",
+    "label": "Table 3",
+    "caption": "Table 3: Ablation of the three transition memories on RoboMemArena: per-category and average TSR and CSR, in %. Each variant removes one transition of Sec. 3.3 and keeps the hierarchical subtask exploration of Sec. 3.2. Best per column in bold.",
+    "bbox": [
+     149.5,
+     113.9,
+     460.3,
+     192.0
+    ],
+    "capBox": [
+     107.7,
+     81.9,
+     504.0,
+     113.9
+    ],
+    "id": "p8-Table3"
+   },
+   {
+    "kind": "table",
+    "label": "Table 2",
+    "caption": "Table 2: Real-robot long-horizon experiment results. TSR/ CSR in %, 20 trials per task.",
+    "bbox": [
+     282.2,
+     393.4,
+     508.0,
+     463.4
+    ],
+    "capBox": [
+     285.9,
+     372.4,
+     505.7,
+     393.4
+    ],
+    "id": "p8-Table2"
+   }
+  ],
+  "9": [
+   {
+    "kind": "figure",
+    "label": "Figure 3",
+    "caption": "Figure 3: A successful evaluation rollout of BA- TON on a 1,800-step RoboMemArena task. The robot opens and closes three drawers in turn, then places the butter in the empty one.",
+    "bbox": [
+     301.7,
+     205.5,
+     506.9,
+     338.8
+    ],
+    "capBox": [
+     306.0,
+     350.3,
+     505.7,
+     393.2
+    ],
+    "id": "p9-Figure3"
+   },
+   {
+    "kind": "figure",
+    "label": "Figure 4",
+    "caption": "Figure 4: Real-robot rollout of BATON. The arm transfers two cans onto the plate in turn.",
+    "bbox": [
+     302.6,
+     439.8,
+     507.6,
+     488.0
+    ],
+    "capBox": [
+     306.0,
+     491.1,
+     504.0,
+     512.2
+    ],
+    "id": "p9-Figure4"
+   }
+  ]
+ },
+ "sizes": {
+  "2": [
+   612.0,
+   792.0
+  ],
+  "7": [
+   612.0,
+   792.0
+  ],
+  "8": [
+   612.0,
+   792.0
+  ],
+  "9": [
+   612.0,
+   792.0
+  ]
+ }
+}

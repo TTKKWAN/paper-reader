@@ -1,0 +1,282 @@
+{
+ "pages": {
+  "1": [
+   {
+    "kind": "figure",
+    "label": "Figure 1",
+    "caption": "Figure 1. Where should a frozen VLA take over? (1) Reachable handoff positions can yield different grasp outcomes. (2) The capability-region hypothesis links reliable execution to states conditioned on the task and execution context. (3) Selecting a suitable endpoint allows motion control to hand over to the VLA from a favorable state. Regions, temporal changes, and the success curve are conceptual illustrations.",
+    "bbox": [
+     71.6,
+     220.0,
+     540.4,
+     680.7
+    ],
+    "capBox": [
+     81.6,
+     684.3,
+     530.4,
+     726.3
+    ],
+    "id": "p1-Figure1"
+   }
+  ],
+  "5": [
+   {
+    "kind": "figure",
+    "label": "Figure 2",
+    "caption": "Figure 2. Grasp capability across handoff positions and heights for (a) alphabet soup and (b) ketchup. Points report success over four policy seeds. Coordinates are in cm. Shading and dashed contours show an exploratory fit, while gray areas lie outside sampled support.",
+    "bbox": [
+     106.2,
+     46.4,
+     505.8,
+     441.5
+    ],
+    "capBox": [
+     75.6,
+     459.4,
+     536.4,
+     490.4
+    ],
+    "id": "p5-Figure2"
+   }
+  ],
+  "6": [
+   {
+    "kind": "table",
+    "label": "Table 1",
+    "caption": "Table 1. Stage success rates (%) with 500 executions per policy–method pair. Cap., Hist. best, and Top20 random denote capability- guided, historical-best, and top-20% random selection. Brackets give percentage-point changes from pure VLA. Bold marks within-policy maxima for each metric, including ties. Dashes denote inapplicable stages.",
+    "bbox": [
+     71.6,
+     348.6,
+     540.4,
+     477.5
+    ],
+    "capBox": [
+     75.6,
+     313.9,
+     536.4,
+     344.9
+    ],
+    "id": "p6-Table1"
+   },
+   {
+    "kind": "figure",
+    "label": "Figure 3",
+    "caption": "Figure 3. Capability-guided handoff framework. (a) Verified-arrival rollouts provide candidate descriptions and grasp outcomes. (b) A candidate-conditioned scorer learns from empirical success rates through classification and within-scene ranking. (c) The controller approaches the highest-scoring pose and transfers control to the frozen VLA after arrival verification.",
+    "bbox": [
+     71.6,
+     46.4,
+     540.3,
+     267.1
+    ],
+    "capBox": [
+     75.6,
+     269.6,
+     536.4,
+     300.6
+    ],
+    "id": "p6-Figure3"
+   }
+  ],
+  "7": [
+   {
+    "kind": "figure",
+    "label": "Figure 4",
+    "caption": "Figure 4. Successful model-selected handoffs with frozen π0.5: (a) ketchup and (b) tomato sauce. Times are relative to verified handoff. Red frames mark VLA-controlled grasping and placement. Motion-controller transport is omitted.",
+    "bbox": [
+     63.2,
+     0.0,
+     548.8,
+     296.4
+    ],
+    "capBox": [
+     75.6,
+     292.8,
+     536.4,
+     312.9
+    ],
+    "id": "p7-Figure4"
+   }
+  ],
+  "9": [
+   {
+    "kind": "table",
+    "label": "Table 2",
+    "caption": "Table 2. Scene-level top–bottom grasp-success differences (percentage points) for All candidates. Each third contains ten positions evaluated with four matched seeds. S1–S8 identify scenes within each task. H/T/L count positive, zero, and negative differences.",
+    "bbox": [
+     71.6,
+     74.7,
+     540.4,
+     221.3
+    ],
+    "capBox": [
+     75.6,
+     50.9,
+     536.4,
+     71.0
+    ],
+    "id": "p9-Table2"
+   },
+   {
+    "kind": "table",
+    "label": "Table 3",
+    "caption": "Table 3. Handoff-selection ablation with a fixed scorer and frozen π0.5. Rates (%) use 100 executions per strategy. Highest-score results reuse the prespecified subset of the main evaluation.",
+    "bbox": [
+     71.6,
+     469.7,
+     540.4,
+     532.0
+    ],
+    "capBox": [
+     75.6,
+     446.0,
+     536.4,
+     466.0
+    ],
+    "id": "p9-Table3"
+   }
+  ],
+  "10": [
+   {
+    "kind": "table",
+    "label": "Table 4",
+    "caption": "Table 4. Training-objective ablation with frozen π0.5. All rates are percentages. Full-task evaluation counts are shown in paren- theses. Bold marks the highest value for each metric.",
+    "bbox": [
+     71.6,
+     111.3,
+     540.4,
+     233.3
+    ],
+    "capBox": [
+     75.6,
+     87.6,
+     536.4,
+     107.6
+    ],
+    "id": "p10-Table4"
+   }
+  ],
+  "13": [
+   {
+    "kind": "figure",
+    "label": "Figure S1",
+    "caption": "Figure S1. Model-selected cube-to-basket execution with LoRA-adapted π0.5 on the R1 Lite. Times are relative to verified handoff. Red frames mark VLA-controlled grasping and placement.",
+    "bbox": [
+     71.6,
+     187.6,
+     540.4,
+     296.1
+    ],
+    "capBox": [
+     75.6,
+     298.6,
+     536.4,
+     318.6
+    ],
+    "id": "p13-FigureS1"
+   }
+  ],
+  "14": [
+   {
+    "kind": "table",
+    "label": "Table S1",
+    "caption": "Table S1. Cube-to-basket success with fixed LoRA-adapted π0.5. Each method uses 20 retained trials under the same conditions. The baseline samples within the highest-success training region.",
+    "bbox": [
+     199.8,
+     267.6,
+     412.2,
+     321.8
+    ],
+    "capBox": [
+     75.6,
+     243.9,
+     536.4,
+     263.9
+    ],
+    "id": "p14-TableS1"
+   }
+  ],
+  "15": [
+   {
+    "kind": "table",
+    "label": "Table S2",
+    "caption": "Table S2. Development epochs and full-data refit lengths. Triples follow seeds 20261110, 20261111, and 20261112. The median selected epoch determines the refit length.",
+    "bbox": [
+     187.8,
+     552.8,
+     424.2,
+     615.3
+    ],
+    "capBox": [
+     75.6,
+     529.0,
+     536.4,
+     549.1
+    ],
+    "id": "p15-TableS2"
+   }
+  ],
+  "17": [
+   {
+    "kind": "table",
+    "label": "Table S3",
+    "caption": "Table S3. Initial-state indices for the 80-scene evaluation, with eight stored states per task. Task IDs are zero-based. Sorted indices do not indicate execution order.",
+    "bbox": [
+     230.1,
+     74.7,
+     381.9,
+     214.0
+    ],
+    "capBox": [
+     75.6,
+     50.9,
+     536.4,
+     71.0
+    ],
+    "id": "p17-TableS3"
+   }
+  ]
+ },
+ "sizes": {
+  "1": [
+   612.0,
+   792.0
+  ],
+  "5": [
+   612.0,
+   792.0
+  ],
+  "6": [
+   612.0,
+   792.0
+  ],
+  "7": [
+   612.0,
+   792.0
+  ],
+  "9": [
+   612.0,
+   792.0
+  ],
+  "10": [
+   612.0,
+   792.0
+  ],
+  "13": [
+   612.0,
+   792.0
+  ],
+  "14": [
+   612.0,
+   792.0
+  ],
+  "15": [
+   612.0,
+   792.0
+  ],
+  "17": [
+   612.0,
+   792.0
+  ]
+ }
+}

@@ -1,0 +1,612 @@
+{
+ "pages": {
+  "1": [
+   {
+    "kind": "figure",
+    "label": "Figure 1",
+    "caption": "Figure 1: Overview of DoG on a real GAIA trajectory of GPT-5.4-nano with a wrong answer. DAG construction makes one post-hoc call to the same LLM to turn the trajectory into a DAG of grounds; the answer rests on the Answer Chain (blue), while the premises that identify the song are orphans (gray). Then, without any LLM call, a 9-parameter logistic regression on eight features extracted from the DAG gives an out-of-fold confidence of only 0.39. All contents are real; texts are shortened.",
+    "bbox": [
+     58.4,
+     444.5,
+     536.9,
+     699.7
+    ],
+    "capBox": [
+     62.0,
+     704.4,
+     534.2,
+     757.1
+    ],
+    "id": "p1-Figure1"
+   }
+  ],
+  "6": [
+   {
+    "kind": "table",
+    "label": "Table 1",
+    "caption": "Table 1: Main calibration results across benchmarks. Bold and underline denote the best and second-best values in each column. Base accuracies: 35.5% (GPQA), 64.2% (GAIA), 22.0% (HLE). DoG values are means over 5 runs (standard deviations and per-run data are in Appendix D). †HTC results are copied from the original paper, where base LLM and base accuracy differ from our setup.",
+    "bbox": [
+     98.4,
+     135.2,
+     496.8,
+     258.3
+    ],
+    "capBox": [
+     62.1,
+     83.7,
+     532.9,
+     125.6
+    ],
+    "id": "p6-Table1"
+   }
+  ],
+  "7": [
+   {
+    "kind": "figure",
+    "label": "Figure 2",
+    "caption": "Figure 2: Reliability diagrams on GPQA (HLE and GAIA in Appendix D). DoG is shown for Run 2 in Table 7, since per-bin accuracies cannot be averaged across runs.",
+    "bbox": [
+     58.4,
+     61.6,
+     536.9,
+     204.1
+    ],
+    "capBox": [
+     62.4,
+     208.8,
+     532.9,
+     228.7
+    ],
+    "id": "p7-Figure2"
+   }
+  ],
+  "8": [
+   {
+    "kind": "table",
+    "label": "Table 2",
+    "caption": "Table 2: Leave-one-out feature ablation on GAIA. Δ denotes the change relative to the full-feature baseline.",
+    "bbox": [
+     76.9,
+     123.6,
+     339.6,
+     227.1
+    ],
+    "capBox": [
+     62.1,
+     93.9,
+     354.1,
+     113.9
+    ],
+    "id": "p8-Table2"
+   },
+   {
+    "kind": "figure",
+    "label": "Figure 3",
+    "caption": "Figure 3: ΔECE per dropped feature on GAIA. Results for ΔBrier and ΔAUROC are in Table 2.",
+    "bbox": [
+     359.5,
+     80.4,
+     536.9,
+     194.9
+    ],
+    "capBox": [
+     363.2,
+     199.5,
+     532.9,
+     230.5
+    ],
+    "id": "p8-Figure3"
+   }
+  ],
+  "9": [
+   {
+    "kind": "table",
+    "label": "Table 3",
+    "caption": "Table 3: Best-of-4 trajectory selection accuracy on all 165 GAIA tasks.",
+    "bbox": [
+     297.6,
+     235.1,
+     533.6,
+     320.2
+    ],
+    "capBox": [
+     300.2,
+     205.5,
+     532.9,
+     225.5
+    ],
+    "id": "p9-Table3"
+   },
+   {
+    "kind": "table",
+    "label": "Table 4",
+    "caption": "Table 4: Compatibility across base models.",
+    "bbox": [
+     330.8,
+     475.2,
+     536.6,
+     569.3
+    ],
+    "capBox": [
+     334.2,
+     456.6,
+     501.1,
+     467.6
+    ],
+    "id": "p9-Table4"
+   },
+   {
+    "kind": "table",
+    "label": "Table 5",
+    "caption": "Table 5: Compatibility across tool sets (base model: GPT-5.4-nano).",
+    "bbox": [
+     363.1,
+     673.5,
+     532.7,
+     729.6
+    ],
+    "capBox": [
+     362.6,
+     644.0,
+     532.9,
+     663.8
+    ],
+    "id": "p9-Table5"
+   }
+  ],
+  "17": [
+   {
+    "kind": "figure",
+    "label": "Figure 4",
+    "caption": "Figure 4: Comparison of methods in terms of reliability diagrams on GPQA, GAIA, and HLE benchmarks. DoG is shown for Run 2 in Table 7.",
+    "bbox": [
+     58.4,
+     210.5,
+     536.9,
+     532.2
+    ],
+    "capBox": [
+     62.4,
+     537.0,
+     533.1,
+     556.8
+    ],
+    "id": "p17-Figure4"
+   }
+  ],
+  "18": [
+   {
+    "kind": "table",
+    "label": "Table 6",
+    "caption": "Table 6: Per-dataset calibration metrics (mean ± std) over five independent DAG generations on GPT-5.4-nano with full tools.",
+    "bbox": [
+     160.4,
+     120.5,
+     434.8,
+     182.7
+    ],
+    "capBox": [
+     62.1,
+     83.7,
+     532.9,
+     103.7
+    ],
+    "id": "p18-Table6"
+   },
+   {
+    "kind": "table",
+    "label": "Table 7",
+    "caption": "Table 7: Per-run calibration metrics across five independent DAG generations on GPT-5.4-nano.",
+    "bbox": [
+     113.6,
+     215.5,
+     481.7,
+     353.4
+    ],
+    "capBox": [
+     62.1,
+     189.7,
+     433.1,
+     200.7
+    ],
+    "id": "p18-Table7"
+   }
+  ],
+  "19": [
+   {
+    "kind": "table",
+    "label": "Table 9",
+    "caption": "Table 9: Calibration results across benchmarks of generally optimized confidence estimation methods.",
+    "bbox": [
+     197.7,
+     357.8,
+     397.5,
+     510.1
+    ],
+    "capBox": [
+     62.1,
+     332.0,
+     459.9,
+     343.0
+    ],
+    "id": "p19-Table9"
+   }
+  ],
+  "20": [
+   {
+    "kind": "table",
+    "label": "Table 10",
+    "caption": "Table 10: DoG against feature sets that need no graph, all fit with the same calibrator under the nested cross-validation of Appendix E (means over five Stage-1 runs). The DoG row therefore differs from Table 1. Bold and underline denote the best and second-best values in each column.",
+    "bbox": [
+     105.2,
+     131.5,
+     490.1,
+     211.4
+    ],
+    "capBox": [
+     62.1,
+     83.8,
+     532.9,
+     114.6
+    ],
+    "id": "p20-Table10"
+   },
+   {
+    "kind": "table",
+    "label": "Table 11",
+    "caption": "Table 11: Best-of-4 accuracy on GAIA by vote pattern, i.e., the number of rollouts that share each distinct answer. “All distinct” includes 2 tasks with empty answers. Majority vote breaks ties at random (scored in expectation).",
+    "bbox": [
+     109.7,
+     311.2,
+     485.6,
+     411.2
+    ],
+    "capBox": [
+     62.1,
+     274.3,
+     532.9,
+     294.3
+    ],
+    "id": "p20-Table11"
+   }
+  ],
+  "21": [
+   {
+    "kind": "table",
+    "label": "Table 12",
+    "caption": "Table 12: Transfer across benchmarks (GPT-5.4-nano, all tools). Rows are the source the calibrator is fit on, and columns are the target. Diagonal cells (italic) are in-domain. DoG values are means over five DAG regenerations, with standard deviations for the zero-shot cells. †HTC values are copied from its original paper (Zhang et al., 2026a), whose base LLM and base accuracy differ from ours.",
+    "bbox": [
+     179.0,
+     476.4,
+     416.2,
+     707.2
+    ],
+    "capBox": [
+     62.1,
+     417.7,
+     532.9,
+     459.5
+    ],
+    "id": "p21-Table12"
+   }
+  ],
+  "22": [
+   {
+    "kind": "table",
+    "label": "Table 13",
+    "caption": "Table 13: Zero-shot transfer across backbones (GAIA, all tools). Rows are the source and columns the target. Diagonal cells (italic) are in-domain, and the last column averages the six off-diagonal cells of each row. Columns abbreviate GPT-5.4-nano (nano), Claude-opus-4.7 (Opus), Claude-haiku-4.5 (Haiku), Gemini-3.1-pro (Pro), Gemini-3.1-flash-lite (Flash-lite), and Qwen-3.5-35B-A3B (Qwen).",
+    "bbox": [
+     120.1,
+     193.1,
+     475.2,
+     386.8
+    ],
+    "capBox": [
+     61.6,
+     134.5,
+     532.9,
+     176.3
+    ],
+    "id": "p22-Table13"
+   },
+   {
+    "kind": "table",
+    "label": "Table 14",
+    "caption": "Table 14: Transfer across tool regimes (GPT-5.4-nano, GAIA). Rows are the source and columns the target. Diagonal cells (italic) are in-domain.",
+    "bbox": [
+     189.7,
+     528.0,
+     405.6,
+     709.8
+    ],
+    "capBox": [
+     61.6,
+     491.3,
+     532.9,
+     511.2
+    ],
+    "id": "p22-Table14"
+   }
+  ],
+  "23": [
+   {
+    "kind": "table",
+    "label": "Table 15",
+    "caption": "Table 15: Structural checks of the constructed DAGs (min–max over 15 DAG sets per benchmark).",
+    "bbox": [
+     160.9,
+     236.3,
+     434.4,
+     298.4
+    ],
+    "capBox": [
+     62.1,
+     210.5,
+     443.7,
+     221.5
+    ],
+    "id": "p23-Table15"
+   },
+   {
+    "kind": "table",
+    "label": "Table 16",
+    "caption": "Table 16: Stability of the Answer Chain: mean pairwise Jaccard similarity between trajectory-step sets.",
+    "bbox": [
+     153.9,
+     414.8,
+     441.4,
+     477.0
+    ],
+    "capBox": [
+     62.1,
+     389.0,
+     464.4,
+     400.0
+    ],
+    "id": "p23-Table16"
+   }
+  ],
+  "24": [
+   {
+    "kind": "table",
+    "label": "Table 17",
+    "caption": "Table 17: Human validation of DAG edges (% of edges in each sample).",
+    "bbox": [
+     122.8,
+     109.6,
+     472.5,
+     160.7
+    ],
+    "capBox": [
+     62.1,
+     83.7,
+     341.9,
+     94.7
+    ],
+    "id": "p24-Table17"
+   }
+  ],
+  "25": [
+   {
+    "kind": "table",
+    "label": "Table 19",
+    "caption": "Table 19: Cost-performance trade-off between Verbalized Confidence and DoG. The table explicitly details the absolute cost difference (Δ Cost) alongside the resulting absolute and relative performance improvements (Δ). ECE and Brier score are lower-is-better (↓). AUROC is higher-is-better (↑).",
+    "bbox": [
+     60.7,
+     397.6,
+     534.6,
+     468.4
+    ],
+    "capBox": [
+     62.1,
+     349.9,
+     532.9,
+     382.6
+    ],
+    "id": "p25-Table19"
+   }
+  ],
+  "28": [
+   {
+    "kind": "table",
+    "label": "Table 20",
+    "caption": "Table 20: Per-cell settings of Protocol 1. The Claude and Gemini models are Claude-opus-4.7, Claude-haiku-4.5, Gemini- 3.1-pro, and Gemini-3.1-flash-lite. All cells use the agent’s own model as the DAG builder.",
+    "bbox": [
+     127.0,
+     120.5,
+     468.3,
+     237.4
+    ],
+    "capBox": [
+     62.1,
+     83.7,
+     534.3,
+     103.7
+    ],
+    "id": "p28-Table20"
+   }
+  ],
+  "32": [
+   {
+    "kind": "table",
+    "label": "Table 21",
+    "caption": "Table 21: Per-dataset optimized hyperparameters for TRACER.",
+    "bbox": [
+     143.9,
+     614.1,
+     451.4,
+     676.2
+    ],
+    "capBox": [
+     62.1,
+     588.3,
+     307.3,
+     599.3
+    ],
+    "id": "p32-Table21"
+   }
+  ],
+  "33": [
+   {
+    "kind": "table",
+    "label": "Table 22",
+    "caption": "Table 22: Performance of the HTC-Reduced (Best Performing Variant) from Zhang et al. (2026a), provided in Table 5 of Appendix A.3.1.",
+    "bbox": [
+     195.1,
+     330.1,
+     400.1,
+     392.2
+    ],
+    "capBox": [
+     62.1,
+     293.3,
+     532.9,
+     313.2
+    ],
+    "id": "p33-Table22"
+   }
+  ],
+  "34": [
+   {
+    "kind": "figure",
+    "label": "Figure 5",
+    "caption": "Figure 5: DoG isolates the critical premise as an orphan node, exposing the ungrounded answer.",
+    "bbox": [
+     70.1,
+     270.9,
+     525.1,
+     550.0
+    ],
+    "capBox": [
+     62.4,
+     554.7,
+     438.6,
+     565.7
+    ],
+    "id": "p34-Figure5"
+   }
+  ],
+  "36": [
+   {
+    "kind": "figure",
+    "label": "Figure 6",
+    "caption": "Figure 6: A flawed root inference invalidates the high-quality retrievals built upon it.",
+    "bbox": [
+     81.9,
+     131.9,
+     513.4,
+     689.1
+    ],
+    "capBox": [
+     62.4,
+     693.7,
+     393.2,
+     704.8
+    ],
+    "id": "p36-Figure6"
+   }
+  ],
+  "37": [
+   {
+    "kind": "figure",
+    "label": "Figure 7",
+    "caption": "Figure 7: A clean, linear DAG with zero orphans strongly grounds the arithmetic reasoning.",
+    "bbox": [
+     105.4,
+     164.9,
+     489.9,
+     645.4
+    ],
+    "capBox": [
+     62.4,
+     650.0,
+     419.6,
+     661.0
+    ],
+    "id": "p37-Figure7"
+   }
+  ]
+ },
+ "sizes": {
+  "1": [
+   595.28,
+   841.89
+  ],
+  "6": [
+   595.28,
+   841.89
+  ],
+  "7": [
+   595.28,
+   841.89
+  ],
+  "8": [
+   595.28,
+   841.89
+  ],
+  "9": [
+   595.28,
+   841.89
+  ],
+  "17": [
+   595.28,
+   841.89
+  ],
+  "18": [
+   595.28,
+   841.89
+  ],
+  "19": [
+   595.28,
+   841.89
+  ],
+  "20": [
+   595.28,
+   841.89
+  ],
+  "21": [
+   595.28,
+   841.89
+  ],
+  "22": [
+   595.28,
+   841.89
+  ],
+  "23": [
+   595.28,
+   841.89
+  ],
+  "24": [
+   595.28,
+   841.89
+  ],
+  "25": [
+   595.28,
+   841.89
+  ],
+  "28": [
+   595.28,
+   841.89
+  ],
+  "32": [
+   595.28,
+   841.89
+  ],
+  "33": [
+   595.28,
+   841.89
+  ],
+  "34": [
+   595.28,
+   841.89
+  ],
+  "36": [
+   595.28,
+   841.89
+  ],
+  "37": [
+   595.28,
+   841.89
+  ]
+ }
+}

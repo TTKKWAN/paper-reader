@@ -1,0 +1,102 @@
+{
+ "pages": {
+  "1": [
+   {
+    "kind": "figure",
+    "label": "Figure 1",
+    "caption": "Fig. 1. 3D Skill Envelopes bridge the compositional gap between frozen VLAs and code recovery. Top: End-to-end demonstrations scale as O(nL), motivating O(n) skill composition; yet after open drawer, push plate succeeds 0/10 even when re-homed, halting steps 3–4. (1) Across 640 handoffs, re- homing (Body) fixes pose shift and hiding residue (View) barely helps, while physically restoring residue (World) recovers +10.0 pts and cuts collisions to 2.0%. (2) Solo rollouts profile each skill’s 3D Skill Envelope (teal), flagging overlap (red) before execution. (3) Via CHECK and FREE, concise code recovers blocked states (98.6% vs. 0.4% for inverse VLA prompting), enabling reliable multi-step composition.",
+    "bbox": [
+     64.8,
+     163.5,
+     546.5,
+     403.9
+    ],
+    "capBox": [
+     49.0,
+     410.0,
+     563.0,
+     455.3
+    ],
+    "id": "p1-Figure1"
+   }
+  ],
+  "2": [
+   {
+    "kind": "figure",
+    "label": "Figure 2",
+    "caption": "Fig. 2. Seam failures are physical and policy-specific. (a) Matched-seed interventions on open middle drawer →push plate (10 trials): Re-homed fails (0/10) and collides 10 of 10; erasing the drawer from pixels (View Reset, inset) leaves success (0/10) and collisions (10 of 10) unchanged; closing it (World Reset) succeeds (10/10). (b) Top: push plate’s envelope hits the drawer (red, 0/10) while turn on stove sweeps clear (10/10). Bottom: across all nine successors (dashed: World Reset 9–10/10), 3D overlap separates colliding from clear skills, whereas Qwen4-Max flags nearly every skill (7 held-out trials/pair).",
+    "bbox": [
+     53.1,
+     50.0,
+     543.9,
+     243.6
+    ],
+    "capBox": [
+     49.0,
+     251.4,
+     563.0,
+     286.6
+    ],
+    "id": "p2-Figure2"
+   }
+  ],
+  "3": [
+   {
+    "kind": "figure",
+    "label": "Figure 3",
+    "caption": "Fig. 3. How 3D Skill Envelopes divide labor between frozen VLAs and code. (1) Offline Profiling (O(n)): Solo rollouts of frozen πk voxelize swept trajectories into occupancy Ek(x) and log each skill’s physical effects. (2) Online Composition: Goals G are ordered under constraints C; at each seam, HOME resets the arm, state or RGB-D sensing builds residue Ve, and CHECK tests Ek overlap, dispatching πk when clear or code repair (with FREE) when blocked; undone persistent goals re-run at chain end. (3) Tools: On push plate →cheese in bowl, CHECK flags the plate (red) in Ek (teal) and FREE locates a safe zone outside Ek ∪Ek+1 for closed-loop relocation (amber arrow, RQ2).",
+    "bbox": [
+     75.8,
+     50.0,
+     536.2,
+     213.8
+    ],
+    "capBox": [
+     49.0,
+     221.8,
+     563.0,
+     267.3
+    ],
+    "id": "p3-Figure3"
+   }
+  ],
+  "5": [
+   {
+    "kind": "figure",
+    "label": "Figure 4",
+    "caption": "Fig. 4. Closed-loop multi-step success and end-to-end latency (RQ3–RQ5). (a) Completion on LIBERO-Goal (128 chains, π0.5) and BOSS-44 (35 held-out chains, BC-ViT-T): over tool-free VLM-judging agents (Tool-Free), 3D envelopes lift GLM-5.3-Flash and Qwen4-Max to 91.4%, reach 93.8% under live RGB-D (matching Plan+Fix), and boost BOSS-44 by +34.3 pts (p=0.0075). (b) Time breakdown on matched succeeding chains (n=88, GLM RGB-D): querying the LLM at every seam without VLM polling (All) runs 2.34× faster, while skipping it on clear seams (Gated) achieves a 5.60× speedup across all 88 chains (bottom: matched Qwen4-Max state, n=105).",
+    "bbox": [
+     88.7,
+     50.0,
+     523.4,
+     159.1
+    ],
+    "capBox": [
+     49.0,
+     166.5,
+     563.0,
+     210.5
+    ],
+    "id": "p5-Figure4"
+   }
+  ]
+ },
+ "sizes": {
+  "1": [
+   612.0,
+   792.0
+  ],
+  "2": [
+   612.0,
+   792.0
+  ],
+  "3": [
+   612.0,
+   792.0
+  ],
+  "5": [
+   612.0,
+   792.0
+  ]
+ }
+}

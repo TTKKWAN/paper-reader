@@ -1,0 +1,666 @@
+{
+ "pages": {
+  "1": [
+   {
+    "kind": "figure",
+    "label": "Figure 1",
+    "caption": "Figure 1. Motivation and Method Overview. (a) A policy trained on whole tasks often has a narrow and hard-to-describe handoff boundary, making agent handoffs prone to fall outside the policy’s reliable operating region (OOD). (b) Boundary-Explicit Training trains the policy on contact segments with diverse start poses, producing a wider and explicit handoff boundary that enables reliable agent– policy coordination. (c) Boundary-Expanding Self-Improvement retrains the policy on curated successful system rollouts (Policy′), extending the boundary toward earlier task stages and allowing the agent to hand over sooner. (d) Our method substantially improves task success in randomized scenes of RoboTwin 2.0 and on RoboDojo (d1), while reducing API cost (bubble size) and execution time (d2).",
+    "bbox": [
+     74.4,
+     226.9,
+     537.6,
+     409.4
+    ],
+    "capBox": [
+     58.5,
+     413.4,
+     553.5,
+     477.2
+    ],
+    "id": "p1-Figure1"
+   }
+  ],
+  "3": [
+   {
+    "kind": "figure",
+    "label": "Figure 2",
+    "caption": "Figure 2. Illustration of agent-orchestrated robot manipula- tion, with the components of our method highlighted in color.",
+    "bbox": [
+     54.8,
+     68.3,
+     298.4,
+     207.5
+    ],
+    "capBox": [
+     58.5,
+     210.6,
+     294.7,
+     230.5
+    ],
+    "id": "p3-Figure2"
+   }
+  ],
+  "4": [
+   {
+    "kind": "figure",
+    "label": "Figure 3",
+    "caption": "Figure 3. Illustration of Boundary-Aware Policy Learning. (a) Boundary-Explicit Training collects contact-segment demonstrations D0 from diverse start poses near the target object and fine-tunes the policy on these segments. A simple handoff protocol then guides the agent to enter the policy’s reliable region, invoke it for one contact segment, and verify the outcome. (b) Boundary-Expanding Self-Improvement collects successful system rollouts, removes suboptimal behaviors through curation, and re-executes the tasks to construct D1. Retraining the policy on D0 ∪D1 expands its handoff boundary toward earlier task stages, enabling earlier handoffs with fewer language-model calls.",
+    "bbox": [
+     60.7,
+     80.5,
+     551.3,
+     252.1
+    ],
+    "capBox": [
+     58.5,
+     256.0,
+     553.5,
+     319.9
+    ],
+    "id": "p4-Figure3"
+   }
+  ],
+  "5": [
+   {
+    "kind": "table",
+    "label": "Table 1",
+    "caption": "Table 1. Success rates (%) on RoboTwin 2.0 and RoboDojo. On RoboTwin 2.0, data collection and exploration use clean scenes, and evaluation uses clean (C2C) or randomized (C2R) scenes. Gen., Mem. and Open denote the generalization, mem- ory and open-vocabulary subsets. Shaded columns are the main results: the harder C2R setting and the task-weighted aver- age (Avg.). †Reported by the official release (GPT-6 Astra, low reasoning effort).",
+    "bbox": [
+     313.2,
+     168.0,
+     557.5,
+     268.1
+    ],
+    "capBox": [
+     317.2,
+     72.8,
+     553.5,
+     158.6
+    ],
+    "id": "p5-Table1"
+   }
+  ],
+  "6": [
+   {
+    "kind": "figure",
+    "label": "Figure 4",
+    "caption": "Figure 4. Self-improvement makes the system faster and cheaper to run. Success rate, language-model calls, API cost and time per episode of our system on RoboTwin 2.0 in the easy and hard settings, with 10 episodes per task. (a) Before and after self-improvement on all 50 tasks. (b) A second round on 30 randomly selected tasks. Percentages are relative to the previous stage.",
+    "bbox": [
+     54.5,
+     68.0,
+     557.5,
+     258.2
+    ],
+    "capBox": [
+     58.5,
+     260.9,
+     553.5,
+     291.9
+    ],
+    "id": "p6-Figure4"
+   }
+  ],
+  "7": [
+   {
+    "kind": "table",
+    "label": "Table 2",
+    "caption": "Table 2. Our system with other language models and reasoning efforts. Each configuration explores the tasks itself and evaluates with its own memory. We report the success rate (%) on the 30- task subset of RoboTwin 2.0 (C2R), with 10 episodes per task, and the API cost per evaluation episode at official list prices (USD).",
+    "bbox": [
+     313.2,
+     333.2,
+     557.5,
+     444.2
+    ],
+    "capBox": [
+     317.2,
+     270.8,
+     553.5,
+     323.7
+    ],
+    "id": "p7-Table2"
+   },
+   {
+    "kind": "figure",
+    "label": "Figure 5",
+    "caption": "Figure 5. The agent hands over where the policy is reliable. (a) Success rate of our policy alone on the 147 subtasks of D0 in three settings. (b) Success rate of the policy (gray) and distribution of the agent’s first handoffs (green) over the distance to the training trajectories. (c) Training poses and first handoffs of the agent in four tasks. Error bars show 95% Wilson intervals.",
+    "bbox": [
+     54.5,
+     66.9,
+     557.5,
+     227.2
+    ],
+    "capBox": [
+     58.5,
+     229.7,
+     553.5,
+     260.9
+    ],
+    "id": "p7-Figure5"
+   },
+   {
+    "kind": "figure",
+    "label": "Figure 6",
+    "caption": "Figure 6. Ablations on the policy and the handoff pro- tocol. + handoff protocol equips Harness VLA with our handoff protocol while keeping its whole-task policy, and + our policy equips it with our policy. Success rates on all 50 tasks of RoboTwin 2.0 (C2R). Error bars show 95% Wilson intervals. The success axis starts at 60%.",
+    "bbox": [
+     54.5,
+     266.0,
+     298.7,
+     356.9
+    ],
+    "capBox": [
+     58.5,
+     359.7,
+     294.7,
+     423.5
+    ],
+    "id": "p7-Figure6"
+   }
+  ],
+  "8": [
+   {
+    "kind": "figure",
+    "label": "Figure 7",
+    "caption": "Figure 7. Where the agent hands over decides how the system behaves. One episode of placing a cup on a coaster for (a) Harness VLA and for our system (b) before and (c) after self-improvement, where (b) and (c) start from the same scene and (a) shows another seed. The bar above each row shows who controls the robot over time on a shared time axis: gray for the agent, with darker strips for planner motions, white for the policy, and circles for handoffs. LLM calls count the language-model calls of the episode.",
+    "bbox": [
+     67.6,
+     68.0,
+     544.4,
+     336.1
+    ],
+    "capBox": [
+     58.5,
+     338.9,
+     553.5,
+     380.8
+    ],
+    "id": "p8-Figure7"
+   }
+  ],
+  "12": [
+   {
+    "kind": "table",
+    "label": "Table S1",
+    "caption": "Table S1. The 26 RoboDojo tasks used in our evaluation. Each generalization task is evaluated in its randomized variant.",
+    "bbox": [
+     86.9,
+     473.7,
+     525.1,
+     601.2
+    ],
+    "capBox": [
+     84.5,
+     455.2,
+     527.5,
+     464.3
+    ],
+    "id": "p12-TableS1"
+   }
+  ],
+  "13": [
+   {
+    "kind": "figure",
+    "label": "Figure S1",
+    "caption": "Figure S1. Clean, randomized and hard scenes. Head-camera images at the start of an episode for three tasks. The randomized scene is built with the official randomized configuration, and the hard setting (Appendix C) builds the same scene with textures, distractor objects and lighting that do not occur during data collection or exploration. The clean scene shows another layout of the same task.",
+    "bbox": [
+     54.5,
+     68.0,
+     557.5,
+     367.0
+    ],
+    "capBox": [
+     58.5,
+     369.7,
+     553.5,
+     400.7
+    ],
+    "id": "p13-FigureS1"
+   }
+  ],
+  "14": [
+   {
+    "kind": "table",
+    "label": "Table S2",
+    "caption": "Table S2. Main tools available to the agent after boundary-explicit training. Every tool that changes the robot state returns a fresh observation with the robot state and the images of the head camera and the two wrist cameras. Depth is never returned as an image, and the agent reads the world coordinates of chosen pixels through the two depth-query tools.",
+    "bbox": [
+     54.5,
+     113.2,
+     557.5,
+     380.8
+    ],
+    "capBox": [
+     58.5,
+     72.8,
+     553.5,
+     103.8
+    ],
+    "id": "p14-TableS2"
+   },
+   {
+    "kind": "table",
+    "label": "Table S3",
+    "caption": "Table S3. Configuration of the compared methods on RoboTwin 2.0. Learned policy is the policy that the method runs, and agent control is how the agent acts on the robot.",
+    "bbox": [
+     100.0,
+     609.8,
+     512.0,
+     701.8
+    ],
+    "capBox": [
+     58.5,
+     580.3,
+     553.5,
+     600.4
+    ],
+    "id": "p14-TableS3"
+   }
+  ],
+  "15": [
+   {
+    "kind": "table",
+    "label": "Table S4",
+    "caption": "Table S4. Comparison with related systems in which an agent calls a learned policy. The third column states how the agent learns where to hand over, and the last column states what each system updates from its own executions.",
+    "bbox": [
+     63.9,
+     317.8,
+     548.1,
+     397.4
+    ],
+    "capBox": [
+     58.5,
+     288.3,
+     553.5,
+     308.3
+    ],
+    "id": "p15-TableS4"
+   }
+  ],
+  "16": [
+   {
+    "kind": "table",
+    "label": "Table S5",
+    "caption": "Table S5. The 147 subtasks of the object-interaction data D0, summarized by skill. Each row gives the number of subtasks and of training demonstrations of one skill.",
+    "bbox": [
+     96.2,
+     102.3,
+     515.8,
+     297.2
+    ],
+    "capBox": [
+     58.5,
+     72.5,
+     553.5,
+     92.8
+    ],
+    "id": "p16-TableS5"
+   },
+   {
+    "kind": "table",
+    "label": "Table S6",
+    "caption": "Table S6. Training configuration of our policy on RoboTwin 2.0 and RoboDojo. A value that spans both columns holds for both benchmarks. The training time is measured up to the checkpoint that we use.",
+    "bbox": [
+     96.2,
+     347.5,
+     515.7,
+     621.3
+    ],
+    "capBox": [
+     58.5,
+     318.0,
+     553.5,
+     338.0
+    ],
+    "id": "p16-TableS6"
+   }
+  ],
+  "17": [
+   {
+    "kind": "table",
+    "label": "Table S7",
+    "caption": "Table S7. The 112 subtasks of D0 on RoboDojo, summarized by skill. Each row gives the number of subtasks and of training demon- strations of one skill.",
+    "bbox": [
+     78.0,
+     102.3,
+     534.0,
+     223.6
+    ],
+    "capBox": [
+     58.5,
+     72.5,
+     553.5,
+     92.8
+    ],
+    "id": "p17-TableS7"
+   }
+  ],
+  "18": [
+   {
+    "kind": "table",
+    "label": "Table S8",
+    "caption": "Table S8. Our system before and after self-improvement on RoboTwin 2.0. Success rate, language-model calls, API cost and time per episode in the easy and hard settings, which are the values plotted in Fig. 4. The values are rounded means, and Reduction gives the per-setting reductions that Fig. 4 shows as integers. Each setting has 10 episodes per task.",
+    "bbox": [
+     138.1,
+     324.5,
+     473.9,
+     529.3
+    ],
+    "capBox": [
+     58.5,
+     284.0,
+     553.5,
+     315.0
+    ],
+    "id": "p18-TableS8"
+   }
+  ],
+  "19": [
+   {
+    "kind": "table",
+    "label": "Table S9",
+    "caption": "Table S9. Curated system rollouts are as effective as expert demonstrations. Success rate (%) of two π0.5 policies that run end to end without the agent on RoboTwin 2.0 in the easy and hard settings, with 10 episodes per task. Within each block, the two policies are trained on the same number of whole-task episodes per task.",
+    "bbox": [
+     155.4,
+     113.2,
+     456.6,
+     219.4
+    ],
+    "capBox": [
+     58.5,
+     72.7,
+     553.5,
+     103.8
+    ],
+    "id": "p19-TableS9"
+   }
+  ],
+  "20": [
+   {
+    "kind": "table",
+    "label": "Table S10",
+    "caption": "Table S10. Success rates and scores on RoboDojo. The success rates repeat Tab. 1, and Avg. is weighted by the number of tasks in each subset. †Reported by the official release, which gives no score for this subset (n/a). Best values are bold.",
+    "bbox": [
+     193.1,
+     499.9,
+     418.9,
+     653.4
+    ],
+    "capBox": [
+     58.5,
+     470.4,
+     553.5,
+     490.4
+    ],
+    "id": "p20-TableS10"
+   },
+   {
+    "kind": "figure",
+    "label": "Figure S2",
+    "caption": "Figure S2. Later policy calls of Harness VLA start farther from the training trajectories on average than our first handoffs. Distance to the training trajectories in the world frame for 187 calls of Harness VLA made after an arm or gripper command of the agent (gray) and the 395 first handoffs of our system (green). The legend gives the mean distances.",
+    "bbox": [
+     185.7,
+     68.0,
+     426.3,
+     182.8
+    ],
+    "capBox": [
+     58.5,
+     185.5,
+     553.5,
+     216.5
+    ],
+    "id": "p20-FigureS2"
+   }
+  ],
+  "21": [
+   {
+    "kind": "figure",
+    "label": "Figure S3",
+    "caption": "Figure S3. Failure cases of our system. (Left) A planner motion knocks a bottle over before any handoff. (Middle) After a handoff from a tilted pose, the policy only lifts the gripper above the alarm clock, and later presses tip the clock over. (Right) After self-improvement, the policy drops the fan during a whole-task call in the hard setting. The left and middle cases are failed C2R episodes of Tab. 1.",
+    "bbox": [
+     54.5,
+     127.9,
+     557.5,
+     245.1
+    ],
+    "capBox": [
+     58.5,
+     247.8,
+     553.5,
+     278.8
+    ],
+    "id": "p21-FigureS3"
+   }
+  ],
+  "22": [
+   {
+    "kind": "figure",
+    "label": "Figure S4",
+    "caption": "Figure S4. Deployment on a real dual-arm robot with dexterous hands. (a) The demonstrations are collected in a clean scene and start from varied hand poses near each fruit. Each image is the first head-camera frame of one demonstration. (b) Given the instruction, the agent locates the fruits in the head-camera image and plans one hand for each fruit. (c) The agent hands over to the policy only to grasp each fruit and performs all other steps by itself.",
+    "bbox": [
+     54.5,
+     68.0,
+     557.5,
+     325.1
+    ],
+    "capBox": [
+     58.5,
+     327.9,
+     553.5,
+     369.8
+    ],
+    "id": "p22-FigureS4"
+   }
+  ],
+  "28": [
+   {
+    "kind": "table",
+    "label": "Table S14",
+    "caption": "Table S14. Agent-direct control on RoboTwin 2.0 and RoboDojo. Configurations passed on the first attempt and within three attempts, over all 204 trials. RoboDojo has 42 tasks, and each of its 12 generalization tasks has two layouts.",
+    "bbox": [
+     177.1,
+     421.1,
+     434.9,
+     549.8
+    ],
+    "capBox": [
+     58.5,
+     391.6,
+     553.5,
+     411.6
+    ],
+    "id": "p28-TableS14"
+   },
+   {
+    "kind": "figure",
+    "label": "Figure S5",
+    "caption": "Figure S5. Fewer than half of the failed trials are attributed to the agent itself. Causes of the 142 failed trials from a post-hoc review. Ring areas are proportional to the numbers of failed trials, and the bars divide the 61 agent failures into six types.",
+    "bbox": [
+     54.5,
+     563.9,
+     557.5,
+     676.3
+    ],
+    "capBox": [
+     58.5,
+     679.0,
+     553.5,
+     699.0
+    ],
+    "id": "p28-FigureS5"
+   }
+  ],
+  "29": [
+   {
+    "kind": "figure",
+    "label": "Figure S6",
+    "caption": "Figure S6. Without robot training, the agent handles memory, long horizons, new layouts and open instructions. Each row shows one trial. (a) Memory: asked to cover three blocks and then uncover them in a given order, the agent tracks which cup hides which block. (b) Long horizon: asked to place 10 pieces on the correct pegs, the agent measures the four unmarked pegs and matches each peg height to a number of pieces. (c) New layout: asked to form the largest number, the agent arranges the digits into 6532 on a new table with clutter. (d) Open instruction: asked to complete an equation, the agent checks each operator and places ÷. The bar above each row shows the trial duration within the 45-minute limit, thin lines mark the commands, and circles mark the times of the frames. Labels on the frames come from the agent’s own records, the last line quotes the agent verbatim, and the badge is the result of the benchmark’s success check.",
+    "bbox": [
+     54.5,
+     68.0,
+     557.5,
+     523.0
+    ],
+    "capBox": [
+     58.5,
+     525.8,
+     553.5,
+     600.6
+    ],
+    "id": "p29-FigureS6"
+   }
+  ],
+  "30": [
+   {
+    "kind": "figure",
+    "label": "Figure S7",
+    "caption": "Figure S7. The agent devises the specific strategy for each task at run time. Each row shows one trial. (a) Recovery: asked to insert a coin into a coin bank, the agent finds the coin after it slips out of the gripper, picks it up again and presses it into the slot. (b) Online adaptation: asked to stack three bowls, the agent levels a bowl that hangs tilted and wedges on the rim, and applies the same correction to the next bowl. (c) Gripper as a caliper: asked to sort five nesting dolls by size, the agent confirms their order from the gripper width after each grasp. Bars, labels, quotes and badges are drawn as in Fig. S6.",
+    "bbox": [
+     54.5,
+     68.0,
+     557.5,
+     429.1
+    ],
+    "capBox": [
+     58.5,
+     431.9,
+     553.5,
+     484.7
+    ],
+    "id": "p30-FigureS7"
+   }
+  ],
+  "31": [
+   {
+    "kind": "figure",
+    "label": "Figure S8",
+    "caption": "Figure S8. The agent fails mostly in physical interaction with objects. Each row shows one failed trial. (a) Misjudged contact: asked to plug a charger into a power strip, the agent takes a stop 1.8 mm short as contact and releases the plug before it is seated. (b) Sustained contact: asked to tighten three screws into their nuts, the agent finishes one and ends the trial before the other two are tightened. (c) Misjudged final state: asked to put two slices of bread into a toaster and press the lever down, the agent reports success although the bread has not gone down. (d) Unchecked arm: asked to place objects into a box, the agent checks its fingers but not the rest of its arm, which appears to press down a flap and throws the box about 0.3 m away. Bars, labels, quotes and badges are drawn as in Fig. S6.",
+    "bbox": [
+     54.5,
+     68.0,
+     557.5,
+     531.7
+    ],
+    "capBox": [
+     58.5,
+     534.4,
+     553.5,
+     598.3
+    ],
+    "id": "p31-FigureS8"
+   }
+  ],
+  "32": [
+   {
+    "kind": "table",
+    "label": "Table S15",
+    "caption": "Table S15. Time and API cost of agent-direct control. All quantities are medians over the trials of each benchmark, except the time in language-model inference, which is a ratio of sums, and the API cost, which is a mean, both over the trials with an API record.",
+    "bbox": [
+     170.5,
+     102.3,
+     441.5,
+     212.6
+    ],
+    "capBox": [
+     58.5,
+     72.8,
+     553.5,
+     92.8
+    ],
+    "id": "p32-TableS15"
+   }
+  ]
+ },
+ "sizes": {
+  "1": [
+   612.0,
+   792.0
+  ],
+  "3": [
+   612.0,
+   792.0
+  ],
+  "4": [
+   612.0,
+   792.0
+  ],
+  "5": [
+   612.0,
+   792.0
+  ],
+  "6": [
+   612.0,
+   792.0
+  ],
+  "7": [
+   612.0,
+   792.0
+  ],
+  "8": [
+   612.0,
+   792.0
+  ],
+  "12": [
+   612.0,
+   792.0
+  ],
+  "13": [
+   612.0,
+   792.0
+  ],
+  "14": [
+   612.0,
+   792.0
+  ],
+  "15": [
+   612.0,
+   792.0
+  ],
+  "16": [
+   612.0,
+   792.0
+  ],
+  "17": [
+   612.0,
+   792.0
+  ],
+  "18": [
+   612.0,
+   792.0
+  ],
+  "19": [
+   612.0,
+   792.0
+  ],
+  "20": [
+   612.0,
+   792.0
+  ],
+  "21": [
+   612.0,
+   792.0
+  ],
+  "22": [
+   612.0,
+   792.0
+  ],
+  "28": [
+   612.0,
+   792.0
+  ],
+  "29": [
+   612.0,
+   792.0
+  ],
+  "30": [
+   612.0,
+   792.0
+  ],
+  "31": [
+   612.0,
+   792.0
+  ],
+  "32": [
+   612.0,
+   792.0
+  ]
+ }
+}

@@ -1,0 +1,720 @@
+{
+ "pages": {
+  "1": [
+   {
+    "kind": "figure",
+    "label": "Figure 1",
+    "caption": "Figure 1: Harness VLA system overview. Agentic planner는task description, RGB-D observation, robot state를입력받는다. 그리고low-level action을직접내보내는대신, fixed primitive library에서structured call을골라호출한다. 이library에서contact-rich behavior는frozen VLA를노출한VLA_ACT가맡는다. Perception-conditioned staging, transport, posture adjustment, release에는MOVE_TO, ROTATE, SET_GRIPPER 같은analytic primitive를쓴다. Task Specific Memory는reference-seed exploration에서얻은성공한 command trace를저장하고, 이를few-shot re-grounding에쓴다. Global Memory는다시쓸수있는 success rule과failure model을저장한다. 오른쪽panel은benchmark 결과를요약한다. Command strip 은VLA call과analytic control의interleaving을보여준다. 맨아래줄은dual-Franka robot에서의비교이 다. Frozen VLA의basket placement와, Harness VLA의target redirection, visual sorting, grasp recovery, ordered placement를대비해보여준다.",
+    "bbox": [
+     84.4,
+     285.1,
+     527.6,
+     569.0
+    ],
+    "capBox": [
+     72.0,
+     575.4,
+     540.0,
+     708.8
+    ],
+    "id": "p1-Figure1"
+   }
+  ],
+  "3": [
+   {
+    "kind": "figure",
+    "label": "Figure 2",
+    "caption": "Figure 2: Primitive composition은frozen VLA를trajectory distribution 밖으로확장한다. Deployment perturbation이생기면, 가능한task configuration이frozen VLA가다루는in-distribution trajectory보 다넓어진다. Direct VLA rollout은perturbed space를건너가려다target에닿기전에실패할수있 다. Harness VLA는task를local contact-rich VLA invocation과analytic primitive control로분해한다. Analytic primitive는현재target을인식하고, task binding을re-grounding한다. 또한VLA-compatible local region 사이로robot을옮긴다. VLA_ACT는그region 안의contact-rich phase에서만호출한다.",
+    "bbox": [
+     91.4,
+     255.9,
+     520.6,
+     477.4
+    ],
+    "capBox": [
+     72.0,
+     483.5,
+     540.0,
+     562.9
+    ],
+    "id": "p3-Figure2"
+   }
+  ],
+  "6": [
+   {
+    "kind": "table",
+    "label": "Table 1",
+    "caption": "Table 1: Primitive vocabulary. 논문전체에서같은primitive 이름을쓴다. RoboCasa365에서는kitchen- scale staging을위해mobile-base primitive를추가로쓴다.",
+    "bbox": [
+     84.1,
+     105.5,
+     527.9,
+     346.1
+    ],
+    "capBox": [
+     72.0,
+     72.4,
+     540.0,
+     97.4
+    ],
+    "id": "p6-Table1"
+   }
+  ],
+  "8": [
+   {
+    "kind": "table",
+    "label": "Table 2",
+    "caption": "Table 2: Standard LIBERO의success rate (%). πRLinf [23]와Harness VLA (CC)는우리가직접평가했 으며, suite마다100 trial(10개task × 10개seed)이다. Harness VLA는VLA_ACT 안에서RLinf가공개 한같은pi05_libero130_fullshot π0.5-SFT checkpoint를쓴다. 굵은글씨는각suite 또는overall 열에서가장좋은method이다.",
+    "bbox": [
+     154.1,
+     170.3,
+     457.9,
+     273.7
+    ],
+    "capBox": [
+     72.0,
+     110.1,
+     540.0,
+     162.2
+    ],
+    "id": "p8-Table2"
+   },
+   {
+    "kind": "table",
+    "label": "Table 3",
+    "caption": "Table 3: Instruction-redirection(T)과position-swap(S) perturbation에서SPATIAL, OBJECT, GOAL, LIBERO- 10 전체의LIBERO-Pro success rate (%). 각cell은100 trial(10개task × 10개seed)을aggregation한 값이다. “/”는값이없거나보고되지않은cell이다. Cap-X와RATS는LIBERO-10이아닌여섯cell 만보고하므로, overall 값은보고된cell만평균한것이다. πRLinf 와Harness VLA는RLinf가공개한 pi05_libero130_fullshot π0.5-SFT checkpoint [23]를써서우리가직접평가했다. Harness VLA 는이frozen checkpoint를VLA_ACT primitive로노출한다. 굵은글씨는각evaluation cell 또는overall 열에서보고된값이가장좋은method이다.",
+    "bbox": [
+     96.0,
+     393.1,
+     516.0,
+     579.6
+    ],
+    "capBox": [
+     72.0,
+     292.2,
+     540.0,
+     385.0
+    ],
+    "id": "p8-Table3"
+   }
+  ],
+  "9": [
+   {
+    "kind": "table",
+    "label": "Table 4",
+    "caption": "Table 4: RoboCasa365의success rate (%). 구분선위의baseline 행은해당prior 논문들이ATOMIC-SEEN, COMPOSITE-SEEN, COMPOSITE-UNSEEN에서보고한결과이다. 단, RLDX-1은direct frozen-VLA baseline 으로우리protocol에서평가했다. Harness VLA는reference seed 하나를bootstrapping에만쓴다. 보고 하는evaluation은세split 모두에서task마다held-out seed 다섯개s1–s5 를사용하며, 총250 rollout 이다. 굵은글씨는각split에서가장좋은method이다.",
+    "bbox": [
+     106.9,
+     251.8,
+     505.1,
+     360.9
+    ],
+    "capBox": [
+     72.0,
+     178.0,
+     540.0,
+     243.7
+    ],
+    "id": "p9-Table4"
+   },
+   {
+    "kind": "table",
+    "label": "Table 5",
+    "caption": "Table 5: LIBERO-PRO GOAL의per-task success rate (%). Zero-shot Harness VLA (CC)(Task Specific Memory retrieval 없음, task당10개seed)를Cap-X [12]와비교한다. Pos는swap(S), Task는instruction- redirection(T)이다. 굵은글씨는각setting의task 또는average 열에서더높은쪽이다.",
+    "bbox": [
+     68.0,
+     604.3,
+     544.0,
+     674.4
+    ],
+    "capBox": [
+     72.0,
+     557.7,
+     540.0,
+     596.3
+    ],
+    "id": "p9-Table5"
+   }
+  ],
+  "10": [
+   {
+    "kind": "table",
+    "label": "Table 6",
+    "caption": "Table 6: RoboTwin C2R의success rate (%). LingBot-VLA는우리가post-training한RoboTwin VLA checkpoint이다. 이행은agent-level decomposition 없이직접평가한것이며, 같은checkpoint를Harness VLA의frozen VLA_ACT backend로도쓴다. 다른VLA 행은representative external baseline이다. Harness VLA는50개task를task당randomized seed 5개로평가했다. 굵은글씨는가장좋은method이다.",
+    "bbox": [
+     68.0,
+     210.8,
+     544.0,
+     248.9
+    ],
+    "capBox": [
+     72.0,
+     150.7,
+     540.0,
+     202.8
+    ],
+    "id": "p10-Table6"
+   },
+   {
+    "kind": "figure",
+    "label": "Figure 3",
+    "caption": "Figure 3: LIBERO-Pro 두cell에서의terminal-state frame. 첫번째triplet은standard OBJECT task의 πRLinf, task-perturbed OBJECT-PRO variant의πRLinf, 같은perturbed task의Harness VLA를비교한다. Visual scene은비슷한데task description이target을바꾸면, πRLinf 는새instruction을따르지않고 standard behavior를반복한다. 두번째triplet은swap-perturbed GOAL-PRO task에서같은방식으로비 교한것이다. Layout이바뀐뒤에도πRLinf는object를training-time region 쪽으로무작정옮긴다. 반면 Harness VLA는agentic planner Π를통해target을re-grounding하고, staging에는analytic primitive를 쓰며, local contact-rich operation에서VLA_ACT를호출한다.",
+    "bbox": [
+     72.4,
+     311.7,
+     539.6,
+     394.7
+    ],
+    "capBox": [
+     72.0,
+     403.9,
+     540.0,
+     496.6
+    ],
+    "id": "p10-Figure3"
+   }
+  ],
+  "11": [
+   {
+    "kind": "figure",
+    "label": "Figure 4",
+    "caption": "Figure 4: Adaptive VLA invocation은여러benchmark에서success를높인다. 각패널은episode마다 허용한VLA primitive invocation 횟수의최댓값에따른누적task success를그린것이다. 파란점선은 해당frozen-policy baseline이다. 회색점선은planner-selected invocation을모두허용했을때의full Harness VLA performance다. LIBERO-Pro, RoboCasa365, RoboTwin C2R 모두에서처음몇번의VLA call만으로success가빠르게오른다. 그뒤에는full harness result에가까워지며saturation한다. Planner- staged invocation의반복은유용하지만, 여전히sparse하다는뜻이다.",
+    "bbox": [
+     68.0,
+     285.4,
+     544.0,
+     436.3
+    ],
+    "capBox": [
+     72.0,
+     460.4,
+     540.0,
+     539.8
+    ],
+    "id": "p11-Figure4"
+   }
+  ],
+  "12": [
+   {
+    "kind": "figure",
+    "label": "Figure 5",
+    "caption": "Figure 5: Adaptive VLA invocation의대표rollout frame. 윗줄은LIBERO-PRO OBJECT task 4의Harness VLA rollout이다. 중간의grasping이나placement attempt 뒤에milk carton이basket 밖에있거나일부만 들어가있다. 그래서planner는milk carton 주변에서VLA_ACT를반복해서호출한다. End-effector를 re-staging하고local contact-rich operation을retry한끝에, milk carton은마침내basket 안에안정적으로 놓인다. 아랫줄은RoboCasa365의PRESOAKPAN rollout이다. Planner는pan 주변에서mobile base와arm pose를조정하고, stable grasp를얻을때까지VLA_ACT를retry한다. 그다음pan을sink에넣고, 이후 VLA_ACT를다시호출해faucet을작동시킨다. 이예시들에서보듯이, repeated VLA call은continuous control이아니다. Planner-selected contact attempt이며, analytic navigation, staging, verification 사이에 끼워져실행된다.",
+    "bbox": [
+     68.0,
+     133.9,
+     544.0,
+     292.3
+    ],
+    "capBox": [
+     72.0,
+     298.4,
+     540.0,
+     418.5
+    ],
+    "id": "p12-Figure5"
+   }
+  ],
+  "13": [
+   {
+    "kind": "figure",
+    "label": "Figure 6",
+    "caption": "Figure 6: Benchmark별task completion attribution. 막대는successful rollout 가운데final benchmark completion predicate가analytic primitive 뒤에참이된비율(파란색)과VLA primitive 뒤에참이된비율 (주황색)을나타낸다. LIBERO Pro 계열task는대부분VLA가stable contact를만든뒤analytic prim- itive가마무리한다. 반면RoboCasa365와RoboTwin C2R에는fixture actuation, constrained placement, bimanual object interaction 같은terminal contact-rich operation이더많다.",
+    "bbox": [
+     68.0,
+     68.0,
+     544.0,
+     230.6
+    ],
+    "capBox": [
+     72.0,
+     236.8,
+     540.0,
+     302.6
+    ],
+    "id": "p13-Figure6"
+   }
+  ],
+  "14": [
+   {
+    "kind": "table",
+    "label": "Table 7",
+    "caption": "Table 7: RPent Flash comparison에서얻은LIBERO-Pro의success rate (%)와execution time. T/S는각각 instruction-redirection과position-swap perturbation을뜻한다. 각suite는100개episode로이루어진다. † Flash time은source-trajectory tool duration의평균이고, Codex time은planner duration의평균이다. Timing protocol과same-seed max-card selection의세부사항은Appendix G에있다. Missing card는 failure로센다.",
+    "bbox": [
+     93.0,
+     543.7,
+     519.0,
+     611.4
+    ],
+    "capBox": [
+     72.0,
+     470.0,
+     540.0,
+     535.6
+    ],
+    "id": "p14-Table7"
+   },
+   {
+    "kind": "figure",
+    "label": "Figure 7",
+    "caption": "Figure 7: Contact-rich phase 주변의analytic decomposition을보여주는대표rollout frame. 윗줄은 LIBERO-10-PRO의swap task이다. Agent는먼저VLA_ACT를호출하고basket 쪽으로이동하기시 작한다. 그러다MOVE_TO 도중에VLA가실제로는cream-cheese box를grasp하지못했다는것을알 아챈다. Planner는뒤로물러나VLA_ACT를retry한다. Grasp에성공한뒤에는MOVE_TO와RELEASE 로subtask를마친다. 아랫줄은RoboCasa의composite-seen task인STEAMINMICROWAVE이다. Agent는 VLA_ACT로bowl을grasp한뒤, microwave를localization할때까지주변을찾으며repositioning한다. 이어VLA_ACT를호출해bowl을안에넣고, MOVE_TO로밀어넣은다음door를닫는다. 마지막으로 MOVE_TO와NAVIGATE_TO로switch를누른다.",
+    "bbox": [
+     68.0,
+     68.0,
+     544.0,
+     226.3
+    ],
+    "capBox": [
+     72.0,
+     232.5,
+     540.0,
+     339.0
+    ],
+    "id": "p14-Figure7"
+   }
+  ],
+  "15": [
+   {
+    "kind": "figure",
+    "label": "Figure 8",
+    "caption": "Figure 8: Learned routine에서online adaptation까지. 각줄은왼쪽에서오른쪽으로진행된다. 윗줄 (VLA fullshot)은bowl을grasp해handoff한뒤basket에놓는다. Harness VLA의네줄은차례로다음을 보여준다. 첫째, bowl을box 위에staging하고placement를호출한뒤, 두번째bowl을놓는다. 둘째, green plate를staging하고blue plate로이어가, re-grounding 후놓는다. 셋째, marked bowl을살펴 basket 위에staging하고, unmarked bowl은box로보낸다. 넷째, grasp에실패하면다시열고retry하며, handoff 전에lift를확인한다.",
+    "bbox": [
+     68.0,
+     77.5,
+     544.0,
+     367.2
+    ],
+    "capBox": [
+     72.0,
+     373.4,
+     540.0,
+     452.8
+    ],
+    "id": "p15-Figure8"
+   }
+  ],
+  "16": [
+   {
+    "kind": "figure",
+    "label": "Figure 9",
+    "caption": "Figure 9: Learned routine에서Flash composition까지. 각줄은왼쪽에서오른쪽으로진행된다. 윗줄 (VLA fullshot)은container를grasp해handoff한뒤bin에놓는다. 가운데줄(Flash)은container를든 채receiving bowl을가져오고, container를기울여steel bead를붓는다. 아랫줄(Flash)은plate를든채 sponge를집어plate를닦고, sponge를내려놓은뒤plate를정리한다. 두Flash procedure 모두online agent planning 없이실행된다.",
+    "bbox": [
+     68.0,
+     143.4,
+     544.0,
+     431.3
+    ],
+    "capBox": [
+     72.0,
+     437.4,
+     540.0,
+     503.3
+    ],
+    "id": "p16-Figure9"
+   }
+  ],
+  "25": [
+   {
+    "kind": "table",
+    "label": "Table 8",
+    "caption": "Table 8: File-mediated REPL에서사용하는file. 본문에서는observation을RGB-D와robot state로간략 히적었다. 부록에는synchronization과auditability에쓰는diagnostic record도함께적는다.",
+    "bbox": [
+     83.4,
+     302.5,
+     528.6,
+     489.6
+    ],
+    "capBox": [
+     72.0,
+     269.4,
+     540.0,
+     294.4
+    ],
+    "id": "p25-Table8"
+   }
+  ],
+  "27": [
+   {
+    "kind": "table",
+    "label": "Table 9",
+    "caption": "Table 9: 세benchmark embodiment별primitive availability. Exploratory RESET utility는bootstrapping을 돕는것으로, manipulation primitive로세지않는다.",
+    "bbox": [
+     172.8,
+     105.5,
+     439.2,
+     262.4
+    ],
+    "capBox": [
+     72.0,
+     72.4,
+     540.0,
+     97.4
+    ],
+    "id": "p27-Table9"
+   }
+  ],
+  "28": [
+   {
+    "kind": "figure",
+    "label": "Figure 10",
+    "caption": "Figure 10: Evaluation에사용한네benchmark family의대표environment. 각benchmark는서로다른 manipulation setting을담고있다. Structured tabletop manipulation (LIBERO), distribution shift에서의 robustness (LIBERO-Pro), long-horizon kitchen manipulation (RoboCasa365), clean-to-randomized setting 의bimanual manipulation (RoboTwin C2R)이다.",
+    "bbox": [
+     209.3,
+     68.0,
+     402.7,
+     257.4
+    ],
+    "capBox": [
+     72.0,
+     263.8,
+     540.0,
+     315.9
+    ],
+    "id": "p28-Figure10"
+   }
+  ],
+  "29": [
+   {
+    "kind": "table",
+    "label": "Table 10",
+    "caption": "Table 10: LIBERO evaluation protocol.",
+    "bbox": [
+     147.4,
+     198.5,
+     464.6,
+     305.2
+    ],
+    "capBox": [
+     219.7,
+     179.5,
+     392.3,
+     190.4
+    ],
+    "id": "p29-Table10"
+   },
+   {
+    "kind": "table",
+    "label": "Table 11",
+    "caption": "Table 11: LIBERO-Pro evaluation protocol.",
+    "bbox": [
+     153.5,
+     558.9,
+     458.5,
+     719.9
+    ],
+    "capBox": [
+     210.3,
+     539.9,
+     401.7,
+     550.9
+    ],
+    "id": "p29-Table11"
+   }
+  ],
+  "30": [
+   {
+    "kind": "table",
+    "label": "Table 12",
+    "caption": "Table 12: RoboCasa365 evaluation protocol.",
+    "bbox": [
+     142.3,
+     343.4,
+     469.7,
+     436.5
+    ],
+    "capBox": [
+     208.7,
+     324.3,
+     403.3,
+     335.3
+    ],
+    "id": "p30-Table12"
+   }
+  ],
+  "31": [
+   {
+    "kind": "table",
+    "label": "Table 13",
+    "caption": "Table 13: RoboTwin clean-to-randomized evaluation protocol.",
+    "bbox": [
+     152.8,
+     91.9,
+     459.2,
+     138.8
+    ],
+    "capBox": [
+     170.5,
+     72.9,
+     441.5,
+     83.9
+    ],
+    "id": "p31-Table13"
+   },
+   {
+    "kind": "table",
+    "label": "Table 14",
+    "caption": "Table 14: Evaluation benchmark 요약.",
+    "bbox": [
+     171.4,
+     288.5,
+     440.6,
+     376.0
+    ],
+    "capBox": [
+     221.7,
+     268.9,
+     390.3,
+     280.4
+    ],
+    "id": "p31-Table14"
+   }
+  ],
+  "34": [
+   {
+    "kind": "table",
+    "label": "Table 15",
+    "caption": "Table 15: RoboTwin에서LingBot-VLA post-training 설정.",
+    "bbox": [
+     179.0,
+     91.9,
+     433.0,
+     399.8
+    ],
+    "capBox": [
+     176.0,
+     72.4,
+     436.0,
+     83.9
+    ],
+    "id": "p34-Table15"
+   }
+  ],
+  "35": [
+   {
+    "kind": "table",
+    "label": "Table 16",
+    "caption": "Table 16: Agent task prompt의공통module. 각benchmark의prompt는이structure를유지하고envi- ronment별세부사항을채운다.",
+    "bbox": [
+     83.4,
+     181.0,
+     528.6,
+     439.8
+    ],
+    "capBox": [
+     72.0,
+     147.9,
+     540.0,
+     172.9
+    ],
+    "id": "p35-Table16"
+   }
+  ],
+  "37": [
+   {
+    "kind": "table",
+    "label": "Table 17",
+    "caption": "Table 17: Benchmark별interface-level prompt instantiation. 본문에서는서로다른VLA primitive 이름을 하나의VLA_ACT interface로추상화했다.",
+    "bbox": [
+     82.4,
+     399.1,
+     529.6,
+     506.9
+    ],
+    "capBox": [
+     72.0,
+     366.0,
+     540.0,
+     391.0
+    ],
+    "id": "p37-Table17"
+   },
+   {
+    "kind": "table",
+    "label": "Table 18",
+    "caption": "Table 18: Benchmark별prompt가제공하는environment context.",
+    "bbox": [
+     79.1,
+     547.2,
+     532.9,
+     677.0
+    ],
+    "capBox": [
+     159.2,
+     527.7,
+     452.8,
+     539.1
+    ],
+    "id": "p37-Table18"
+   }
+  ],
+  "41": [
+   {
+    "kind": "table",
+    "label": "Table 19",
+    "caption": "Table 19: Benchmark environment별표준primitive 사용량. 각칸은해당environment의manipulation primitive call 수와비율이다. 줄표(–)는해당environment에서그primitive를제공하지않는다는뜻이 다.",
+    "bbox": [
+     68.0,
+     119.1,
+     541.1,
+     304.0
+    ],
+    "capBox": [
+     72.0,
+     72.4,
+     540.0,
+     111.0
+    ],
+    "id": "p41-Table19"
+   },
+   {
+    "kind": "table",
+    "label": "Table 20",
+    "caption": "Table 20: Class별primitive 사용량. Analytic primitive에는goal-reaching composite controller와atomic set-point 명령이모두포함된다.",
+    "bbox": [
+     115.2,
+     346.0,
+     496.8,
+     401.6
+    ],
+    "capBox": [
+     72.0,
+     312.9,
+     540.0,
+     337.9
+    ],
+    "id": "p41-Table20"
+   }
+  ],
+  "42": [
+   {
+    "kind": "table",
+    "label": "Table 21",
+    "caption": "Table 21: GPT-6 Astra의LIBERO-Pro success rate (%). Protocol과표기는Table 3를따른다. 굵은글씨 는각열에서가장좋은방법이다.",
+    "bbox": [
+     105.4,
+     484.9,
+     506.6,
+     552.5
+    ],
+    "capBox": [
+     72.0,
+     451.8,
+     540.0,
+     476.9
+    ],
+    "id": "p42-Table21"
+   },
+   {
+    "kind": "table",
+    "label": "Table 22",
+    "caption": "Table 22: GPT-6 Astra의RoboCasa365 success rate (%). Protocol은Table 4를따른다. Overall은task에 대한평균이다. 굵은글씨는각열에서가장좋은방법이다.",
+    "bbox": [
+     111.4,
+     645.9,
+     500.6,
+     713.5
+    ],
+    "capBox": [
+     72.0,
+     612.8,
+     540.0,
+     637.8
+    ],
+    "id": "p42-Table22"
+   }
+  ]
+ },
+ "sizes": {
+  "1": [
+   612.0,
+   792.0
+  ],
+  "3": [
+   612.0,
+   792.0
+  ],
+  "6": [
+   612.0,
+   792.0
+  ],
+  "8": [
+   612.0,
+   792.0
+  ],
+  "9": [
+   612.0,
+   792.0
+  ],
+  "10": [
+   612.0,
+   792.0
+  ],
+  "11": [
+   612.0,
+   792.0
+  ],
+  "12": [
+   612.0,
+   792.0
+  ],
+  "13": [
+   612.0,
+   792.0
+  ],
+  "14": [
+   612.0,
+   792.0
+  ],
+  "15": [
+   612.0,
+   792.0
+  ],
+  "16": [
+   612.0,
+   792.0
+  ],
+  "25": [
+   612.0,
+   792.0
+  ],
+  "27": [
+   612.0,
+   792.0
+  ],
+  "28": [
+   612.0,
+   792.0
+  ],
+  "29": [
+   612.0,
+   792.0
+  ],
+  "30": [
+   612.0,
+   792.0
+  ],
+  "31": [
+   612.0,
+   792.0
+  ],
+  "34": [
+   612.0,
+   792.0
+  ],
+  "35": [
+   612.0,
+   792.0
+  ],
+  "37": [
+   612.0,
+   792.0
+  ],
+  "41": [
+   612.0,
+   792.0
+  ],
+  "42": [
+   612.0,
+   792.0
+  ]
+ }
+}

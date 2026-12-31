@@ -1,0 +1,372 @@
+{
+ "pages": {
+  "2": [
+   {
+    "kind": "figure",
+    "label": "Figure 1",
+    "caption": "Figure 1. System overview. The transition process from the navigation end pose to manipulation initial pose.",
+    "bbox": [
+     0.0,
+     0.0,
+     564.2,
+     214.9
+    ],
+    "capBox": [
+     103.1,
+     209.7,
+     493.2,
+     218.8
+    ],
+    "id": "p2-Figure1"
+   }
+  ],
+  "4": [
+   {
+    "kind": "figure",
+    "label": "Figure 2",
+    "caption": "Figure 2. (a) Preferable initial poses of the Close Drawer task are inherently multi-modal, as the manipulation policy is learned to close drawers from both sides. (b) visualizes preferable initial poses from successful rollouts (blue), which shows multi-modality. (c) With GMM, we effectively model this multimodal distribution of preferable initial poses.",
+    "bbox": [
+     0.0,
+     0.0,
+     548.7,
+     193.6
+    ],
+    "capBox": [
+     54.9,
+     191.3,
+     541.4,
+     220.4
+    ],
+    "id": "p4-Figure2"
+   },
+   {
+    "kind": "figure",
+    "label": "Figure 3",
+    "caption": "Figure 3. N2M network takes ego-centric RGB point clouds to predict the distribution of preferable initial poses.",
+    "bbox": [
+     40.6,
+     219.2,
+     293.1,
+     309.1
+    ],
+    "capBox": [
+     54.9,
+     310.5,
+     289.4,
+     329.6
+    ],
+    "id": "p4-Figure3"
+   },
+   {
+    "kind": "figure",
+    "label": "Figure 4",
+    "caption": "Figure 4. Data preparation process: (a) Raw data collection, show- ing scene S and preferable pose pπ; (b) Data augmentation, ren- dering scene from diverse viewpoints.",
+    "bbox": [
+     301.3,
+     222.1,
+     550.5,
+     381.5
+    ],
+    "capBox": [
+     306.9,
+     377.1,
+     542.9,
+     406.1
+    ],
+    "id": "p4-Figure4"
+   }
+  ],
+  "5": [
+   {
+    "kind": "figure",
+    "label": "Figure 5",
+    "caption": "Figure 5. Simulation results demonstrating N2M’s broad applicability and data efficiency. The plots show the success rates across (a) diverse tasks, (b) different policy architectures, and (c) varying numbers of training rollouts.",
+    "bbox": [
+     0.0,
+     0.0,
+     612.0,
+     162.4
+    ],
+    "capBox": [
+     54.9,
+     163.7,
+     542.0,
+     182.9
+    ],
+    "id": "p5-Figure5"
+   }
+  ],
+  "6": [
+   {
+    "kind": "table",
+    "label": "Table 1",
+    "caption": "Table 1. Performance comparison with baselines. Quantitative comparison of success rates and time costs. We report the success rates SDP and SBC under two different policies, alongside human labor Thuman and inference time Tinference.",
+    "bbox": [
+     303.4,
+     467.5,
+     545.4,
+     530.9
+    ],
+    "capBox": [
+     306.9,
+     534.1,
+     541.4,
+     574.2
+    ],
+    "id": "p6-Table1"
+   },
+   {
+    "kind": "figure",
+    "label": "Figure 6",
+    "caption": "Figure 6. Analysis of N2M’s generalizability. Success rate improves significantly as the number of training scenes increases.",
+    "bbox": [
+     0.0,
+     0.0,
+     545.4,
+     269.8
+    ],
+    "capBox": [
+     74.4,
+     266.3,
+     521.9,
+     275.5
+    ],
+    "id": "p6-Figure6"
+   }
+  ],
+  "7": [
+   {
+    "kind": "figure",
+    "label": "Figure 7",
+    "caption": "Figure 7. The Lamp Retrieval task with averaged success rates in each cell. The 3×4 table represents the top three rows and all four columns of the shelf. We collect one successful rollout per cell colored in blue to train N2M.",
+    "bbox": [
+     65.9,
+     366.8,
+     305.9,
+     633.8
+    ],
+    "capBox": [
+     54.9,
+     639.4,
+     289.6,
+     678.5
+    ],
+    "id": "p7-Figure7"
+   },
+   {
+    "kind": "figure",
+    "label": "Figure 8",
+    "caption": "Figure 8. Task success rates across different methods in a sequen- tial task. We use Sankey diagrams to visualize the flow of success through the Pick and Drop stages.",
+    "bbox": [
+     303.2,
+     455.6,
+     552.4,
+     664.1
+    ],
+    "capBox": [
+     306.9,
+     666.3,
+     542.9,
+     695.4
+    ],
+    "id": "p7-Figure8"
+   }
+  ],
+  "8": [
+   {
+    "kind": "figure",
+    "label": "Figure 9",
+    "caption": "Figure 9. Visualization of learned representations from the N2M encoder. (a, b) For the Lamp Retrieval task, the encoder focuses on the lamp, while (c, d) for the Toybox Handover task, the encoder focuses on the person and the toybox. Notably, (d) highlights the encoder’s ability to identify salient regions in unseen environments.",
+    "bbox": [
+     42.3,
+     331.7,
+     298.6,
+     499.5
+    ],
+    "capBox": [
+     54.9,
+     494.6,
+     289.6,
+     543.6
+    ],
+    "id": "p8-Figure9"
+   }
+  ],
+  "12": [
+   {
+    "kind": "figure",
+    "label": "Figure 10",
+    "caption": "Figure 10. Task and randomization criterion in Simulation Experiment.",
+    "bbox": [
+     51.0,
+     175.5,
+     547.2,
+     642.2
+    ],
+    "capBox": [
+     170.4,
+     645.1,
+     426.0,
+     654.2
+    ],
+    "id": "p12-Figure10"
+   }
+  ],
+  "18": [
+   {
+    "kind": "figure",
+    "label": "Figure 12",
+    "caption": "Figure 12. Viewpoint robustness. N2M can give a reliable base pose prediction at different viewpoints. We show ten consecutive successful executions of the Lamp Retrieval task to demonstrate this feature.",
+    "bbox": [
+     51.4,
+     53.6,
+     545.4,
+     692.7
+    ],
+    "capBox": [
+     54.9,
+     702.8,
+     541.4,
+     721.9
+    ],
+    "id": "p18-Figure12"
+   }
+  ],
+  "19": [
+   {
+    "kind": "figure",
+    "label": "Figure 13",
+    "caption": "Figure 13. Real-time adaptability. N2M updates its predictions in real time in response to environmental changes. We show predictions in the Push Chair task, where the target chair slides (top) and spins (bottom) swiftly, and N2M can give real-time predictions.",
+    "bbox": [
+     51.4,
+     53.6,
+     545.4,
+     338.2
+    ],
+    "capBox": [
+     54.9,
+     341.2,
+     541.4,
+     360.2
+    ],
+    "id": "p19-Figure13"
+   },
+   {
+    "kind": "figure",
+    "label": "Figure 14",
+    "caption": "Figure 14. Generalization across scenarios. (a-d) Predictions for unseen object placements within the training environment on four tasks described in Appendix C. (e-h) Zero-shot generalization to entirely unseen environments (different backgrounds and humans) in the Toybox Handover task.",
+    "bbox": [
+     0.0,
+     363.3,
+     612.0,
+     522.7
+    ],
+    "capBox": [
+     54.9,
+     527.6,
+     541.6,
+     556.7
+    ],
+    "id": "p19-Figure14"
+   },
+   {
+    "kind": "figure",
+    "label": "Figure 15",
+    "caption": "Figure 15. Data augmentation ablation. (a) Impact of different augmentation strategies on success rate. (b) Performance gain as the number of augmented viewpoints (M) increases, saturating around M = 300.",
+    "bbox": [
+     0.0,
+     564.5,
+     547.8,
+     700.6
+    ],
+    "capBox": [
+     54.9,
+     700.7,
+     541.4,
+     719.9
+    ],
+    "id": "p19-Figure15"
+   }
+  ],
+  "20": [
+   {
+    "kind": "figure",
+    "label": "Figure 16",
+    "caption": "Figure 16. Encoder architecture ablation. (a) Effect of utilizing pre-trained PointBERT weights. (b) Performance comparison across different point cloud backbones (PointBERT, PointNet++, PTV3).",
+    "bbox": [
+     14.5,
+     0.0,
+     612.0,
+     213.5
+    ],
+    "capBox": [
+     54.9,
+     220.2,
+     541.4,
+     239.3
+    ],
+    "id": "p20-Figure16"
+   },
+   {
+    "kind": "figure",
+    "label": "Figure 17",
+    "caption": "Figure 17. Learned representation visualization. Attention heatmaps demonstrate that the encoder focuses on task-relevant regions (e.g., the laptop, chair, microwave, lamp, and human) while ignoring background clutter. The tasks are described in Appendix C.",
+    "bbox": [
+     52.3,
+     262.9,
+     570.4,
+     679.7
+    ],
+    "capBox": [
+     54.9,
+     675.8,
+     541.4,
+     695.0
+    ],
+    "id": "p20-Figure17"
+   }
+  ]
+ },
+ "sizes": {
+  "2": [
+   612.0,
+   792.0
+  ],
+  "4": [
+   612.0,
+   792.0
+  ],
+  "5": [
+   612.0,
+   792.0
+  ],
+  "6": [
+   612.0,
+   792.0
+  ],
+  "7": [
+   612.0,
+   792.0
+  ],
+  "8": [
+   612.0,
+   792.0
+  ],
+  "12": [
+   612.0,
+   792.0
+  ],
+  "18": [
+   612.0,
+   792.0
+  ],
+  "19": [
+   612.0,
+   792.0
+  ],
+  "20": [
+   612.0,
+   792.0
+  ]
+ }
+}
